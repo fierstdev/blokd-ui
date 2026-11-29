@@ -125,7 +125,10 @@ export function* AiStudioWorkspace(_props: Record<string, any>, ctx: Ctx) {
 
               <SourceList
                 sources={[
-                  { title: 'Edge Telemetry Runbook', href: 'https://github.com/fierstdev/blokd-ui' },
+                  {
+                    title: 'Edge Telemetry Runbook',
+                    href: 'https://github.com/fierstdev/blokd-ui',
+                  },
                   { title: 'Blokd Generator Flows', href: 'https://github.com/fierstdev/blokd' },
                 ]}
               />

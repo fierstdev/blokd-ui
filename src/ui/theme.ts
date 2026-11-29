@@ -107,7 +107,7 @@ export function positionPopover(
   }
 
   // Layout dimensions stay stable during the opening scale transition.
-  pop.style.maxHeight = "";
+  pop.style.maxHeight = '';
   const pw = pop.offsetWidth || 280;
   const ph = pop.offsetHeight || 220;
 

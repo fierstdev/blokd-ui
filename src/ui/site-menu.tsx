@@ -52,9 +52,17 @@ export function SiteMenu({
                   ?.hidePopover()
               }
             >
-              {link.icon && <span class="symbol"><Icon icon={link.icon} size={18} /></span>}
+              {link.icon && (
+                <span class="symbol">
+                  <Icon icon={link.icon} size={18} />
+                </span>
+              )}
               <span>{link.label}</span>
-              <Icon class="direction" icon={link.href.startsWith("https://") ? ExternalLink : ChevronRight} size={14} />
+              <Icon
+                class="direction"
+                icon={link.href.startsWith('https://') ? ExternalLink : ChevronRight}
+                size={14}
+              />
             </a>
           ))}
         </nav>

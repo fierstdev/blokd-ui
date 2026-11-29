@@ -197,7 +197,8 @@ export function* DirectoryWorkspace(_props: Record<string, any>, ctx: Ctx) {
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem">
                   <a
                     href={
-                      'https://github.com/fierstdev/blokd-ui/blob/main/docs/components.md#' + item.slug
+                      'https://github.com/fierstdev/blokd-ui/blob/main/docs/components.md#' +
+                      item.slug
                     }
                   >
                     <code>{item.slug}</code>
