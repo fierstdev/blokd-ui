@@ -206,7 +206,7 @@ export function* DirectoryWorkspace(_props: Record<string, any>, ctx: Ctx) {
                   <Badge tone="neutral">{item.category}</Badge>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem">
-                  <CopyButton text={`vp dlx @fierst/blokd-ui add ${item.slug}`} label="Copy CLI" />
+                  <CopyButton text={`npx blokd-ui add ${item.slug}`} label="Copy CLI" />
                   <Button size="sm" variant="ghost" onClick={() => navSection.set(item.workspace)}>
                     <span>Open</span>
                     <Icon icon={ArrowRight} size={13} />

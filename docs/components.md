@@ -114,7 +114,7 @@ The 107 registry items below are sorted by install slug. Each entry includes its
 
 Zero-JS native <details> Accordion supporting both type='single' (auto-close inactive panels) and type='multiple' (expand all simultaneously).
 
-Install with `vp dlx @fierst/blokd-ui add accordion`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add accordion`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/accordion`: `AccordionItem`, `Accordion`.
 
@@ -158,7 +158,7 @@ export function Accordion({
 
 Semantic status callouts and full-bleed banners with Lucide status icons, action slots, and optional dismissal.
 
-Install with `vp dlx @fierst/blokd-ui add alert`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add alert`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/alert`: `AlertTone`, `Alert`, `Banner`.
 
@@ -208,7 +208,7 @@ export function Banner(props: {
 
 High-friction destructive confirmation dialog with optional phrase-typing guard and yield* confirmDestructive().
 
-Install with `vp dlx @fierst/blokd-ui add alert-dialog`. Direct registry dependencies: theme, icon, dialog, button, input. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add alert-dialog`. Direct registry dependencies: theme, icon, dialog, button, input. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/alert-dialog`: `AlertDialog`, `confirmDestructive`.
 
@@ -251,7 +251,7 @@ export function* confirmDestructive(opts: {
 
 Mobile-first application layout with icon-only collapsible desktop sidebar, automatic mobile Sheet drawer, crisp topbar, and plain <a href> NavItem.
 
-Install with `vp dlx @fierst/blokd-ui add app-shell`. Direct registry dependencies: theme, icon, sheet. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add app-shell`. Direct registry dependencies: theme, icon, sheet. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/app-shell`: `NavItem`, `Sidebar`, `AppShell`.
 
@@ -319,7 +319,7 @@ export function* AppShell(
 
 @fierst/flow HITL approval card with assignee role, SHA-256 hash, code preview, and yield* requestApproval().
 
-Install with `vp dlx @fierst/blokd-ui add approval-card`. Direct registry dependencies: theme, icon, badge, button. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add approval-card`. Direct registry dependencies: theme, icon, badge, button. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/approval-card`: `ApprovalCard`, `requestApproval`.
 
@@ -376,7 +376,7 @@ export function* requestApproval(opts: {
 
 Linked editorial card with featured styling, a semantic publication date, byline, summary, and reading time.
 
-Install with `vp dlx @fierst/blokd-ui add article-preview`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add article-preview`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/article-preview`: `ArticlePreview`.
 
@@ -412,7 +412,7 @@ export function ArticlePreview(props: {
 
 Native CSS aspect-ratio media wrapper for images, videos, and embeds.
 
-Install with `vp dlx @fierst/blokd-ui add aspect-ratio`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add aspect-ratio`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/aspect-ratio`: `AspectRatio`.
 
@@ -444,7 +444,7 @@ export function AspectRatio({
 
 Responsive user avatar with automatic initials fallback, status indicator dots, adaptive geometry, and overlapping AvatarGroup.
 
-Install with `vp dlx @fierst/blokd-ui add avatar`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add avatar`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/avatar`: `AvatarSize`, `AvatarStatus`, `Avatar`, `AvatarGroup`.
 
@@ -494,7 +494,7 @@ export function AvatarGroup({
 
 Scroll-aware floating pill button that appears smoothly past a scroll threshold.
 
-Install with `vp dlx @fierst/blokd-ui add back-to-top`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add back-to-top`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/back-to-top`: `BackToTop`.
 
@@ -525,7 +525,7 @@ export function* BackToTop(
 
 High-contrast semantic status pills with optional indicator dot.
 
-Install with `vp dlx @fierst/blokd-ui add badge`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add badge`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/badge`: `BadgeTone`, `Badge`.
 
@@ -563,7 +563,7 @@ export function Badge({
 
 Non-intrusive bottom privacy consent banner with Accept All and Essential Only actions.
 
-Install with `vp dlx @fierst/blokd-ui add banner-cookie`. Direct registry dependencies: theme, button. Direct npm dependencies: none.
+Install with `npx blokd-ui add banner-cookie`. Direct registry dependencies: theme, button. Direct npm dependencies: none.
 
 Exports from `./ui/banner-cookie`: `ConsentBanner`.
 
@@ -596,7 +596,7 @@ export function* ConsentBanner(
 
 Zero-dependency responsive SVG bar chart with hover callouts and gridlines.
 
-Install with `vp dlx @fierst/blokd-ui add bar-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add bar-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/bar-chart`: `ChartDatum`, `BarChart`.
 
@@ -641,7 +641,7 @@ export function* BarChart(
 
 Horizontally scrollable semantic breadcrumb trail with Lucide chevrons and plain <a href> links.
 
-Install with `vp dlx @fierst/blokd-ui add breadcrumb`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add breadcrumb`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/breadcrumb`: `BreadcrumbItem`, `Breadcrumb`.
 
@@ -679,7 +679,7 @@ export function Breadcrumb({
 
 Proven primary/secondary/outline/ghost/destructive/link buttons with subtle press feedback, Lucide loading spinner, and connected ButtonGroup.
 
-Install with `vp dlx @fierst/blokd-ui add button`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add button`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/button`: `ButtonVariant`, `ButtonSize`, `ButtonProps`, `Button`, `ButtonGroup`.
 
@@ -729,7 +729,7 @@ export function ButtonGroup(props: { class?: string; children?: View; label?: st
 
 Zero-dependency Intl Calendar with Month & Year dropdowns (1900–2046) + direct date input, Popover DatePicker, and yield* pickDate().
 
-Install with `vp dlx @fierst/blokd-ui add calendar`. Direct registry dependencies: theme, icon, button, dialog. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add calendar`. Direct registry dependencies: theme, icon, button, dialog. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/calendar`: `toIsoDate`, `Calendar`, `DatePicker`, `pickDate`.
 
@@ -800,7 +800,7 @@ export function* pickDate(
 
 Activity and contribution density heatmap grid using OKLCH primary intensity stops.
 
-Install with `vp dlx @fierst/blokd-ui add calendar-heatmap`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add calendar-heatmap`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/calendar-heatmap`: `CalendarHeatmap`.
 
@@ -833,7 +833,7 @@ export function CalendarHeatmap({
 
 Crisp opaque cards (default, elevated, muted) with 1px hairline borders, shadow-xs, and header/content/footer slots.
 
-Install with `vp dlx @fierst/blokd-ui add card`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add card`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/card`: `CardVariant`, `Card`.
 
@@ -877,7 +877,7 @@ export function Card({
 
 Zero-dependency CSS Scroll-Snap carousel with touch swiping, dot indicators, and Prev/Next controls.
 
-Install with `vp dlx @fierst/blokd-ui add carousel`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add carousel`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/carousel`: `Carousel`.
 
@@ -915,7 +915,7 @@ export function* Carousel(
 
 Clean user, assistant, and system chat bubbles with avatar, timestamp, and action slots.
 
-Install with `vp dlx @fierst/blokd-ui add chat-message`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add chat-message`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/chat-message`: `ChatMessage`, `ChatList`.
 
@@ -955,7 +955,7 @@ export function ChatList(props: { class?: string; children?: View })
 
 Accessible checkboxes (with indeterminate state), checkbox groups, and radio groups supporting inline and card layouts.
 
-Install with `vp dlx @fierst/blokd-ui add checkbox`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add checkbox`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/checkbox`: `Checkbox`, `ChoiceOption`, `CheckboxGroup`, `RadioGroup`.
 
@@ -1030,7 +1030,7 @@ export function* RadioGroup(
 
 Inline superscript [1] citation chip and footer source link cards.
 
-Install with `vp dlx @fierst/blokd-ui add citation-badge`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add citation-badge`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/citation-badge`: `CitationBadge`, `SourceList`.
 
@@ -1070,7 +1070,7 @@ export function SourceList({
 
 Accessible single disclosure section with preview slot and Lucide toggle control.
 
-Install with `vp dlx @fierst/blokd-ui add collapsible`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add collapsible`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/collapsible`: `Collapsible`.
 
@@ -1105,7 +1105,7 @@ export function* Collapsible(
 
 Swatch palette + native color picker + hex text input inside a viewport-clamped Popover.
 
-Install with `vp dlx @fierst/blokd-ui add color-picker`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add color-picker`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/color-picker`: `ColorPicker`.
 
@@ -1139,7 +1139,7 @@ export function* ColorPicker(
 
 Autocomplete text input with filterable listbox, keyboard nav, and optional creatable values.
 
-Install with `vp dlx @fierst/blokd-ui add combobox`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add combobox`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/combobox`: `Combobox`.
 
@@ -1175,7 +1175,7 @@ export function* Combobox(
 
 Opaque ⌘K command palette with grouped search, auto-focus, keyboard nav, ctx.signal cleanup, and yield* pickCommand().
 
-Install with `vp dlx @fierst/blokd-ui add command`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add command`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/command`: `CommandItem`, `CommandPalette`, `pickCommand`.
 
@@ -1227,7 +1227,7 @@ export function* pickCommand(
 
 Interactive dashboard and table filter toolbar with search, toggleable filter chips, and reset.
 
-Install with `vp dlx @fierst/blokd-ui add command-bar`. Direct registry dependencies: theme, icon, search-input. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add command-bar`. Direct registry dependencies: theme, icon, search-input. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/command-bar`: `FilterBar`.
 
@@ -1271,7 +1271,7 @@ export function FilterBar({
 
 Responsive page Container (sm/md/lg/xl/full) plus vertical Stack and wrapping Cluster layout primitives.
 
-Install with `vp dlx @fierst/blokd-ui add container`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add container`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/container`: `Container`, `Stack`, `Cluster`.
 
@@ -1329,7 +1329,7 @@ export function Cluster({
 
 Right-click viewport-clamped floating menu with shortcuts, separators, destructive items, and ctx.signal cleanup.
 
-Install with `vp dlx @fierst/blokd-ui add context-menu`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add context-menu`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/context-menu`: `ContextMenuItem`, `ContextMenu`.
 
@@ -1372,7 +1372,7 @@ export function* ContextMenu(
 
 Clipboard copy button with animated Check feedback and clean CodeBlock with filename header.
 
-Install with `vp dlx @fierst/blokd-ui add copy-button`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add copy-button`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/copy-button`: `CopyButton`, `CodeBlock`.
 
@@ -1417,7 +1417,7 @@ export function CodeBlock({
 
 Tabular-numeral monetary input with currency symbol, ISO badge, and blur precision formatting.
 
-Install with `vp dlx @fierst/blokd-ui add currency-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add currency-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/currency-input`: `CurrencyInput`.
 
@@ -1452,7 +1452,7 @@ export function* CurrencyInput(
 
 Mobile-first sortable, searchable, O(n log n) LIS-keyed table that stacks into labeled cards on small screens.
 
-Install with `vp dlx @fierst/blokd-ui add data-table`. Direct registry dependencies: theme, input, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add data-table`. Direct registry dependencies: theme, input, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/data-table`: `ColumnDef`, `DataTable`.
 
@@ -1500,7 +1500,7 @@ export function* DataTable<T extends Record<string, any>>(
 
 Start/End date range selector with quick range presets (7/30/90 days) and automatic range normalization.
 
-Install with `vp dlx @fierst/blokd-ui add date-range-picker`. Direct registry dependencies: theme, icon, calendar. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add date-range-picker`. Direct registry dependencies: theme, icon, calendar. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/date-range-picker`: `DateRange`, `DateRangePicker`.
 
@@ -1538,7 +1538,7 @@ export function* DateRangePicker(
 
 Structured semantic <dl> key-value detail list with responsive stacked mobile layout and optional striping.
 
-Install with `vp dlx @fierst/blokd-ui add description-list`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add description-list`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/description-list`: `DescriptionItem`, `DescriptionList`.
 
@@ -1576,7 +1576,7 @@ export function DescriptionList({
 
 Opaque elevated native <dialog> with Safari-safe scrollable body, backdrop light-dismiss, and Blokd's yield* confirmDialog() flow.
 
-Install with `vp dlx @fierst/blokd-ui add dialog`. Direct registry dependencies: theme, button, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add dialog`. Direct registry dependencies: theme, button, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/dialog`: `Dialog`, `ConfirmDialogOptions`, `confirmDialog`.
 
@@ -1630,7 +1630,7 @@ export function* confirmDialog(opts: ConfirmDialogOptions): Generator<View, bool
 
 Unified code and SQL diff viewer with line numbers and semantic add/delete highlights.
 
-Install with `vp dlx @fierst/blokd-ui add diff-viewer`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add diff-viewer`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/diff-viewer`: `DiffLine`, `DiffViewer`.
 
@@ -1675,7 +1675,7 @@ export function DiffViewer({
 
 Zero-dependency SVG donut chart with center KPI total and percentage legend.
 
-Install with `vp dlx @fierst/blokd-ui add donut-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add donut-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/donut-chart`: `DonutSlice`, `DonutChart`.
 
@@ -1724,7 +1724,7 @@ export function DonutChart({
 
 Mobile-first bottom action drawer built on Sheet plus Blokd-native yield* promptDrawer() flow.
 
-Install with `vp dlx @fierst/blokd-ui add drawer`. Direct registry dependencies: theme, sheet, button. Direct npm dependencies: none.
+Install with `npx blokd-ui add drawer`. Direct registry dependencies: theme, sheet, button. Direct npm dependencies: none.
 
 Exports from `./ui/drawer`: `Drawer`, `DrawerAction`, `promptDrawer`.
 
@@ -1779,7 +1779,7 @@ export function* promptDrawer(opts: {
 
 Dashed-border empty state placeholder with centered Lucide icon, copy, and call-to-action slot.
 
-Install with `vp dlx @fierst/blokd-ui add empty-state`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add empty-state`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/empty-state`: `EmptyState`.
 
@@ -1815,7 +1815,7 @@ export function EmptyState({
 
 Switch between a mounted live example and copyable source files without losing the example’s state.
 
-Install with `vp dlx @fierst/blokd-ui add example-viewer`. Direct registry dependencies: theme, segmented-control, copy-button. Direct npm dependencies: none.
+Install with `npx blokd-ui add example-viewer`. Direct registry dependencies: theme, segmented-control, copy-button. Direct npm dependencies: none.
 
 Exports from `./ui/example-viewer`: `ExampleViewer`.
 
@@ -1853,7 +1853,7 @@ export function* ExampleViewer(
 
 Drag-and-drop & click file upload dropzone with max-size validation and removable file list.
 
-Install with `vp dlx @fierst/blokd-ui add file-upload`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add file-upload`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/file-upload`: `FileUpload`.
 
@@ -1888,7 +1888,7 @@ export function* FileUpload(
 
 Multi-column SaaS and documentation footer with brand block, link columns, and legal bar.
 
-Install with `vp dlx @fierst/blokd-ui add footer`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add footer`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/footer`: `FooterColumn`, `Footer`.
 
@@ -1931,7 +1931,7 @@ export function Footer({
 
 Structured two-column split or stacked Tailwind UI settings form layout.
 
-Install with `vp dlx @fierst/blokd-ui add form`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add form`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/form`: `Form`, `FormSection`, `FormActions`.
 
@@ -1979,7 +1979,7 @@ export function FormActions(props: { class?: string; children?: View })
 
 Responsive 1/2/3/4-column Grid and multi-span BentoGrid / BentoCard feature showcase layout.
 
-Install with `vp dlx @fierst/blokd-ui add grid`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add grid`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/grid`: `Grid`, `BentoGrid`, `BentoCard`.
 
@@ -2031,7 +2031,7 @@ export function BentoCard({
 
 Rich hover/focus preview card with open/close delays, Escape dismiss, and try/finally timer cleanup.
 
-Install with `vp dlx @fierst/blokd-ui add hover-card`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add hover-card`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/hover-card`: `HoverCard`.
 
@@ -2067,7 +2067,7 @@ export function* HoverCard(
 
 Zero-overhead Slot-Compiled SVG renderer for tree-shakeable `@lucide/icons` (and legacy `lucide` / `@lucide/lab` nodes) across Client, Shadow DOM, and SSR.
 
-Install with `vp dlx @fierst/blokd-ui add icon`. Direct registry dependencies: theme. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add icon`. Direct registry dependencies: theme. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/icon`: `LucideIconNode`, `LucideIconData`, `LucideIconInput`, `IconProps`, `Icon`, `createIcon`.
 
@@ -2143,7 +2143,7 @@ export function createIcon(
 
 Click-to-edit text control with Enter-to-save, Escape-to-cancel, and pencil affordance.
 
-Install with `vp dlx @fierst/blokd-ui add inline-edit`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add inline-edit`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/inline-edit`: `InlineEdit`.
 
@@ -2176,7 +2176,7 @@ export function* InlineEdit(
 
 Accessible form inputs with bind:value, label, hint, aria-invalid error announcements, and adornments.
 
-Install with `vp dlx @fierst/blokd-ui add input`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/input`: `Input`, `Textarea`.
 
@@ -2234,7 +2234,7 @@ export function Textarea({
 
 Verification code input with auto-advance, Backspace rewind, paste support, and one-time-code autocomplete.
 
-Install with `vp dlx @fierst/blokd-ui add input-otp`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add input-otp`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/input-otp`: `InputOTP`.
 
@@ -2272,7 +2272,7 @@ export function* InputOTP(
 
 Collapsible syntax-colored JSON tree inspector with configurable initial depth.
 
-Install with `vp dlx @fierst/blokd-ui add json-viewer`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add json-viewer`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/json-viewer`: `JsonViewer`.
 
@@ -2303,7 +2303,7 @@ export function* JsonViewer(
 
 Multi-column status board with card counters, status badges, and accessible move-column controls.
 
-Install with `vp dlx @fierst/blokd-ui add kanban`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add kanban`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/kanban`: `KanbanCardItem`, `KanbanBoard`.
 
@@ -2349,7 +2349,7 @@ export function* KanbanBoard(
 
 Monospace keyboard shortcut keycap primitive with crisp border bevel.
 
-Install with `vp dlx @fierst/blokd-ui add kbd`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add kbd`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/kbd`: `Kbd`, `KbdGroup`.
 
@@ -2375,7 +2375,7 @@ export function KbdGroup(props: { keys: readonly string[]; class?: string })
 
 Accessible form Label (with required marker) and Field wrapper for composing custom inputs.
 
-Install with `vp dlx @fierst/blokd-ui add label`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add label`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/label`: `Label`, `Field`.
 
@@ -2427,7 +2427,7 @@ export function Field({
 
 Zero-dependency responsive SVG line and area charts with interactive data points.
 
-Install with `vp dlx @fierst/blokd-ui add line-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add line-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/line-chart`: `LineChart`, `AreaChart`.
 
@@ -2476,7 +2476,7 @@ export function AreaChart(props: {
 
 Textarea with live @mention trigger popover for tagging teammates or resources.
 
-Install with `vp dlx @fierst/blokd-ui add mention-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add mention-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/mention-input`: `MentionCandidate`, `MentionInput`.
 
@@ -2516,7 +2516,7 @@ export function* MentionInput(
 
 Desktop-style horizontal application menu bar with hover-switching, shortcuts, and ctx.signal dismissal.
 
-Install with `vp dlx @fierst/blokd-ui add menubar`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add menubar`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/menubar`: `MenubarMenu`, `Menubar`.
 
@@ -2570,7 +2570,7 @@ export function* Menubar(
 
 Semantic capacity and quota meter bar with automatic ok/warning/danger color thresholds.
 
-Install with `vp dlx @fierst/blokd-ui add meter`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add meter`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/meter`: `Meter`.
 
@@ -2610,7 +2610,7 @@ export function Meter({
 
 Ranked horizontal progress bar list for top routes, sources, or error breakdowns.
 
-Install with `vp dlx @fierst/blokd-ui add metric-list`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add metric-list`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/metric-list`: `MetricList`.
 
@@ -2642,7 +2642,7 @@ export function MetricList({
 
 Searchable multi-option combobox displaying removable chips and a viewport-clamped opaque Popover list.
 
-Install with `vp dlx @fierst/blokd-ui add multi-select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add multi-select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/multi-select`: `MultiSelectOption`, `MultiSelect`.
 
@@ -2689,7 +2689,7 @@ export function* MultiSelect(
 
 Responsive sticky top navigation bar with brand, links, action slot, and mobile Sheet drawer.
 
-Install with `vp dlx @fierst/blokd-ui add navbar`. Direct registry dependencies: theme, icon, sheet. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add navbar`. Direct registry dependencies: theme, icon, sheet. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/navbar`: `NavbarLink`, `Navbar`.
 
@@ -2727,7 +2727,7 @@ export function* Navbar(
 
 Top-level dropdown mega-menu with icon descriptions and keyboard Escape dismissal.
 
-Install with `vp dlx @fierst/blokd-ui add navigation-menu`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add navigation-menu`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/navigation-menu`: `NavMenuSection`, `NavigationMenu`.
 
@@ -2773,7 +2773,7 @@ export function* NavigationMenu(
 
 Accessible stepper numeric input with +/- buttons, min/max/step clamping, unit adornment, and keyboard arrows.
 
-Install with `vp dlx @fierst/blokd-ui add number-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add number-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/number-input`: `NumberInput`.
 
@@ -2813,7 +2813,7 @@ export function* NumberInput(
 
 Classic Tailwind UI page title header with breadcrumb/eyebrow slot, description, metadata row, and actions.
 
-Install with `vp dlx @fierst/blokd-ui add page-header`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add page-header`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/page-header`: `PageHeader`.
 
@@ -2853,7 +2853,7 @@ export function PageHeader({
 
 Mobile-first pagination showing compact Page X / Y on phones and full windowed ellipsis navigation on desktop.
 
-Install with `vp dlx @fierst/blokd-ui add pagination`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add pagination`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/pagination`: `Pagination`.
 
@@ -2887,7 +2887,7 @@ export function* Pagination(
 
 Password input with show/hide eye toggle and optional 4-segment strength meter.
 
-Install with `vp dlx @fierst/blokd-ui add password-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add password-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/password-input`: `PasswordInput`.
 
@@ -2924,7 +2924,7 @@ export function* PasswordInput(
 
 International dial-code selector paired with a national telephone input.
 
-Install with `vp dlx @fierst/blokd-ui add phone-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add phone-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/phone-input`: `PhoneInput`.
 
@@ -2958,7 +2958,7 @@ export function* PhoneInput(
 
 Viewport-clamped opaque overlays built on the native HTML Popover API with light-dismiss, shortcuts, and destructive items.
 
-Install with `vp dlx @fierst/blokd-ui add popover`. Direct registry dependencies: theme, button, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add popover`. Direct registry dependencies: theme, button, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/popover`: `Popover`, `MenuItem`, `DropdownMenu`.
 
@@ -3017,7 +3017,7 @@ export function DropdownMenu({
 
 Determinate/indeterminate linear Progress bar, native SVG ProgressRing, and shimmer Skeleton placeholders for async function*.
 
-Install with `vp dlx @fierst/blokd-ui add progress`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add progress`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/progress`: `Progress`, `ProgressRing`, `Skeleton`.
 
@@ -3081,7 +3081,7 @@ export function Skeleton({
 
 Multi-line AI prompt composer with Enter-to-send, Shift+Enter newline, attachment slot, and stop button.
 
-Install with `vp dlx @fierst/blokd-ui add prompt-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add prompt-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/prompt-input`: `PromptInput`.
 
@@ -3119,7 +3119,7 @@ export function* PromptInput(
 
 Clean typographic rhythm for documentation, changelogs, and long-form content plus semantic Text helper.
 
-Install with `vp dlx @fierst/blokd-ui add prose`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add prose`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/prose`: `Prose`, `Text`.
 
@@ -3157,7 +3157,7 @@ export function Text({
 
 Dual-thumb min/max range slider with live range badge and filled track.
 
-Install with `vp dlx @fierst/blokd-ui add range-slider`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add range-slider`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/range-slider`: `RangeSlider`.
 
@@ -3194,7 +3194,7 @@ export function* RangeSlider(
 
 Interactive and readonly star rating control with hover preview and keyboard arrow support.
 
-Install with `vp dlx @fierst/blokd-ui add rating`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add rating`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/rating`: `Rating`.
 
@@ -3231,7 +3231,7 @@ export function* Rating(
 
 Collapsible chain-of-thought disclosure block with duration label.
 
-Install with `vp dlx @fierst/blokd-ui add reasoning-block`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add reasoning-block`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/reasoning-block`: `ReasoningBlock`.
 
@@ -3267,7 +3267,7 @@ export function ReasoningBlock({
 
 Pointer- and keyboard-accessible split-pane layout (horizontal/vertical) with drag handle.
 
-Install with `vp dlx @fierst/blokd-ui add resizable`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add resizable`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/resizable`: `ResizableSplit`.
 
@@ -3306,7 +3306,7 @@ export function* ResizableSplit(
 
 Styled thin-scrollbar overflow container with vertical, horizontal, or 2D scrolling.
 
-Install with `vp dlx @fierst/blokd-ui add scroll-area`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add scroll-area`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/scroll-area`: `ScrollArea`.
 
@@ -3342,7 +3342,7 @@ export function ScrollArea({
 
 Search input with leading magnifier, animated loading spinner, clear button, and shortcut hint.
 
-Install with `vp dlx @fierst/blokd-ui add search-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add search-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/search-input`: `SearchInput`.
 
@@ -3378,7 +3378,7 @@ export function* SearchInput(
 
 Hairline-bordered section heading with title, description, and right-aligned action slot.
 
-Install with `vp dlx @fierst/blokd-ui add section-header`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add section-header`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/section-header`: `SectionHeader`.
 
@@ -3412,7 +3412,7 @@ export function SectionHeader({
 
 Compact radio segmented switcher (e.g., Day/Week/Month) with optional full-width layout.
 
-Install with `vp dlx @fierst/blokd-ui add segmented-control`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add segmented-control`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/segmented-control`: `SegmentedControl`.
 
@@ -3454,7 +3454,7 @@ export function* SegmentedControl(
 
 Mobile-friendly searchable Select / combobox with viewport-clamped opaque Popover dropdown, Lucide indicators, and keyboard nav.
 
-Install with `vp dlx @fierst/blokd-ui add select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/select`: `SelectOption`, `Select`.
 
@@ -3508,7 +3508,7 @@ export function* Select(
 
 Horizontal or vertical 1px hairline divider with optional centered text label.
 
-Install with `vp dlx @fierst/blokd-ui add separator`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add separator`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/separator`: `Separator`.
 
@@ -3542,7 +3542,7 @@ export function Separator({
 
 Opaque slide-over Sheet & mobile bottom drawer built on native <dialog> with cross-browser backdrop dismiss and safe-area padding.
 
-Install with `vp dlx @fierst/blokd-ui add sheet`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add sheet`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/sheet`: `SheetSide`, `Sheet`.
 
@@ -3588,7 +3588,7 @@ export function Sheet({
 
 Collapsible grouped sidebar navigation sections with active indicators and badge slots.
 
-Install with `vp dlx @fierst/blokd-ui add sidebar-nav`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add sidebar-nav`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/sidebar-nav`: `SidebarNavGroup`, `SidebarNav`.
 
@@ -3635,7 +3635,7 @@ export function* SidebarNav(
 
 Compact navigation popover with native links, optional icons, a current-page marker, and a reduced-motion-aware trigger.
 
-Install with `vp dlx @fierst/blokd-ui add site-menu`. Direct registry dependencies: theme, icon, popover. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add site-menu`. Direct registry dependencies: theme, icon, popover. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/site-menu`: `SiteMenu`.
 
@@ -3667,7 +3667,7 @@ export function SiteMenu({
 
 Accessible tactile range slider with dynamic filled track, live value badge, adaptive thumb geometry, and optional marks.
 
-Install with `vp dlx @fierst/blokd-ui add slider`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add slider`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/slider`: `Slider`.
 
@@ -3707,7 +3707,7 @@ export function* Slider(
 
 Compact inline SVG trend sparkline for table cells and compact KPI badges.
 
-Install with `vp dlx @fierst/blokd-ui add sparkline`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add sparkline`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/sparkline`: `Sparkline`.
 
@@ -3743,7 +3743,7 @@ export function Sparkline({
 
 Accessible SVG Spinner (xs/sm/md/lg) and container-scoped LoadingOverlay scrim.
 
-Install with `vp dlx @fierst/blokd-ui add spinner`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add spinner`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/spinner`: `Spinner`, `LoadingOverlay`.
 
@@ -3787,7 +3787,7 @@ export function LoadingOverlay({
 
 KPI metric card with tabular numerals, trend delta badge, optional inline SVG sparkline, and responsive StatGrid.
 
-Install with `vp dlx @fierst/blokd-ui add stat-card`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add stat-card`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/stat-card`: `StatCard`, `StatGrid`.
 
@@ -3831,7 +3831,7 @@ export function StatGrid(props: { class?: string; children?: View })
 
 Pulsing live operational status dot and multi-day service uptime bar strip.
 
-Install with `vp dlx @fierst/blokd-ui add status-dot`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add status-dot`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/status-dot`: `StatusDot`, `UptimeBar`.
 
@@ -3877,7 +3877,7 @@ export function UptimeBar({
 
 Responsive multi-step progress indicator plus Blokd-native yield* runWizard() generator flow.
 
-Install with `vp dlx @fierst/blokd-ui add stepper`. Direct registry dependencies: theme, icon, button. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add stepper`. Direct registry dependencies: theme, icon, button. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/stepper`: `StepItem`, `Stepper`, `WizardStepDef`, `runWizard`.
 
@@ -3931,7 +3931,7 @@ export function* runWizard<TState extends Record<string, any>>(
 
 Bottom-pinned floating bar for unsaved-changes prompts or bulk-selection actions with safe-area padding.
 
-Install with `vp dlx @fierst/blokd-ui add sticky-bar`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add sticky-bar`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/sticky-bar`: `StickyActionBar`.
 
@@ -3965,7 +3965,7 @@ export function StickyActionBar({
 
 Progressive live token stream renderer with blinking cursor caret.
 
-Install with `vp dlx @fierst/blokd-ui add streaming-text`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add streaming-text`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/streaming-text`: `StreamingText`.
 
@@ -3997,7 +3997,7 @@ export function StreamingText({
 
 Starter prompt and quick-reply pill chips for AI interfaces.
 
-Install with `vp dlx @fierst/blokd-ui add suggestion-chips`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add suggestion-chips`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/suggestion-chips`: `SuggestionChips`.
 
@@ -4031,7 +4031,7 @@ export function SuggestionChips({
 
 Clean pill toggle switch with smooth spring thumb slide, role='switch', and controlled/uncontrolled support.
 
-Install with `vp dlx @fierst/blokd-ui add switch`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add switch`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/switch`: `Switch`.
 
@@ -4066,7 +4066,7 @@ export function* Switch(
 
 Lightweight composable semantic Table primitives (TableHeader, TableBody, TableRow, TableHead, TableCell).
 
-Install with `vp dlx @fierst/blokd-ui add table`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add table`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/table`: `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.
 
@@ -4102,7 +4102,7 @@ export function TableCaption(props: { children?: View })
 
 Accessible Tabs supporting both segmented pill and underline styles with ArrowLeft/ArrowRight/Home/End keyboard focus management.
 
-Install with `vp dlx @fierst/blokd-ui add tabs`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add tabs`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/tabs`: `TabItem`, `Tabs`.
 
@@ -4143,7 +4143,7 @@ export function* Tabs(
 
 Multi-chip tag entry field with Enter/comma creation, Backspace removal, and maxTags enforcement.
 
-Install with `vp dlx @fierst/blokd-ui add tag-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add tag-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/tag-input`: `TagInput`.
 
@@ -4180,7 +4180,7 @@ export function* TagInput(
 
 Single-seed OKLCH token engine (zinc monochrome + 5 chromatic seeds), radius scale (none/sm/md/lg), cross-browser Light/Dark roles, and positionPopover() helper.
 
-Install with `vp dlx @fierst/blokd-ui add theme`. Direct registry dependencies: none. Direct npm dependencies: none.
+Install with `npx blokd-ui add theme`. Direct registry dependencies: none. Direct npm dependencies: none.
 
 Exports from `./ui/theme`: `ThemeMode`, `ThemePreset`, `ThemeRadius`, `ThemeDensity`, `ThemeConfig`, `THEME_PRESETS`, `themeState`, `setTheme`, `initTheme`, `positionPopover`, `navigateMenu`.
 
@@ -4319,7 +4319,7 @@ CSS tokens defined by the shared theme
 
 Accessible 12h/24h time selector with configurable minute step intervals.
 
-Install with `vp dlx @fierst/blokd-ui add time-picker`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add time-picker`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/time-picker`: `TimePicker`.
 
@@ -4355,7 +4355,7 @@ export function* TimePicker(
 
 Chronological activity feed and audit trail with status markers, Lucide icons, and monospace timestamps.
 
-Install with `vp dlx @fierst/blokd-ui add timeline`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add timeline`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/timeline`: `TimelineItem`, `Timeline`.
 
@@ -4394,7 +4394,7 @@ export function Timeline({
 
 signal()-driven crisp notification stack with mobile safe-area layout, auto-dismiss, and try/finally timer teardown.
 
-Install with `vp dlx @fierst/blokd-ui add toast`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add toast`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/toast`: `ToastTone`, `ToastItem`, `dismissToast`, `showToast`, `toast`, `Toaster`.
 
@@ -4444,7 +4444,7 @@ export function* Toaster()
 
 Toolbar pressed-state Toggle button and single/multiple selection ToggleGroup.
 
-Install with `vp dlx @fierst/blokd-ui add toggle`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add toggle`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/toggle`: `Toggle`, `ToggleOption`, `ToggleGroup`.
 
@@ -4502,7 +4502,7 @@ export function* ToggleGroup(
 
 Context-window and input/cached/output token breakdown bar.
 
-Install with `vp dlx @fierst/blokd-ui add token-usage`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add token-usage`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/token-usage`: `TokenUsageBar`.
 
@@ -4538,7 +4538,7 @@ export function TokenUsageBar({
 
 Expandable AI agent tool-invocation card displaying status badge, latency, arguments, and output.
 
-Install with `vp dlx @fierst/blokd-ui add tool-call-card`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add tool-call-card`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/tool-call-card`: `ToolCallCard`.
 
@@ -4578,7 +4578,7 @@ export function ToolCallCard({
 
 High-contrast inverted hover/focus Tooltip with configurable delay, alignment, Escape dismiss, and try/finally timer cleanup.
 
-Install with `vp dlx @fierst/blokd-ui add tooltip`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add tooltip`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/tooltip`: `Tooltip`.
 
@@ -4612,7 +4612,7 @@ export function* Tooltip(
 
 Multi-step product onboarding card plus Blokd-native yield* runTour() generator flow.
 
-Install with `vp dlx @fierst/blokd-ui add tour`. Direct registry dependencies: theme, icon, button. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add tour`. Direct registry dependencies: theme, icon, button. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/tour`: `TourStep`, `TourCard`, `runTour`.
 
@@ -4662,7 +4662,7 @@ export function* runTour(steps: readonly TourStep[]): Generator<View, boolean, a
 
 Expandable hierarchical file/folder/org tree with Lucide folder and file indicators.
 
-Install with `vp dlx @fierst/blokd-ui add tree-view`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add tree-view`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/tree-view`: `TreeNode`, `TreeView`.
 
@@ -4706,7 +4706,7 @@ export function* TreeView(
 
 Accessible screen-reader-only text wrapper and keyboard SkipLink to main content.
 
-Install with `vp dlx @fierst/blokd-ui add visually-hidden`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add visually-hidden`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
 Exports from `./ui/visually-hidden`: `VisuallyHidden`, `SkipLink`.
 
@@ -4738,7 +4738,7 @@ export function SkipLink({
 
 Durable @fierst/flow execution step graph visualizing done, replayed, running, waiting, and failed nodes.
 
-Install with `vp dlx @fierst/blokd-ui add workflow-graph`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add workflow-graph`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/workflow-graph`: `WorkflowNode`, `WorkflowGraph`.
 

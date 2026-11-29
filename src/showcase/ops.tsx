@@ -397,7 +397,7 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
 
                   <CodeBlock
                     filename={`src/ui/${selectedFile}.tsx`}
-                    code={`vp dlx @fierst/blokd-ui add ${selectedFile}\n# Zero-VDOM, OKLCH-themed, mobile-first`}
+                    code={`npx blokd-ui add ${selectedFile}\n# Zero-VDOM, OKLCH-themed, mobile-first`}
                   />
 
                   <DescriptionList
@@ -409,7 +409,7 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
                         term: 'Quick Copy',
                         detail: (
                           <CopyButton
-                            text={`vp dlx @fierst/blokd-ui add ${selectedFile}`}
+                            text={`npx blokd-ui add ${selectedFile}`}
                             label="Copy CLI"
                           />
                         ),

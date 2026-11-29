@@ -4,12 +4,11 @@ Blokd UI (`@fierst/blokd-ui`) is a source registry for Blokd applications. Insta
 
 ## Install and render your first component
 
-Start in the root of a Blokd project using Node.js 20.19 or later, `@fierst/blokd@^1.2.0`, and the Blokd Vite plugin.
+Use Node.js 20.19 or later. From the root of a Blokd project, add the button and install its icon dependency. To create a project first, run `npx blokd my-app`, then `cd my-app` and `npm install`.
 
 ```sh
-npx blokd-ui init
-npm install @lucide/icons
 npx blokd-ui add button
+npm install @lucide/icons
 ```
 
 In `src/main.tsx`, mount a button into the starter page's `#app` element.
@@ -28,7 +27,7 @@ render(
 );
 ```
 
-Run your project's development server (`vp dev` in the starter). Components import the shared stylesheet automatically. Import `./ui/theme.css` yourself on pages that use only the tokens or controller.
+Run your project's development server (`npm run dev` in the starter). Components import the shared stylesheet automatically. Import `./ui/theme.css` yourself on pages that use only the tokens or controller.
 
 ## Documentation
 

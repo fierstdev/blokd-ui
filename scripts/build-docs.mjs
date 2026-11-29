@@ -54,7 +54,7 @@ for (const item of items) {
   const block = [
     '## ' + slug,
     item.description,
-    'Install with `vp dlx @fierst/blokd-ui add ' +
+    'Install with `npx blokd-ui add ' +
       slug +
       '`. ' +
       'Direct registry dependencies: ' +

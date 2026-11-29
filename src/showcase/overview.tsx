@@ -348,7 +348,7 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
                         <strong style="font-size:1rem">Code-Owned Registry</strong>
                         <p style="margin:0; font-size:0.85rem; color:var(--blokd-on-surface-muted)">
                           Install any component into your repo with{' '}
-                          <code>vp dlx @fierst/blokd-ui add</code> and customize freely.
+                          <code>npx blokd-ui add</code> and customize freely.
                         </p>
                       </div>
                     ),
