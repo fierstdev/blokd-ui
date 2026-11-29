@@ -18,6 +18,7 @@
   "files": [
     "bin",
     "public/r",
+    "dist/downloads/example-block.js",
     "registry.json",
     "docs",
     "llms.txt",
@@ -30,7 +31,8 @@
   "scripts": {
     "build:docs": "node scripts/build-docs.mjs",
     "dev": "vp dev",
-    "build": "vp build",
+    "build": "vp build && npm run build:elements",
+    "build:elements": "vp build --config elements.config.ts && node scripts/bundle-elements.mjs",
     "build:registry": "node ./scripts/build-registry.mjs",
     "test": "vp test",
     "check": "vp check",

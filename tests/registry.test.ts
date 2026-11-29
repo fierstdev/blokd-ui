@@ -113,13 +113,14 @@ const EXPECTED_ITEMS = [
   'workflow-graph',
   'article-preview',
   'example-viewer',
+  'example-block',
   'site-menu',
 ];
 
 describe('Blokd UI Code-Owned Registry & CLI (109 Items)', () => {
   it('lists all 109 built registry items with non-empty embedded source manifests', async () => {
     const items = await listRegistryItems();
-    expect(items.length).toBe(109);
+    expect(items.length).toBe(110);
     const names = items.map((i) => i.name);
     for (const expected of EXPECTED_ITEMS) {
       expect(names).toContain(expected);

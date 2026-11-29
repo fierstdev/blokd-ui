@@ -317,7 +317,7 @@ See [the theme cookbook](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/docs/
 
 # Component and API reference
 
-The 107 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
+The 110 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
 
 - [accordion](#accordion) — Accordion
 - [alert](#alert) — Alert & Banner
@@ -340,6 +340,8 @@ The 107 registry items below are sorted by install slug. Each entry includes its
 - [chat-message](#chat-message) — ChatMessage & ChatList
 - [checkbox](#checkbox) — Checkbox, CheckboxGroup & RadioGroup
 - [citation-badge](#citation-badge) — CitationBadge & SourceList
+- [code-block](#code-block) — Code Block
+- [code-highlighter](#code-highlighter) — Code Highlighter
 - [collapsible](#collapsible) — Collapsible
 - [color-picker](#color-picker) — ColorPicker
 - [combobox](#combobox) — Combobox
@@ -357,6 +359,7 @@ The 107 registry items below are sorted by install slug. Each entry includes its
 - [donut-chart](#donut-chart) — DonutChart
 - [drawer](#drawer) — Drawer & yield* promptDrawer()
 - [empty-state](#empty-state) — EmptyState
+- [example-block](#example-block) — Example Block
 - [example-viewer](#example-viewer) — Example Viewer
 - [file-upload](#file-upload) — FileUpload
 - [footer](#footer) — Footer
@@ -1383,6 +1386,85 @@ export function SourceList({
 })
 ```
 
+## code-block
+
+Composable source, diffs and terminal output with copy controls.
+
+Install with `npx blokd-ui add code-block`. Direct registry dependencies: copy-button. Direct npm dependencies: none.
+
+Exports from `./ui/code-block`: `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter`, `CodeBlockCopyButton`, `CodeBlockLine`, `CodeBlockContent`.
+
+Minimal TSX usage
+
+```tsx
+import { CodeBlock } from './ui/code-block';
+
+(
+    <CodeBlock>
+      <CodeBlockContent lineNumbers>{'a\n\nb'}</CodeBlockContent>
+    </CodeBlock>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/code-block.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L398)
+
+API contracts
+
+```ts
+export function CodeBlock(
+  p: Part & { size?: 'sm' | 'default'; variant?: 'default' | 'destructive' },
+)
+
+export function CodeBlockHeader(p: Part)
+
+export function CodeBlockTitle(p: Part)
+
+export function CodeBlockActions(p: Part)
+
+export function CodeBlockFooter(p: Part)
+
+export function CodeBlockCopyButton(p: { value: string; class?: string })
+
+export function CodeBlockLine(
+  p: Part & { variant?: 'added' | 'removed' | 'highlighted' | 'default' },
+)
+
+export function CodeBlockContent(
+  p: Part & { wrap?: boolean; lineNumbers?: boolean; startLine?: number },
+)
+```
+
+## code-highlighter
+
+Lazy syntax highlighting and incremental streaming for code blocks.
+
+Install with `npx blokd-ui add code-highlighter`. Direct registry dependencies: code-block. Direct npm dependencies: shiki@^4.6.0.
+
+Exports from `./ui/code-highlighter`: `loadHighlighter`, `highlightCode`, `HighlightedCode`.
+
+Minimal TSX usage
+
+```tsx
+import { HighlightedCode } from './ui/code-highlighter';
+
+<HighlightedCode language="text" code="Hello" />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/code-highlighter.tsx)
+
+API contracts
+
+```ts
+export async function loadHighlighter(language: string)
+
+export async function highlightCode(code: string, language: string)
+
+export function* HighlightedCode(
+  props: { code: string; language: string; lineNumbers?: boolean },
+  ctx: Ctx,
+)
+```
+
 ## collapsible
 
 Accessible single disclosure section with preview slot and Lucide toggle control.
@@ -2128,11 +2210,35 @@ export function EmptyState({
 })
 ```
 
+## example-block
+
+A labeled preview surface for a live component.
+
+Install with `npx blokd-ui add example-block`. Direct registry dependencies: theme. Direct npm dependencies: none.
+
+Exports from `./ui/example-block`: `ExampleBlock`.
+
+Minimal TSX usage
+
+```tsx
+import { ExampleBlock } from './ui/example-block';
+
+<ExampleBlock title="Preview">Example</ExampleBlock>
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/example-block.tsx)
+
+API contracts
+
+```ts
+export function ExampleBlock(props: { title: string; children: View })
+```
+
 ## example-viewer
 
-Switch between a mounted live example and copyable source files without losing the example’s state.
+Inspect copyable source beneath a live example in an inline disclosure.
 
-Install with `npx blokd-ui add example-viewer`. Direct registry dependencies: theme, segmented-control, copy-button. Direct npm dependencies: none.
+Install with `npx blokd-ui add example-viewer`. Direct registry dependencies: example-block, code-block. Direct npm dependencies: none.
 
 Exports from `./ui/example-viewer`: `ExampleViewer`.
 
@@ -2156,14 +2262,13 @@ import { ExampleViewer } from './ui/example-viewer';
 API contracts
 
 ```ts
-export function* ExampleViewer(
-  props: {
-    title: string;
-    children: View;
-    files: readonly { filename: string; code: string }[];
-  },
-  ctx: Ctx,
-)
+export function ExampleViewer(props: {
+  title: string;
+  children: View;
+  files: readonly { filename: string; code: string }[];
+  sourcePanel?: View;
+  onSource?: () => void;
+})
 ```
 
 ## file-upload

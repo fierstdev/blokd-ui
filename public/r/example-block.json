@@ -1,0 +1,24 @@
+{
+  "name": "example-block",
+  "type": "ui:component",
+  "title": "Example Block",
+  "description": "A labeled preview surface for a live component.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ],
+  "files": [
+    {
+      "path": "src/ui/example-block.tsx",
+      "target": "src/ui/example-block.tsx",
+      "sha256": "f7837978d4ee6752882a2b2879064343cd7d8ab13d6782b6dc6ae76b3d5de9c0",
+      "content": "import './theme.css';\nimport './example-block.css';\nimport type { View } from '@fierst/blokd';\n\nexport function ExampleBlock(props: { title: string; children: View }) {\n  return (\n    <section aria-label={props.title} data-slot=\"example-block\">\n      {props.children}\n    </section>\n  );\n}\n"
+    },
+    {
+      "path": "src/ui/example-block.css",
+      "target": "src/ui/example-block.css",
+      "sha256": "6aeb67de86e6a8fb04a64025efef42fe8921895690eac3cc2f93aaceef55346f",
+      "content": "[data-slot='example-block'] {\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n  min-block-size: var(--blokd-example-height, 14rem);\n  padding: clamp(1rem, 4%, 2rem);\n  box-sizing: border-box;\n  background: var(--blokd-surface, light-dark(white, #191919));\n  color: var(--blokd-on-surface, light-dark(#202020, #eee));\n  border: 1px solid\n    var(\n      --blokd-border,\n      light-dark(\n        oklch(0.88 calc(var(--blokd-seed-chroma, 0.06) * 0.34) var(--blokd-seed-hue, 255)),\n        oklch(0.38 calc(var(--blokd-seed-chroma, 0.06) * 0.34) var(--blokd-seed-hue, 255))\n      )\n    );\n  border-radius: var(--blokd-radius-lg, 0.85rem);\n}\n"
+    }
+  ]
+}

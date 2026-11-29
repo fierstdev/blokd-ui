@@ -1584,15 +1584,28 @@
       ]
     },
     {
+      "name": "example-block",
+      "type": "ui:component",
+      "title": "Example Block",
+      "description": "A labeled preview surface for a live component.",
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ],
+      "files": [
+        "src/ui/example-block.tsx",
+        "src/ui/example-block.css"
+      ]
+    },
+    {
       "name": "example-viewer",
       "type": "ui:component",
       "title": "Example Viewer",
-      "description": "Switch between a mounted live example and copyable source files without losing the example’s state.",
+      "description": "Inspect copyable source beneath a live example in an inline disclosure.",
       "dependencies": [],
       "registryDependencies": [
-        "theme",
-        "segmented-control",
-        "copy-button"
+        "example-block",
+        "code-block"
       ],
       "files": [
         "src/ui/example-viewer.tsx"

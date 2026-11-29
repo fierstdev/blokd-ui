@@ -1,6 +1,7 @@
 import { CodeBlock, CodeBlockContent } from '../src/ui/code-block';
 import { HighlightedCode, loadHighlighter } from '../src/ui/code-highlighter';
 import { SiteMenu } from '../src/ui/site-menu.tsx';
+import { ExampleBlock } from '../src/ui/example-block';
 import { ExampleViewer } from '../src/ui/example-viewer.tsx';
 import { ArticlePreview } from '../src/ui/article-preview.tsx';
 import { describe, expect, it } from 'vite-plus/test';
@@ -116,6 +117,7 @@ const fixtures = {
   'article-preview': () => (
     <ArticlePreview title="Publishing revisions" href="/notes/revisions/" author="Editorial team" />
   ),
+  'example-block': () => <ExampleBlock title="Preview">Example</ExampleBlock>,
   'example-viewer': () => (
     <ExampleViewer
       title="Draft title"
