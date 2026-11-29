@@ -4,7 +4,7 @@ Blokd UI (`@fierst/blokd-ui`) is a source registry for Blokd applications. Insta
 
 ## Install and render your first component
 
-Use Node.js 20.19 or later. From the root of a Blokd project, add the button and install its icon dependency. To create a project first, run `npx blokd my-app`, then `cd my-app` and `npm install`.
+Use Node.js 20.19 or later. From the root of a Blokd project, add the button and install its icon dependency. To create a project first, run `npx blokd my-app --install`, then `cd my-app`.
 
 ```sh
 npx blokd-ui add button
