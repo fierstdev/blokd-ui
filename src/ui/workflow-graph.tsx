@@ -1,6 +1,6 @@
 import './theme.css';
 import { Check, Clock, Pause, Play, X } from '@lucide/icons';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 import { Badge, type BadgeTone } from './badge';
 import { Icon } from './icon';
 
@@ -9,7 +9,7 @@ const wgScope = scope`
     display: flex;
     flex-direction: column;
     gap: 0;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .wg-node {
     position: relative;
@@ -18,17 +18,17 @@ const wgScope = scope`
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.7rem 0.9rem;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
   }
-  .wg-node.st-waiting { border-color: var(--aster-warning-border); background: var(--aster-warning-subtle); }
-  .wg-node.st-running { border-color: var(--aster-primary-border); }
+  .wg-node.st-waiting { border-color: var(--blokd-warning-border); background: var(--blokd-warning-subtle); }
+  .wg-node.st-running { border-color: var(--blokd-primary-border); }
   .wg-conn {
     width: 1px;
     height: 16px;
-    background: var(--aster-border-strong);
+    background: var(--blokd-border-strong);
     margin-left: 1.45rem;
   }
   .wg-left { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
@@ -36,19 +36,19 @@ const wgScope = scope`
     width: 26px;
     height: 26px;
     border-radius: 9999px;
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
   }
   .wg-node.st-done .wg-ic,
-  .wg-node.st-replayed .wg-ic { background: var(--aster-success-subtle); border-color: var(--aster-success-border); color: var(--aster-on-success-subtle); }
-  .wg-node.st-waiting .wg-ic { background: var(--aster-surface); border-color: var(--aster-warning-border); color: var(--aster-warning); }
-  .wg-node.st-failed .wg-ic { background: var(--aster-danger-subtle); border-color: var(--aster-danger-border); color: var(--aster-danger); }
-  .wg-name { font-size: 0.85rem; font-weight: 600; color: var(--aster-on-surface); display: block; }
-  .wg-sub { font-family: var(--aster-font-mono); font-size: 0.74rem; color: var(--aster-on-surface-muted); }
+  .wg-node.st-replayed .wg-ic { background: var(--blokd-success-subtle); border-color: var(--blokd-success-border); color: var(--blokd-on-success-subtle); }
+  .wg-node.st-waiting .wg-ic { background: var(--blokd-surface); border-color: var(--blokd-warning-border); color: var(--blokd-warning); }
+  .wg-node.st-failed .wg-ic { background: var(--blokd-danger-subtle); border-color: var(--blokd-danger-border); color: var(--blokd-danger); }
+  .wg-name { font-size: 0.85rem; font-weight: 600; color: var(--blokd-on-surface); display: block; }
+  .wg-sub { font-family: var(--blokd-font-mono); font-size: 0.74rem; color: var(--blokd-on-surface-muted); }
 `;
 
 export interface WorkflowNode {

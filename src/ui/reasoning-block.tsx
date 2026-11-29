@@ -1,14 +1,14 @@
 import './theme.css';
 import { Brain, ChevronDown } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const rbScope = scope`
   :scope {
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
+    font-family: var(--blokd-font-sans);
     overflow: hidden;
   }
   summary {
@@ -20,21 +20,21 @@ const rbScope = scope`
     padding: 0.55rem 0.8rem;
     font-size: 0.8rem;
     font-weight: 500;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     cursor: pointer;
     user-select: none;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--aster-on-surface); }
+  summary:hover { color: var(--blokd-on-surface); }
   .rb-left { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .rb-chev { display: inline-flex; transition: transform var(--aster-dur-fast); }
+  .rb-chev { display: inline-flex; transition: transform var(--blokd-dur-fast); }
   :scope[open] .rb-chev { transform: rotate(180deg); }
   .rb-body {
     padding: 0.65rem 0.85rem 0.8rem;
-    border-top: 1px solid var(--aster-border);
-    background: var(--aster-surface);
+    border-top: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
     font-size: 0.8125rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     line-height: 1.55;
     white-space: pre-wrap;
   }

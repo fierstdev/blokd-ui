@@ -1,6 +1,6 @@
 import './theme.css';
 import { LoaderCircle, Search, X } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const srchScope = scope`
@@ -8,49 +8,49 @@ const srchScope = scope`
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0 0.55rem 0 0.7rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
-    font-family: var(--aster-font-sans);
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
+    font-family: var(--blokd-font-sans);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  :scope:focus-within { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .lead { color: var(--aster-on-surface-subtle); display: inline-flex; flex-shrink: 0; }
+  :scope:focus-within { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .lead { color: var(--blokd-on-surface-subtle); display: inline-flex; flex-shrink: 0; }
   input {
     flex: 1;
     min-width: 0;
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 1rem;
   }
   @media (min-width: 640px) { input { font-size: 0.875rem; } }
-  input::placeholder { color: var(--aster-on-surface-subtle); }
+  input::placeholder { color: var(--blokd-on-surface-subtle); }
   .clr-btn {
     width: 24px;
     height: 24px;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
   }
-  .clr-btn:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .clr-btn:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .kbd-hint {
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.7rem;
     padding: 0.1rem 0.35rem;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
 `;
 

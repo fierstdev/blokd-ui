@@ -1,20 +1,20 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const bcScope = scope`
   :scope {
     display: grid;
     gap: 0.5rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     min-width: 0;
   }
-  .bc-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.8rem; color: var(--aster-on-surface-muted); min-height: 1.25rem; }
-  .bc-val { font-family: var(--aster-font-mono); font-weight: 600; color: var(--aster-on-surface); }
+  .bc-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.8rem; color: var(--blokd-on-surface-muted); min-height: 1.25rem; }
+  .bc-val { font-family: var(--blokd-font-mono); font-weight: 600; color: var(--blokd-on-surface); }
   svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .grid-line { stroke: var(--aster-border); stroke-dasharray: 3 3; }
-  .bar-rect { fill: var(--aster-primary); transition: opacity var(--aster-dur-fast); cursor: pointer; }
+  .grid-line { stroke: var(--blokd-border); stroke-dasharray: 3 3; }
+  .bar-rect { fill: var(--blokd-primary); transition: opacity var(--blokd-dur-fast); cursor: pointer; }
   .bar-rect.is-dim { opacity: 0.45; }
-  .axis-lbl { fill: var(--aster-on-surface-subtle); font-size: 11px; font-family: var(--aster-font-sans); }
+  .axis-lbl { fill: var(--blokd-on-surface-subtle); font-size: 11px; font-family: var(--blokd-font-sans); }
 `;
 
 export interface ChartDatum {

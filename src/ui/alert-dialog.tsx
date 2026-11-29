@@ -1,6 +1,6 @@
 import './theme.css';
 import { AlertTriangle } from '@lucide/icons';
-import { scope, signal, type Ctx, type View } from '@fierst/aster';
+import { scope, signal, type Ctx, type View } from '@fierst/blokd';
 import { Dialog } from './dialog';
 import { Button } from './button';
 import { Input } from './input';
@@ -12,14 +12,14 @@ const adScope = scope`
     width: 38px;
     height: 38px;
     border-radius: 9999px;
-    background: var(--aster-danger-subtle);
-    color: var(--aster-danger);
-    border: 1px solid var(--aster-danger-border);
+    background: var(--blokd-danger-subtle);
+    color: var(--blokd-danger);
+    border: 1px solid var(--blokd-danger-border);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
   }
-  .ad-copy { display: grid; gap: 0.65rem; flex: 1; min-width: 0; font-size: 0.86rem; color: var(--aster-on-surface-muted); }
+  .ad-copy { display: grid; gap: 0.65rem; flex: 1; min-width: 0; font-size: 0.86rem; color: var(--blokd-on-surface-muted); }
 `;
 
 export function* AlertDialog(
@@ -98,8 +98,8 @@ export function* AlertDialog(
 }
 
 /**
- * Aster-native `yield*` Destructive Guard Flow (supports optional slug typing confirmation):
- *   const ok = yield* confirmDestructive({ title: 'Delete project?', description: '...', confirmPhrase: 'aster-cloud' });
+ * Blokd-native `yield*` Destructive Guard Flow (supports optional slug typing confirmation):
+ *   const ok = yield* confirmDestructive({ title: 'Delete project?', description: '...', confirmPhrase: 'blokd-cloud' });
  */
 export function* confirmDestructive(opts: {
   title: string;

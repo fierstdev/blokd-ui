@@ -1,5 +1,5 @@
 import { FolderTree, Inbox, PanelBottom, PanelRight, Rocket } from '@lucide/icons';
-import { type Ctx } from '@fierst/aster';
+import { type Ctx } from '@fierst/blokd';
 import { PageHeader } from '../ui/page-header.tsx';
 import { FilterBar } from '../ui/command-bar.tsx';
 import { SearchInput } from '../ui/search-input.tsx';
@@ -222,7 +222,7 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
               >
                 <div style="display:grid; gap:0.35rem; min-width:200px">
                   <strong>On-Call SRE Rotation</strong>
-                  <span style="font-size:0.8rem; color:var(--aster-on-surface-muted)">
+                  <span style="font-size:0.8rem; color:var(--blokd-on-surface-muted)">
                     Primary: Ada Lovelace · Secondary: Grace Hopper
                   </span>
                 </div>
@@ -388,7 +388,7 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
                       <span>Selected: {selectedFile}</span>
                     </span>
                     <div style="display:flex; gap:0.5rem; align-items:center">
-                      <span style="font-size:0.78rem; color:var(--aster-on-surface-muted)">
+                      <span style="font-size:0.78rem; color:var(--blokd-on-surface-muted)">
                         Right-click or
                       </span>
                       <KbdGroup keys={['⌘', 'K']} />
@@ -397,19 +397,19 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
 
                   <CodeBlock
                     filename={`src/ui/${selectedFile}.tsx`}
-                    code={`vp dlx @fierst/ui add ${selectedFile}\n# Zero-VDOM, OKLCH-themed, mobile-first`}
+                    code={`vp dlx @fierst/blokd-ui add ${selectedFile}\n# Zero-VDOM, OKLCH-themed, mobile-first`}
                   />
 
                   <DescriptionList
                     striped
                     items={[
-                      { term: 'Runtime', detail: 'Zero-VDOM Generator (@fierst/aster)' },
+                      { term: 'Runtime', detail: 'Zero-VDOM Generator (@fierst/blokd)' },
                       { term: 'Shortcut', detail: <Kbd>⌘K</Kbd> },
                       {
                         term: 'Quick Copy',
                         detail: (
                           <CopyButton
-                            text={`vp dlx @fierst/ui add ${selectedFile}`}
+                            text={`vp dlx @fierst/blokd-ui add ${selectedFile}`}
                             label="Copy CLI"
                           />
                         ),
@@ -428,7 +428,7 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
               <Avatar name="Ada Lovelace" size="md" status="online" />
               <div>
                 <strong style="font-size:0.88rem; display:block">Ada Lovelace</strong>
-                <span style="font-size:0.78rem; color:var(--aster-on-surface-muted)">
+                <span style="font-size:0.78rem; color:var(--blokd-on-surface-muted)">
                   Release Captain · Live Stream
                 </span>
               </div>
@@ -493,7 +493,7 @@ export function* OpsWorkspace(_props: Record<string, any>, ctx: Ctx) {
             </Button>
           }
         >
-          <p style="margin:0; font-size:0.88rem; color:var(--aster-on-surface-muted)">
+          <p style="margin:0; font-size:0.88rem; color:var(--blokd-on-surface-muted)">
             Trigger deployments or inspect logs without losing scroll position on mobile viewports.
           </p>
         </Drawer>

@@ -9,7 +9,7 @@ import {
   Sparkles,
   Trash2,
 } from '@lucide/icons';
-import { type Ctx } from '@fierst/aster';
+import { type Ctx } from '@fierst/blokd';
 import { PageHeader } from '../ui/page-header.tsx';
 import { Navbar } from '../ui/navbar.tsx';
 import { Menubar } from '../ui/menubar.tsx';
@@ -44,7 +44,7 @@ export function* OverlaysWorkspace(_props: Record<string, any>, ctx: Ctx) {
           <PageHeader
             eyebrow="Navigation & Flows"
             title="Menus, Overlays, Layout & yield* Flows"
-            description="Test native <dialog> overlays, Popover API menus, responsive layout primitives, and all 8 Aster yield* flows."
+            description="Test native <dialog> overlays, Popover API menus, responsive layout primitives, and all 8 Blokd yield* flows."
           />
 
           <Card
@@ -159,7 +159,7 @@ export function* OverlaysWorkspace(_props: Record<string, any>, ctx: Ctx) {
               <Popover id="demo-popover">
                 <div style="padding:0.85rem; max-width:260px; display:grid; gap:0.4rem">
                   <strong>HTML Popover API</strong>
-                  <p style="margin:0; font-size:0.82rem; color:var(--aster-on-surface-muted)">
+                  <p style="margin:0; font-size:0.82rem; color:var(--blokd-on-surface-muted)">
                     Zero-JS light-dismiss top-layer popover powered by native{' '}
                     <code>popover="auto"</code>.
                   </p>
@@ -232,13 +232,13 @@ export function* OverlaysWorkspace(_props: Record<string, any>, ctx: Ctx) {
                       label: 'Ecosystem',
                       links: [
                         {
-                          title: '@fierst/aster',
+                          title: '@fierst/blokd',
                           description: 'Zero-VDOM generator framework',
-                          href: '#aster',
+                          href: '#blokd',
                           icon: Sparkles,
                         },
                         {
-                          title: '@fierst/ui',
+                          title: '@fierst/blokd-ui',
                           description: '104 code-owned UI components',
                           href: '#ui',
                           icon: Layers,
@@ -289,8 +289,8 @@ export function* OverlaysWorkspace(_props: Record<string, any>, ctx: Ctx) {
                           description="16:9 locked aspect ratio + TourCard preview."
                         />
                         <AspectRatio ratio={16 / 9}>
-                          <div style="width:100%; height:100%; display:grid; place-items:center; background:var(--aster-surface-muted); border:1px solid var(--aster-border); border-radius:var(--aster-radius-md)">
-                            <span style="font-size:0.85rem; color:var(--aster-on-surface-muted)">
+                          <div style="width:100%; height:100%; display:grid; place-items:center; background:var(--blokd-surface-muted); border:1px solid var(--blokd-border); border-radius:var(--blokd-radius-md)">
+                            <span style="font-size:0.85rem; color:var(--blokd-on-surface-muted)">
                               16:9 AspectRatio Preview
                               <VisuallyHidden>Accessible screen-reader description</VisuallyHidden>
                             </span>
@@ -300,7 +300,7 @@ export function* OverlaysWorkspace(_props: Record<string, any>, ctx: Ctx) {
                           step={{
                             id: 'demo-tour',
                             title:
-                              tourIdx === 0 ? 'Welcome to AsterUI' : 'Built for Keyboard & Mobile',
+                              tourIdx === 0 ? 'Welcome to Blokd UI' : 'Built for Keyboard & Mobile',
                             description:
                               'Step through onboarding highlights using TourCard or runTour().',
                           }}
@@ -346,7 +346,7 @@ export function* OverlaysWorkspace(_props: Record<string, any>, ctx: Ctx) {
               </Button>
             }
           >
-            <p style="margin:0; font-size:0.88rem; color:var(--aster-on-surface-muted)">
+            <p style="margin:0; font-size:0.88rem; color:var(--blokd-on-surface-muted)">
               Press Escape or click outside to dismiss cleanly across all browsers.
             </p>
           </Dialog>

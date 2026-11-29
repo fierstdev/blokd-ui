@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const spScope = scope`
   :scope { display: inline-block; vertical-align: middle; }
@@ -32,12 +32,12 @@ export function Sparkline({
     .join(' ');
   const stroke =
     tone === 'success'
-      ? 'var(--aster-success)'
+      ? 'var(--blokd-success)'
       : tone === 'warning'
-        ? 'var(--aster-warning)'
+        ? 'var(--blokd-warning)'
         : tone === 'danger'
-          ? 'var(--aster-danger)'
-          : 'var(--aster-primary)';
+          ? 'var(--blokd-danger)'
+          : 'var(--blokd-primary)';
 
   return (
     <svg

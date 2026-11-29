@@ -1,6 +1,6 @@
 import './theme.css';
 import { ArrowLeft, ArrowRight } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Badge, type BadgeTone } from './badge';
 import { Icon } from './icon';
 
@@ -9,46 +9,46 @@ const kbScope = scope`
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 0.9rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .kb-col {
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
     padding: 0.75rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
     min-width: 0;
   }
   .kb-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.15rem; }
-  .kb-title { font-size: 0.84rem; font-weight: 600; color: var(--aster-on-surface); }
+  .kb-title { font-size: 0.84rem; font-weight: 600; color: var(--blokd-on-surface); }
   .kb-cards { display: grid; gap: 0.55rem; }
   .kb-card {
     padding: 0.75rem 0.85rem;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
     display: grid;
     gap: 0.45rem;
   }
-  .kb-card-title { font-size: 0.84rem; font-weight: 550; color: var(--aster-on-surface); }
-  .kb-card-meta { font-size: 0.76rem; color: var(--aster-on-surface-muted); }
+  .kb-card-title { font-size: 0.84rem; font-weight: 550; color: var(--blokd-on-surface); }
+  .kb-card-meta { font-size: 0.76rem; color: var(--blokd-on-surface-muted); }
   .kb-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
   .kb-move { display: inline-flex; gap: 0.25rem; }
   .kb-mv-btn {
     width: 24px;
     height: 24px;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-muted);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
   }
-  .kb-mv-btn:hover:not(:disabled) { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .kb-mv-btn:hover:not(:disabled) { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .kb-mv-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 `;
 

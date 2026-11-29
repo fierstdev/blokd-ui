@@ -1,6 +1,6 @@
 import './theme.css';
 import { navigateMenu } from './theme';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 
 const cmScope = scope`
   :scope { display: block; }
@@ -10,7 +10,7 @@ const cmScope = scope`
     min-width: 196px;
     max-width: calc(100vw - 1.5rem);
     padding: 0.35rem;
-    border-radius: var(--aster-radius-md);
+    border-radius: var(--blokd-radius-md);
     display: grid;
     gap: 2px;
   }
@@ -23,22 +23,22 @@ const cmScope = scope`
     gap: 1rem;
     padding: 0.4rem 0.65rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
     text-align: left;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
-  .cm-item:hover:not(:disabled) { background: var(--aster-surface-muted); }
+  .cm-item:hover:not(:disabled) { background: var(--blokd-surface-muted); }
   .cm-item:disabled { opacity: 0.45; cursor: not-allowed; }
-  .cm-item.is-danger { color: var(--aster-danger); }
-  .cm-item.is-danger:hover:not(:disabled) { background: var(--aster-danger-subtle); color: var(--aster-on-danger-subtle); }
-  .cm-kbd { font-family: var(--aster-font-mono); font-size: 0.72rem; color: var(--aster-on-surface-subtle); }
-  .cm-sep { height: 1px; background: var(--aster-border); margin: 0.25rem 0.35rem; }
+  .cm-item.is-danger { color: var(--blokd-danger); }
+  .cm-item.is-danger:hover:not(:disabled) { background: var(--blokd-danger-subtle); color: var(--blokd-on-danger-subtle); }
+  .cm-kbd { font-family: var(--blokd-font-mono); font-size: 0.72rem; color: var(--blokd-on-surface-subtle); }
+  .cm-sep { height: 1px; background: var(--blokd-border); margin: 0.25rem 0.35rem; }
 `;
 
 export interface ContextMenuItem {
@@ -127,7 +127,7 @@ export function* ContextMenu(
             role="menu"
             aria-label="Actions"
             onKeyDown={navigateMenu}
-            class="aster-surface-popover cm-panel"
+            class="blokd-surface-popover cm-panel"
             style={{ left: `${x}px`, top: `${y}px` }}
             on:pointerdown={(e: Event) => e.stopPropagation()}
           >

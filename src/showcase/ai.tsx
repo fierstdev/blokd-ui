@@ -1,5 +1,5 @@
 import { Sparkles } from '@lucide/icons';
-import { type Ctx } from '@fierst/aster';
+import { type Ctx } from '@fierst/blokd';
 import { PageHeader } from '../ui/page-header.tsx';
 import { ChatList, ChatMessage } from '../ui/chat-message.tsx';
 import { PromptInput } from '../ui/prompt-input.tsx';
@@ -97,7 +97,7 @@ export function* AiStudioWorkspace(_props: Record<string, any>, ctx: Ctx) {
                           {m.role === 'assistant' ? (
                             <CitationBadge
                               index={1}
-                              href="https://github.com/fierstdev/ui"
+                              href="https://github.com/fierstdev/blokd-ui"
                               title="Edge Diagnostics"
                             />
                           ) : null}
@@ -125,8 +125,8 @@ export function* AiStudioWorkspace(_props: Record<string, any>, ctx: Ctx) {
 
               <SourceList
                 sources={[
-                  { title: 'Edge Telemetry Runbook', href: 'https://github.com/fierstdev/ui' },
-                  { title: 'Aster Generator Flows', href: 'https://github.com/fierstdev/aster' },
+                  { title: 'Edge Telemetry Runbook', href: 'https://github.com/fierstdev/blokd-ui' },
+                  { title: 'Blokd Generator Flows', href: 'https://github.com/fierstdev/blokd' },
                 ]}
               />
 

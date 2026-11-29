@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const switchScope = scope`
   :scope {
@@ -13,8 +13,8 @@ const switchScope = scope`
   }
   :scope.is-disabled { opacity: 0.5; cursor: not-allowed; }
   .copy { display: grid; gap: 0.1rem; }
-  .label { font-size: 0.875rem; font-weight: 500; color: var(--aster-on-surface); }
-  .desc { font-size: 0.8125rem; color: var(--aster-on-surface-muted); }
+  .label { font-size: 0.875rem; font-weight: 500; color: var(--blokd-on-surface); }
+  .desc { font-size: 0.8125rem; color: var(--blokd-on-surface-muted); }
 
   .track {
     position: relative;
@@ -23,24 +23,24 @@ const switchScope = scope`
     padding: 2px;
     border-radius: 9999px;
     border: 1px solid transparent;
-    background: var(--aster-border-strong);
+    background: var(--blokd-border-strong);
     display: inline-flex;
     align-items: center;
     cursor: inherit;
     flex-shrink: 0;
     transition:
-      background-color var(--aster-dur-med) var(--aster-ease-standard),
-      box-shadow var(--aster-dur-fast) var(--aster-ease-standard);
+      background-color var(--blokd-dur-med) var(--blokd-ease-standard),
+      box-shadow var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
-  .track:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
-  .track.is-on { background: var(--aster-primary); }
+  .track:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
+  .track.is-on { background: var(--blokd-primary); }
   .thumb {
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background: var(--aster-on-primary);
-    box-shadow: var(--aster-shadow-sm);
-    transition: transform var(--aster-dur-med) var(--aster-ease-spring);
+    background: var(--blokd-on-primary);
+    box-shadow: var(--blokd-shadow-sm);
+    transition: transform var(--blokd-dur-med) var(--blokd-ease-spring);
   }
   .track:not(.is-on) .thumb { background: #ffffff; }
   .track.is-on .thumb { transform: translateX(18px); }

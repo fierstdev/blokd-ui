@@ -1,30 +1,30 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const curScope = scope`
-  :scope { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .cur-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .cur-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .cur-wrap {
     display: flex;
     align-items: center;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0 0.75rem;
     gap: 0.45rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .cur-wrap:focus-within { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .cur-sym { color: var(--aster-on-surface-muted); font-weight: 500; }
+  .cur-wrap:focus-within { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .cur-sym { color: var(--blokd-on-surface-muted); font-weight: 500; }
   .cur-code {
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.72rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     padding: 0.1rem 0.35rem;
-    border-radius: var(--aster-radius-xs);
-    background: var(--aster-surface-muted);
+    border-radius: var(--blokd-radius-xs);
+    background: var(--blokd-surface-muted);
   }
   input {
     flex: 1;
@@ -32,8 +32,8 @@ const curScope = scope`
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-mono);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-mono);
     font-variant-numeric: tabular-nums;
     font-size: 1rem;
   }
@@ -55,7 +55,7 @@ export function* CurrencyInput(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-cur-${++curSeq}`;
+  const uid = `blokd-cur-${++curSeq}`;
   let lastValue = props.value;
   let lastCode = props.currency;
   const initial = props.value ?? props.defaultValue;

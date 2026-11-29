@@ -1,25 +1,25 @@
 import './theme.css';
 import { ChevronRight } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const jvScope = scope`
   :scope {
     padding: 0.75rem 0.9rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    font-family: var(--blokd-font-mono);
     font-size: 0.78rem;
     line-height: 1.6;
     overflow-x: auto;
   }
   .jv-row { display: flex; align-items: baseline; gap: 0.25rem; }
-  .jv-children { padding-left: 1.15rem; border-left: 1px solid var(--aster-border); margin-left: 0.45rem; }
+  .jv-children { padding-left: 1.15rem; border-left: 1px solid var(--blokd-border); margin-left: 0.45rem; }
   .jv-tog {
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-subtle);
+    color: var(--blokd-on-surface-subtle);
     padding: 0;
     cursor: pointer;
     display: inline-flex;
@@ -27,14 +27,14 @@ const jvScope = scope`
     gap: 0.2rem;
     font: inherit;
   }
-  .jv-chev { display: inline-flex; transition: transform var(--aster-dur-fast); }
+  .jv-chev { display: inline-flex; transition: transform var(--blokd-dur-fast); }
   .jv-chev.is-open { transform: rotate(90deg); }
-  .jv-key { color: var(--aster-on-surface); font-weight: 550; }
-  .jv-str { color: var(--aster-success); }
-  .jv-num { color: var(--aster-primary); }
-  .jv-bool { color: var(--aster-warning); }
-  .jv-null { color: var(--aster-on-surface-subtle); font-style: italic; }
-  .jv-punct { color: var(--aster-on-surface-subtle); }
+  .jv-key { color: var(--blokd-on-surface); font-weight: 550; }
+  .jv-str { color: var(--blokd-success); }
+  .jv-num { color: var(--blokd-primary); }
+  .jv-bool { color: var(--blokd-warning); }
+  .jv-null { color: var(--blokd-on-surface-subtle); font-style: italic; }
+  .jv-punct { color: var(--blokd-on-surface-subtle); }
 `;
 
 export function* JsonViewer(

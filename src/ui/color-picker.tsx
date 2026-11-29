@@ -1,19 +1,19 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { positionPopover } from './theme';
 
 const cpScope = scope`
-  :scope { display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .cp-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .cp-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .cp-trigger {
     width: 100%;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0 0.7rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
     display: flex;
     align-items: center;
     gap: 0.55rem;
@@ -22,21 +22,21 @@ const cpScope = scope`
     cursor: pointer;
     text-align: left;
   }
-  .cp-trigger:hover { border-color: var(--aster-border-strong); }
+  .cp-trigger:hover { border-color: var(--blokd-border-strong); }
   .cp-dot {
     width: 18px;
     height: 18px;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     border: 1px solid rgba(0, 0, 0, 0.14);
     flex-shrink: 0;
   }
-  .cp-hex { font-family: var(--aster-font-mono); font-size: 0.8125rem; }
+  .cp-hex { font-family: var(--blokd-font-mono); font-size: 0.8125rem; }
   .cp-pop {
     position: fixed;
     inset: auto;
     margin: 0;
     padding: 0.75rem;
-    border-radius: var(--aster-radius-lg);
+    border-radius: var(--blokd-radius-lg);
     width: 244px;
     display: grid;
     gap: 0.65rem;
@@ -46,25 +46,25 @@ const cpScope = scope`
   .cp-sw {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     border: 2px solid transparent;
     cursor: pointer;
-    transition: transform var(--aster-dur-fast);
+    transition: transform var(--blokd-dur-fast);
   }
   .cp-sw:hover { transform: scale(1.1); }
-  .cp-sw.is-active { border-color: var(--aster-on-surface); }
+  .cp-sw.is-active { border-color: var(--blokd-on-surface); }
   .cp-row { display: flex; align-items: center; gap: 0.45rem; }
-  .cp-native { width: 34px; height: 32px; padding: 0; border: 1px solid var(--aster-border); border-radius: var(--aster-radius-xs); background: transparent; cursor: pointer; }
+  .cp-native { width: 34px; height: 32px; padding: 0; border: 1px solid var(--blokd-border); border-radius: var(--blokd-radius-xs); background: transparent; cursor: pointer; }
   .cp-text {
     flex: 1;
     min-width: 0;
     height: 32px;
     padding: 0 0.5rem;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-mono);
     font-size: 0.8rem;
   }
 `;
@@ -97,7 +97,7 @@ export function* ColorPicker(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-cp-${++cpSeq}`;
+  const uid = `blokd-cp-${++cpSeq}`;
   const popId = `${uid}-pop`;
   let internal = props.defaultValue ?? '#2563eb';
 
@@ -128,7 +128,7 @@ export function* ColorPicker(
           <span class="cp-dot" style={{ background: current }} />
           <span class="cp-hex">{current.toUpperCase()}</span>
         </button>
-        <div id={popId} popover="auto" class="aster-surface-popover cp-pop" on:toggle={onToggle}>
+        <div id={popId} popover="auto" class="blokd-surface-popover cp-pop" on:toggle={onToggle}>
           <div class="cp-grid">
             {swatches.map((hex) => (
               <button

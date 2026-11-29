@@ -1,23 +1,23 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Button } from './button';
 
 const cbScope = scope`
   :scope {
     position: fixed;
-    left: calc(0.75rem + var(--aster-safe-left));
-    right: calc(0.75rem + var(--aster-safe-right));
-    bottom: calc(0.75rem + var(--aster-safe-bottom));
+    left: calc(0.75rem + var(--blokd-safe-left));
+    right: calc(0.75rem + var(--blokd-safe-right));
+    bottom: calc(0.75rem + var(--blokd-safe-bottom));
     z-index: 55;
     max-width: 520px;
     padding: 1rem 1.15rem;
-    border-radius: var(--aster-radius-lg);
+    border-radius: var(--blokd-radius-lg);
     display: grid;
     gap: 0.75rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
-  .cb-title { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--aster-on-surface); }
-  .cb-desc { margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--aster-on-surface-muted); line-height: 1.45; }
+  .cb-title { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--blokd-on-surface); }
+  .cb-desc { margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--blokd-on-surface-muted); line-height: 1.45; }
   .cb-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; }
 `;
 
@@ -43,7 +43,7 @@ export function* ConsentBanner(
       <div
         role="dialog"
         aria-label="Privacy preferences"
-        class={['aster-surface-popover', cbScope, props.class].filter(Boolean).join(' ')}
+        class={['blokd-surface-popover', cbScope, props.class].filter(Boolean).join(' ')}
       >
         <div>
           <p class="cb-title">{props.title ?? 'Cookie Preferences'}</p>

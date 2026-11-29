@@ -1,6 +1,6 @@
 import './theme.css';
 import { Check } from '@lucide/icons';
-import { scope, signal, type View } from '@fierst/aster';
+import { scope, signal, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 import { Button } from './button';
 
@@ -12,7 +12,7 @@ const stepScope = scope`
     list-style: none;
     margin: 0;
     padding: 0;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   @media (min-width: 640px) {
     :scope {
@@ -42,17 +42,17 @@ const stepScope = scope`
       left: 34px;
       right: 10px;
       height: 1px;
-      background: var(--aster-border);
+      background: var(--blokd-border);
     }
-    .st-item.is-done:not(:last-child)::after { background: var(--aster-primary); }
+    .st-item.is-done:not(:last-child)::after { background: var(--blokd-primary); }
   }
   .st-dot {
     width: 28px;
     height: 28px;
     border-radius: 9999px;
-    border: 1.5px solid var(--aster-border-strong);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-muted);
+    border: 1.5px solid var(--blokd-border-strong);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-muted);
     font-size: 0.78rem;
     font-weight: 600;
     display: inline-grid;
@@ -60,22 +60,22 @@ const stepScope = scope`
     flex-shrink: 0;
     position: relative;
     z-index: 1;
-    transition: background-color var(--aster-dur-fast), border-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), border-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
   .st-item.is-active .st-dot {
-    border-color: var(--aster-primary);
-    color: var(--aster-primary);
-    background: var(--aster-primary-subtle);
+    border-color: var(--blokd-primary);
+    color: var(--blokd-primary);
+    background: var(--blokd-primary-subtle);
   }
   .st-item.is-done .st-dot {
-    border-color: var(--aster-primary);
-    background: var(--aster-primary);
-    color: var(--aster-on-primary);
+    border-color: var(--blokd-primary);
+    background: var(--blokd-primary);
+    color: var(--blokd-on-primary);
   }
   .st-copy { display: grid; gap: 0.1rem; min-width: 0; }
-  .st-title { font-size: 0.84rem; font-weight: 600; color: var(--aster-on-surface); }
-  .st-item.is-upcoming .st-title { color: var(--aster-on-surface-muted); font-weight: 500; }
-  .st-desc { font-size: 0.76rem; color: var(--aster-on-surface-muted); }
+  .st-title { font-size: 0.84rem; font-weight: 600; color: var(--blokd-on-surface); }
+  .st-item.is-upcoming .st-title { color: var(--blokd-on-surface-muted); font-weight: 500; }
+  .st-desc { font-size: 0.76rem; color: var(--blokd-on-surface-muted); }
 `;
 
 const wizScope = scope`
@@ -83,10 +83,10 @@ const wizScope = scope`
     display: grid;
     gap: 1.15rem;
     padding: 1.25rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
   }
   .wiz-footer {
     display: flex;
@@ -94,7 +94,7 @@ const wizScope = scope`
     justify-content: space-between;
     gap: 0.5rem;
     padding-top: 0.85rem;
-    border-top: 1px solid var(--aster-border);
+    border-top: 1px solid var(--blokd-border);
   }
 `;
 
@@ -164,7 +164,7 @@ export interface WizardStepDef<TState> {
 }
 
 /**
- * Aster-native `yield*` Multi-Step Wizard Flow!
+ * Blokd-native `yield*` Multi-Step Wizard Flow!
  * Walks the user through typed steps and returns the completed state (or `null` if cancelled):
  *   const config = yield* runWizard(steps, { name: '', region: 'pdx' });
  */

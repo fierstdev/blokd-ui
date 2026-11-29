@@ -1,4 +1,4 @@
-name: Publish @fierst/ui to npm
+name: Publish @fierst/blokd-ui to npm
 
 on:
   push:
@@ -54,7 +54,7 @@ jobs:
           npm pack --dry-run
 
   publish:
-    name: Publish @fierst/ui (OIDC)
+    name: Publish @fierst/blokd-ui (OIDC)
     needs: verify
     runs-on: ubuntu-latest
     environment: npm-publish

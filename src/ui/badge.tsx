@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const badgeScope = scope`
   :scope {
@@ -7,8 +7,8 @@ const badgeScope = scope`
     align-items: center;
     gap: 0.35rem;
     padding: 0.15rem 0.55rem;
-    border-radius: var(--aster-radius-badge);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-badge);
+    font-family: var(--blokd-font-sans);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.35;
@@ -16,29 +16,29 @@ const badgeScope = scope`
     white-space: nowrap;
   }
   :scope.tone-neutral {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
-    border-color: var(--aster-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
+    border-color: var(--blokd-border);
   }
   :scope.tone-primary {
-    background: var(--aster-primary-subtle);
-    color: var(--aster-on-primary-subtle);
-    border-color: var(--aster-primary-border);
+    background: var(--blokd-primary-subtle);
+    color: var(--blokd-on-primary-subtle);
+    border-color: var(--blokd-primary-border);
   }
   :scope.tone-success {
-    background: var(--aster-success-subtle);
-    color: var(--aster-on-success-subtle);
-    border-color: var(--aster-success-border);
+    background: var(--blokd-success-subtle);
+    color: var(--blokd-on-success-subtle);
+    border-color: var(--blokd-success-border);
   }
   :scope.tone-warning {
-    background: var(--aster-warning-subtle);
-    color: var(--aster-on-warning-subtle);
-    border-color: var(--aster-warning-border);
+    background: var(--blokd-warning-subtle);
+    color: var(--blokd-on-warning-subtle);
+    border-color: var(--blokd-warning-border);
   }
   :scope.tone-danger {
-    background: var(--aster-danger-subtle);
-    color: var(--aster-on-danger-subtle);
-    border-color: var(--aster-danger-border);
+    background: var(--blokd-danger-subtle);
+    color: var(--blokd-on-danger-subtle);
+    border-color: var(--blokd-danger-border);
   }
   .dot {
     width: 6px;

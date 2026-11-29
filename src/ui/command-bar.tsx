@@ -1,6 +1,6 @@
 import './theme.css';
 import { X } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { SearchInput } from './search-input';
 import { Icon } from './icon';
 
@@ -11,7 +11,7 @@ const fbScope = scope`
     align-items: center;
     justify-content: space-between;
     gap: 0.6rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .fb-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; flex: 1; min-width: 200px; }
   .fb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
@@ -21,26 +21,26 @@ const fbScope = scope`
     gap: 0.3rem;
     height: 30px;
     padding: 0 0.6rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-muted);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-muted);
     font: inherit;
     font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color var(--aster-dur-fast), border-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), border-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .fb-chip:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .fb-chip:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .fb-chip.is-active {
-    background: var(--aster-primary-subtle);
-    border-color: var(--aster-primary-border);
-    color: var(--aster-on-primary-subtle);
+    background: var(--blokd-primary-subtle);
+    border-color: var(--blokd-primary-border);
+    color: var(--blokd-on-primary-subtle);
   }
   .fb-clear {
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     font-size: 0.8rem;
     font-weight: 500;
     display: inline-flex;
@@ -48,9 +48,9 @@ const fbScope = scope`
     gap: 0.25rem;
     cursor: pointer;
     padding: 0.25rem 0.45rem;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
   }
-  .fb-clear:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .fb-clear:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
 `;
 
 export function FilterBar({

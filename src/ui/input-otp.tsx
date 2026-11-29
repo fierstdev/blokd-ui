@@ -1,13 +1,13 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const otpScope = scope`
   :scope {
     display: grid;
     gap: 0.45rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
-  .otp-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  .otp-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .otp-slots {
     display: inline-flex;
     align-items: center;
@@ -18,28 +18,28 @@ const otpScope = scope`
     width: 8px;
     height: 2px;
     border-radius: 9999px;
-    background: var(--aster-border-strong);
+    background: var(--blokd-border-strong);
     margin: 0 0.1rem;
   }
   .otp-cell {
     width: 40px;
     height: 44px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-mono);
     font-size: 1.05rem;
     font-weight: 600;
     text-align: center;
-    box-shadow: var(--aster-shadow-xs);
+    box-shadow: var(--blokd-shadow-xs);
     outline: none;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .otp-cell:hover:not(:disabled) { border-color: var(--aster-border-strong); }
-  .otp-cell:focus { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  .otp-cell:hover:not(:disabled) { border-color: var(--blokd-border-strong); }
+  .otp-cell:focus { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   .otp-cell:disabled { opacity: 0.45; cursor: not-allowed; }
-  .otp-hint { font-size: 0.78rem; color: var(--aster-on-surface-muted); }
+  .otp-hint { font-size: 0.78rem; color: var(--blokd-on-surface-muted); }
 `;
 
 let otpSeq = 0;
@@ -59,7 +59,7 @@ export function* InputOTP(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-otp-${++otpSeq}`;
+  const uid = `blokd-otp-${++otpSeq}`;
   let internal = props.defaultValue ?? '';
 
   for (props of ctx) {

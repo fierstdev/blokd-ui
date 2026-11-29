@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 
 const hcScope = scope`
   :scope {
@@ -14,14 +14,14 @@ const hcScope = scope`
     top: calc(100% + 8px);
     width: min(300px, calc(100vw - 2rem));
     padding: 0.9rem;
-    border-radius: var(--aster-radius-lg);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-lg);
+    font-family: var(--blokd-font-sans);
     opacity: 0;
     transform: translateY(-4px) scale(0.98);
     pointer-events: none;
     transition:
-      opacity var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion);
+      opacity var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   .hc-card.side-top {
     top: auto;
@@ -110,7 +110,7 @@ export function* HoverCard(
             role="dialog"
             aria-label={props.label ?? 'Details'}
             class={[
-              'aster-surface-popover',
+              'blokd-surface-popover',
               'hc-card',
               props.side === 'top' ? 'side-top' : '',
               props.align === 'end' ? 'align-end' : '',

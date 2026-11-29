@@ -1,6 +1,6 @@
 import './theme.css';
 import { ChevronDown } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Button, type ButtonVariant } from './button';
 import { Icon } from './icon';
 import { navigateMenu, positionPopover } from './theme';
@@ -11,8 +11,8 @@ const popScope = scope`
     inset: auto;
     margin: 0;
     padding: 0.45rem;
-    border-radius: var(--aster-radius-md);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-md);
+    color: var(--blokd-on-surface);
     min-width: 210px;
     max-width: calc(100vw - 1.5rem);
     height: auto;
@@ -21,10 +21,10 @@ const popScope = scope`
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-      opacity var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion),
-      display var(--aster-dur-fast),
-      overlay var(--aster-dur-fast);
+      opacity var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion),
+      display var(--blokd-dur-fast),
+      overlay var(--blokd-dur-fast);
     transition-behavior: allow-discrete;
   }
   :scope:not(:popover-open) { display: none; }
@@ -36,28 +36,28 @@ const popScope = scope`
   }
   .menu-item {
     width: 100%;
-    min-height: var(--aster-control-sm);
+    min-height: var(--blokd-control-sm);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding: 0.5rem 0.7rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     font-size: 0.88rem;
     font-weight: 500;
     cursor: pointer;
     text-align: left;
-    transition: background var(--aster-dur-fast) var(--aster-ease-standard);
+    transition: background var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
-  .menu-item:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
-  .menu-item.is-danger { color: var(--aster-danger); }
-  .menu-item.is-danger:hover { background: var(--aster-danger-subtle); color: var(--aster-on-danger-subtle); }
-  .shortcut { font-family: var(--aster-font-mono); font-size: 0.74rem; opacity: 0.65; }
-  .sep { height: 1px; background: var(--aster-outline-variant); margin: 0.35rem 0.4rem; }
+  .menu-item:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
+  .menu-item.is-danger { color: var(--blokd-danger); }
+  .menu-item.is-danger:hover { background: var(--blokd-danger-subtle); color: var(--blokd-on-danger-subtle); }
+  .shortcut { font-family: var(--blokd-font-mono); font-size: 0.74rem; opacity: 0.65; }
+  .sep { height: 1px; background: var(--blokd-outline-variant); margin: 0.35rem 0.4rem; }
 `;
 
 export function Popover({
@@ -93,7 +93,7 @@ export function Popover({
       id={id}
       popover={mode}
       on:toggle={handleToggle}
-      class={['aster-surface-popover', popScope, extraClass].filter(Boolean).join(' ')}
+      class={['blokd-surface-popover', popScope, extraClass].filter(Boolean).join(' ')}
     >
       {children}
     </div>
@@ -122,7 +122,7 @@ export function DropdownMenu({
   align?: 'start' | 'end';
   items: readonly MenuItem[];
 }) {
-  const uid = `aster-menu-${++menuSeq}`;
+  const uid = `blokd-menu-${++menuSeq}`;
   const trigId = `${uid}-btn`;
   const popId = `${uid}-pop`;
 

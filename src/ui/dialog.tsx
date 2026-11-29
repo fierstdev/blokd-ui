@@ -1,15 +1,15 @@
 import './theme.css';
 import { X } from '@lucide/icons';
-import { scope, signal, type View } from '@fierst/aster';
+import { scope, signal, type View } from '@fierst/blokd';
 import { Button } from './button';
 import { Icon } from './icon';
 
 const dialogScope = scope`
   :scope {
     padding: 0;
-    margin: auto auto calc(0.75rem + var(--aster-safe-bottom));
-    border-radius: var(--aster-radius-lg);
-    color: var(--aster-on-surface);
+    margin: auto auto calc(0.75rem + var(--blokd-safe-bottom));
+    border-radius: var(--blokd-radius-lg);
+    color: var(--blokd-on-surface);
     width: calc(100vw - 1.5rem);
     max-width: 480px;
     height: fit-content;
@@ -19,10 +19,10 @@ const dialogScope = scope`
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-      opacity var(--aster-dur-med) var(--aster-ease-standard),
-      transform var(--aster-dur-med) var(--aster-ease-motion),
-      display var(--aster-dur-med),
-      overlay var(--aster-dur-med);
+      opacity var(--blokd-dur-med) var(--blokd-ease-standard),
+      transform var(--blokd-dur-med) var(--blokd-ease-motion),
+      display var(--blokd-dur-med),
+      overlay var(--blokd-dur-med);
     transition-behavior: allow-discrete;
   }
   :scope[open] {
@@ -52,11 +52,11 @@ const dialogScope = scope`
     justify-content: space-between;
     gap: 1rem;
     padding: 1.25rem 1.35rem 1rem;
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
   }
   .dlg-title {
     margin: 0;
-    font-family: var(--aster-font-display);
+    font-family: var(--blokd-font-display);
     font-size: 1.05rem;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -64,23 +64,23 @@ const dialogScope = scope`
   .dlg-desc {
     margin: 0.25rem 0 0;
     font-size: 0.85rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
   .dlg-close {
     width: 30px;
     height: 30px;
-    border-radius: var(--aster-radius-sm);
+    border-radius: var(--blokd-radius-sm);
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .dlg-close:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
-  .dlg-close:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .dlg-close:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
+  .dlg-close:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .dlg-body {
     flex: 1 1 auto;
     min-height: 0;
@@ -100,8 +100,8 @@ const dialogScope = scope`
     justify-content: flex-end;
     gap: 0.5rem;
     padding: 0.9rem 1.35rem;
-    background: var(--aster-surface-muted);
-    border-top: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border-top: 1px solid var(--blokd-border);
   }
 `;
 
@@ -157,7 +157,7 @@ export function Dialog({
       closedby="any"
       onClick={onBackdropClick}
       onClose={onClose}
-      class={['aster-surface-popover', dialogScope, extraClass].filter(Boolean).join(' ')}
+      class={['blokd-surface-popover', dialogScope, extraClass].filter(Boolean).join(' ')}
     >
       {title || description ? (
         <header class="dlg-header">
@@ -194,7 +194,7 @@ export interface ConfirmDialogOptions {
 }
 
 /**
- * Aster-native `yield*` Confirmation Modal Flow.
+ * Blokd-native `yield*` Confirmation Modal Flow.
  */
 export function* confirmDialog(opts: ConfirmDialogOptions): Generator<View, boolean, any> {
   const decision = signal<boolean | null>(null);

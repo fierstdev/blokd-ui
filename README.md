@@ -1,21 +1,21 @@
-# AsterUI
+# Blokd UI
 
-AsterUI (`@fierst/ui`) is a source registry for Aster applications. Installing a registry item copies TypeScript, TSX and CSS into your project. Import the named exports from those local files. You can edit, test and version them with the rest of your application.
+Blokd UI (`@fierst/blokd-ui`) is a source registry for Blokd applications. Installing a registry item copies TypeScript, TSX and CSS into your project. Import the named exports from those local files. You can edit, test and version them with the rest of your application.
 
 ## Install and render your first component
 
-Start in the root of an Aster project using Node.js 20.19 or later, `@fierst/aster@^1.2.0`, and the Aster Vite plugin. With Vite+ installed, run the following commands. You can also use `npx @fierst/ui` in place of `vp dlx @fierst/ui`.
+Start in the root of an Blokd project using Node.js 20.19 or later, `@fierst/blokd@^1.2.0`, and the Blokd Vite plugin. With Vite+ installed, run the following commands. You can also use `npx @fierst/blokd-ui` in place of `vp dlx @fierst/blokd-ui`.
 
 ```sh
-vp dlx @fierst/ui init
+vp dlx @fierst/blokd-ui init
 vp add @lucide/icons
-vp dlx @fierst/ui add button
+vp dlx @fierst/blokd-ui add button
 ```
 
 In `src/main.tsx`, mount a button into the starter page's `#app` element.
 
 ```tsx
-import { render } from '@fierst/aster';
+import { render } from '@fierst/blokd';
 import { Button } from './ui/button';
 import { initTheme, setTheme } from './ui/theme';
 
@@ -37,7 +37,7 @@ Run your project's development server (`vp dev` in the starter). Components impo
 - [Integration guide](docs/integration.md) covers CLI flags, code-owned updates, programmatic installation, state, forms, overlays, charts, AI workflows and all eight generator flows.
 - [Design guide](DESIGN.md) describes the visual system.
 - [Single-file reference for language models](llms.txt) combines the guides and API contracts in one text file. The showcase build serves it at `/llms.txt`.
-- [Release history](CHANGELOG.md) records changes to installed components. [Explore the showcase](https://ui.fierst.dev).
+- [Release history](CHANGELOG.md) records changes to installed components. [Explore the showcase](https://ui.blokd.dev).
 
 ## Working on the registry
 

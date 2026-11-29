@@ -1,6 +1,6 @@
 import './theme.css';
 import { ChevronLeft, ChevronRight } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const carScope = scope`
@@ -18,7 +18,7 @@ const carScope = scope`
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     gap: 0.75rem;
-    border-radius: var(--aster-radius-lg);
+    border-radius: var(--blokd-radius-lg);
   }
   .car-track::-webkit-scrollbar { display: none; }
   .car-slide {
@@ -39,26 +39,26 @@ const carScope = scope`
     padding: 0;
     border: none;
     border-radius: 9999px;
-    background: var(--aster-border-strong);
+    background: var(--blokd-border-strong);
     cursor: pointer;
-    transition: width var(--aster-dur-med) var(--aster-ease-motion), background-color var(--aster-dur-fast);
+    transition: width var(--blokd-dur-med) var(--blokd-ease-motion), background-color var(--blokd-dur-fast);
   }
-  .car-dot.is-active { width: 22px; background: var(--aster-primary); }
+  .car-dot.is-active { width: 22px; background: var(--blokd-primary); }
   .car-btns { display: inline-flex; align-items: center; gap: 0.35rem; }
   .car-btn {
     width: 32px;
     height: 32px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     touch-action: manipulation;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
-  .car-btn:hover:not(:disabled) { background: var(--aster-surface-muted); }
+  .car-btn:hover:not(:disabled) { background: var(--blokd-surface-muted); }
   .car-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 `;
 

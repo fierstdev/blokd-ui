@@ -1,15 +1,15 @@
 import './theme.css';
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Input } from './input';
 import { Icon } from './icon';
 
 const tableScope = scope`
   :scope { display: grid; gap: 0.85rem; min-width: 0; }
   .table-shell {
-    border: 1px solid var(--aster-outline-variant);
-    border-radius: var(--aster-radius-md);
-    background: var(--aster-surface);
+    border: 1px solid var(--blokd-outline-variant);
+    border-radius: var(--blokd-radius-md);
+    background: var(--blokd-surface);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -26,7 +26,7 @@ const tableScope = scope`
     display: grid;
     gap: 0.4rem;
     padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--aster-outline-variant);
+    border-bottom: 1px solid var(--blokd-outline-variant);
   }
   tbody tr:last-child { border-bottom: none; }
   tbody td {
@@ -43,13 +43,13 @@ const tableScope = scope`
     font-weight: 650;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
   }
   tbody td.empty {
     display: block;
     padding: 1.5rem;
     text-align: center;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
   }
   tbody td.empty::before { content: none; }
 
@@ -68,18 +68,18 @@ const tableScope = scope`
       text-align: left;
       vertical-align: middle;
       padding: 0.7rem 0.9rem;
-      border-bottom: 1px solid var(--aster-outline-variant);
+      border-bottom: 1px solid var(--blokd-outline-variant);
     }
     tbody td::before { content: none; }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: var(--aster-surface-low); }
+    tbody tr:hover { background: var(--blokd-surface-low); }
     th {
       font-size: 0.76rem;
       font-weight: 650;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--aster-on-surface-variant);
-      background: var(--aster-surface-low);
+      color: var(--blokd-on-surface-variant);
+      background: var(--blokd-surface-low);
       white-space: nowrap;
     }
   }
@@ -97,20 +97,20 @@ const tableScope = scope`
     cursor: pointer;
     padding: 0;
   }
-  .sort-btn:hover { color: var(--aster-on-surface); }
+  .sort-btn:hover { color: var(--blokd-on-surface); }
   .mobile-sort {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     flex-wrap: wrap;
     font-size: 0.78rem;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
   }
   .mobile-sort-btn {
-    border: 1px solid var(--aster-outline-variant);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    border-radius: var(--aster-radius-control);
+    border: 1px solid var(--blokd-outline-variant);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    border-radius: var(--blokd-radius-control);
     padding: 0.25rem 0.6rem;
     font: inherit;
     display: inline-flex;
@@ -120,8 +120,8 @@ const tableScope = scope`
     touch-action: manipulation;
   }
   .mobile-sort-btn.is-sorted {
-    background: var(--aster-primary-container);
-    color: var(--aster-on-primary-container);
+    background: var(--blokd-primary-container);
+    color: var(--blokd-on-primary-container);
     border-color: transparent;
   }
   @media (min-width: 640px) {

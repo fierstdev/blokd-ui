@@ -1,15 +1,15 @@
 import './theme.css';
 import { FileText, UploadCloud, X } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const fuScope = scope`
   :scope {
     display: grid;
     gap: 0.65rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
-  .fu-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  .fu-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .dropzone {
     display: flex;
     flex-direction: column;
@@ -17,37 +17,37 @@ const fuScope = scope`
     justify-content: center;
     gap: 0.45rem;
     padding: 1.5rem 1rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1.5px dashed var(--aster-border-strong);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-muted);
+    border-radius: var(--blokd-radius-lg);
+    border: 1.5px dashed var(--blokd-border-strong);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-muted);
     text-align: center;
     cursor: pointer;
     transition:
-      border-color var(--aster-dur-fast),
-      background-color var(--aster-dur-fast);
+      border-color var(--blokd-dur-fast),
+      background-color var(--blokd-dur-fast);
   }
   .dropzone:hover,
   .dropzone.is-dragover {
-    border-color: var(--aster-primary);
-    background: var(--aster-primary-subtle);
+    border-color: var(--blokd-primary);
+    background: var(--blokd-primary-subtle);
   }
   .dz-icon {
     width: 38px;
     height: 38px;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
-    box-shadow: var(--aster-shadow-xs);
+    box-shadow: var(--blokd-shadow-xs);
   }
-  .dz-title { font-size: 0.875rem; font-weight: 500; color: var(--aster-on-surface); }
-  .dz-sub { font-size: 0.78rem; color: var(--aster-on-surface-muted); }
+  .dz-title { font-size: 0.875rem; font-weight: 500; color: var(--blokd-on-surface); }
+  .dz-sub { font-size: 0.78rem; color: var(--blokd-on-surface-muted); }
   .native-file { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-  .dropzone:focus-within { outline: 2px solid var(--aster-primary); outline-offset: 2px; }
-  .fu-error { font-size: 0.78rem; color: var(--aster-danger); font-weight: 500; }
+  .dropzone:focus-within { outline: 2px solid var(--blokd-primary); outline-offset: 2px; }
+  .fu-error { font-size: 0.78rem; color: var(--blokd-danger); font-weight: 500; }
   .file-list { display: grid; gap: 0.4rem; }
   .file-row {
     display: flex;
@@ -55,25 +55,25 @@ const fuScope = scope`
     justify-content: space-between;
     gap: 0.65rem;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
     font-size: 0.82rem;
   }
   .file-meta { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-  .file-name { font-weight: 500; color: var(--aster-on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .file-size { color: var(--aster-on-surface-subtle); font-family: var(--aster-font-mono); font-size: 0.74rem; flex-shrink: 0; }
+  .file-name { font-weight: 500; color: var(--blokd-on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-size { color: var(--blokd-on-surface-subtle); font-family: var(--blokd-font-mono); font-size: 0.74rem; flex-shrink: 0; }
   .file-rm {
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     cursor: pointer;
     padding: 0.2rem;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     display: inline-grid;
     place-items: center;
   }
-  .file-rm:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .file-rm:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
 `;
 
 function formatBytes(n: number): string {
@@ -96,7 +96,7 @@ export function* FileUpload(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-fu-${++fuSeq}`;
+  const uid = `blokd-fu-${++fuSeq}`;
   let files: File[] = [];
   let dragOver = false;
   let errorMsg = '';

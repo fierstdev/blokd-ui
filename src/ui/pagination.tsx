@@ -1,6 +1,6 @@
 import './theme.css';
 import { ChevronLeft, ChevronRight } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const pagScope = scope`
@@ -10,7 +10,7 @@ const pagScope = scope`
     justify-content: space-between;
     gap: 0.5rem;
     flex-wrap: wrap;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .pages {
     display: none;
@@ -19,8 +19,8 @@ const pagScope = scope`
   }
   .mobile-summary {
     font-size: 0.85rem;
-    color: var(--aster-on-surface-variant);
-    font-family: var(--aster-font-mono);
+    color: var(--blokd-on-surface-variant);
+    font-family: var(--blokd-font-mono);
   }
   @media (min-width: 640px) {
     .pages { display: inline-flex; }
@@ -28,13 +28,13 @@ const pagScope = scope`
   }
 
   .pg-btn {
-    min-width: var(--aster-control-sm);
-    min-height: var(--aster-control-sm);
+    min-width: var(--blokd-control-sm);
+    min-height: var(--blokd-control-sm);
     padding: 0 0.65rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-outline-variant);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-outline-variant);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.85rem;
     font-weight: 550;
@@ -45,24 +45,24 @@ const pagScope = scope`
     cursor: pointer;
     touch-action: manipulation;
     transition:
-      background var(--aster-dur-fast) var(--aster-ease-standard),
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+      background var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   .pg-btn:hover:not(:disabled) {
-    background: var(--aster-surface-low);
-    border-color: var(--aster-outline);
+    background: var(--blokd-surface-low);
+    border-color: var(--blokd-outline);
   }
-  .pg-btn:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .pg-btn:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .pg-btn:disabled { opacity: 0.42; cursor: not-allowed; }
   .pg-btn.is-current {
-    background: var(--aster-primary);
-    color: var(--aster-on-primary);
-    border-color: var(--aster-primary);
+    background: var(--blokd-primary);
+    color: var(--blokd-on-primary);
+    border-color: var(--blokd-primary);
   }
   .ellipsis {
     padding: 0 0.35rem;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
     user-select: none;
   }
 `;

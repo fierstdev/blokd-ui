@@ -1,18 +1,18 @@
 import './theme.css';
 import { ChevronDown } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon, type LucideIconInput } from './icon';
 
 const nmScope = scope`
-  :scope { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--aster-font-sans); }
+  :scope { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--blokd-font-sans); }
   .nm-item { position: relative; }
   .nm-btn {
     height: 34px;
     padding: 0 0.7rem;
     border: none;
-    border-radius: var(--aster-radius-control);
+    border-radius: var(--blokd-radius-control);
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     font: inherit;
     font-size: 0.875rem;
     font-weight: 500;
@@ -20,9 +20,9 @@ const nmScope = scope`
     align-items: center;
     gap: 0.3rem;
     cursor: pointer;
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .nm-btn:hover, .nm-btn.is-open { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .nm-btn:hover, .nm-btn.is-open { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .nm-panel {
     position: fixed;
     z-index: 50;
@@ -34,25 +34,25 @@ const nmScope = scope`
     align-items: flex-start;
     gap: 0.65rem;
     padding: 0.6rem 0.7rem;
-    border-radius: var(--aster-radius-md);
+    border-radius: var(--blokd-radius-md);
     text-decoration: none;
-    color: var(--aster-on-surface);
-    transition: background-color var(--aster-dur-fast);
+    color: var(--blokd-on-surface);
+    transition: background-color var(--blokd-dur-fast);
   }
-  .nm-link:hover { background: var(--aster-surface-muted); }
+  .nm-link:hover { background: var(--blokd-surface-muted); }
   .nm-ic {
     width: 32px;
     height: 32px;
-    border-radius: var(--aster-radius-sm);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-primary);
+    border-radius: var(--blokd-radius-sm);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-primary);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
   }
   .nm-t { font-size: 0.85rem; font-weight: 600; display: block; }
-  .nm-d { font-size: 0.76rem; color: var(--aster-on-surface-muted); display: block; margin-top: 0.1rem; line-height: 1.4; }
+  .nm-d { font-size: 0.76rem; color: var(--blokd-on-surface-muted); display: block; margin-top: 0.1rem; line-height: 1.4; }
 `;
 
 export interface NavMenuSection {
@@ -109,7 +109,7 @@ export function* NavigationMenu(
                 <Icon icon={ChevronDown} size={14} />
               </button>
               {isOpen ? (
-                <div class="aster-surface-popover nm-panel">
+                <div class="blokd-surface-popover nm-panel">
                   {sec.links.map((ln) => (
                     <a key={ln.href} href={ln.href} class="nm-link" onClick={() => (openId = null)}>
                       {ln.icon ? (

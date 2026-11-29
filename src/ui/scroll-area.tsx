@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const scrollScope = scope`
   :scope {
@@ -8,24 +8,24 @@ const scrollScope = scope`
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: var(--aster-border-strong) transparent;
+    scrollbar-color: var(--blokd-border-strong) transparent;
   }
   :scope.dir-vertical { overflow-x: hidden; overflow-y: auto; }
   :scope.dir-horizontal { overflow-x: auto; overflow-y: hidden; }
   :scope.is-bordered {
-    border: 1px solid var(--aster-border);
-    border-radius: var(--aster-radius-md);
-    background: var(--aster-surface);
+    border: 1px solid var(--blokd-border);
+    border-radius: var(--blokd-radius-md);
+    background: var(--blokd-surface);
   }
   :scope::-webkit-scrollbar { width: 8px; height: 8px; }
   :scope::-webkit-scrollbar-track { background: transparent; }
   :scope::-webkit-scrollbar-thumb {
-    background: var(--aster-border-strong);
+    background: var(--blokd-border-strong);
     border-radius: 9999px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
-  :scope::-webkit-scrollbar-thumb:hover { background: var(--aster-on-surface-subtle); background-clip: content-box; }
+  :scope::-webkit-scrollbar-thumb:hover { background: var(--blokd-on-surface-subtle); background-clip: content-box; }
 `;
 
 export function ScrollArea({

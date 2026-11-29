@@ -1,37 +1,37 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const progScope = scope`
   :scope {
     display: grid;
     gap: 0.35rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .prog-meta {
     display: flex;
     justify-content: space-between;
     font-size: 0.82rem;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
   }
-  .prog-val { font-family: var(--aster-font-mono); font-weight: 600; color: var(--aster-on-surface); }
+  .prog-val { font-family: var(--blokd-font-mono); font-weight: 600; color: var(--blokd-on-surface); }
   .track {
     position: relative;
     height: 8px;
-    border-radius: var(--aster-radius-full);
-    background: var(--aster-primary-container);
+    border-radius: var(--blokd-radius-full);
+    background: var(--blokd-primary-container);
     overflow: hidden;
   }
   .fill {
     height: 100%;
-    border-radius: var(--aster-radius-full);
-    background: var(--aster-primary);
-    transition: width var(--aster-dur-med) var(--aster-ease-spring);
+    border-radius: var(--blokd-radius-full);
+    background: var(--blokd-primary);
+    transition: width var(--blokd-dur-med) var(--blokd-ease-spring);
   }
   .fill.is-indeterminate {
     width: 38%;
-    animation: aster-indet 1.25s var(--aster-ease-standard) infinite;
+    animation: blokd-indet 1.25s var(--blokd-ease-standard) infinite;
   }
-  @keyframes aster-indet {
+  @keyframes blokd-indet {
     0% { transform: translateX(-110%); }
     100% { transform: translateX(300%); }
   }
@@ -88,19 +88,19 @@ const ringScope = scope`
     place-items: center;
   }
   svg { transform: rotate(-90deg); }
-  .bg-ring { stroke: var(--aster-primary-container); fill: none; }
+  .bg-ring { stroke: var(--blokd-primary-container); fill: none; }
   .fg-ring {
-    stroke: var(--aster-primary);
+    stroke: var(--blokd-primary);
     fill: none;
     stroke-linecap: round;
-    transition: stroke-dashoffset var(--aster-dur-med) var(--aster-ease-spring);
+    transition: stroke-dashoffset var(--blokd-dur-med) var(--blokd-ease-spring);
   }
   .ring-label {
     position: absolute;
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.74rem;
     font-weight: 650;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
 `;
 
@@ -156,17 +156,17 @@ const skelScope = scope`
     display: block;
     background: linear-gradient(
       90deg,
-      var(--aster-surface-low) 25%,
-      var(--aster-surface-high) 50%,
-      var(--aster-surface-low) 75%
+      var(--blokd-surface-low) 25%,
+      var(--blokd-surface-high) 50%,
+      var(--blokd-surface-low) 75%
     );
     background-size: 200% 100%;
-    animation: aster-shimmer 1.4s ease-in-out infinite;
-    border-radius: var(--aster-radius-sm);
+    animation: blokd-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--blokd-radius-sm);
   }
-  :scope.shape-circle { border-radius: var(--aster-radius-full); }
-  :scope.shape-pill { border-radius: var(--aster-radius-full); }
-  @keyframes aster-shimmer {
+  :scope.shape-circle { border-radius: var(--blokd-radius-full); }
+  :scope.shape-pill { border-radius: var(--blokd-radius-full); }
+  @keyframes blokd-shimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
   }

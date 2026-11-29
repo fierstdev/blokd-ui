@@ -17,7 +17,7 @@ Instead, report vulnerabilities privately via **GitHub Security Advisories** (_S
 
 - A clear description of the vulnerability and potential impact (e.g., SSR XSS escape bypass, prototype pollution in Context/props, or supply-chain concern).
 - A minimal reproducible snippet or test case.
-- The Aster version and runtime environment (browser, Cloudflare `workerd`, Node.js, Astro).
+- The Blokd version and runtime environment (browser, Cloudflare `workerd`, Node.js, Astro).
 
 We aim to acknowledge reports within **48 hours** and provide a fix timeline within **5 business days**.
 
@@ -25,7 +25,7 @@ We aim to acknowledge reports within **48 hours** and provide a fix timeline wit
 
 ## Built-In Security Guarantees
 
-- **Zero Runtime Dependencies:** `@fierst/ui` ships `"dependencies": {}`, eliminating transitive supply-chain risk in application bundles.
-- **Auto-Escaping Everywhere:** All SSR text interpolations, attribute values, and `data-aster-props` JSON payloads are HTML-escaped automatically; client text slots update `Text` nodes directly (`document.createTextNode` / `.data`) and never pass user data to `innerHTML`.
+- **Zero Runtime Dependencies:** `@fierst/blokd-ui` ships `"dependencies": {}`, eliminating transitive supply-chain risk in application bundles.
+- **Auto-Escaping Everywhere:** All SSR text interpolations, attribute values, and `data-blokd-props` JSON payloads are HTML-escaped automatically; client text slots update `Text` nodes directly (`document.createTextNode` / `.data`) and never pass user data to `innerHTML`.
 - **Per-Request SSR Context Isolation:** `createContext()` / `provide()` / `useContext()` use isolated prototype chains per render tree (`_runWithContext`), preventing cross-request data leaks in multi-tenant edge isolates (`workerd`).
 - **OIDC Trusted Publishing & Provenance:** Official npm releases are built and published exclusively via GitHub Actions OIDC Trusted Publishing with SLSA provenance attestations and zero static npm write tokens.

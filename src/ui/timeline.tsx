@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon, type LucideIconInput } from './icon';
 
 const tlScope = scope`
@@ -8,7 +8,7 @@ const tlScope = scope`
     margin: 0;
     padding: 0;
     display: grid;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .tl-item {
     position: relative;
@@ -24,31 +24,31 @@ const tlScope = scope`
     top: 28px;
     bottom: 0;
     width: 1px;
-    background: var(--aster-border);
+    background: var(--blokd-border);
   }
   .tl-marker {
     width: 28px;
     height: 28px;
     border-radius: 9999px;
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-muted);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
     position: relative;
     z-index: 1;
   }
-  .tl-marker.t-primary { background: var(--aster-primary-subtle); border-color: var(--aster-primary-border); color: var(--aster-on-primary-subtle); }
-  .tl-marker.t-success { background: var(--aster-success-subtle); border-color: var(--aster-success-border); color: var(--aster-on-success-subtle); }
-  .tl-marker.t-warning { background: var(--aster-warning-subtle); border-color: var(--aster-warning-border); color: var(--aster-on-warning-subtle); }
-  .tl-marker.t-danger { background: var(--aster-danger-subtle); border-color: var(--aster-danger-border); color: var(--aster-on-danger-subtle); }
+  .tl-marker.t-primary { background: var(--blokd-primary-subtle); border-color: var(--blokd-primary-border); color: var(--blokd-on-primary-subtle); }
+  .tl-marker.t-success { background: var(--blokd-success-subtle); border-color: var(--blokd-success-border); color: var(--blokd-on-success-subtle); }
+  .tl-marker.t-warning { background: var(--blokd-warning-subtle); border-color: var(--blokd-warning-border); color: var(--blokd-on-warning-subtle); }
+  .tl-marker.t-danger { background: var(--blokd-danger-subtle); border-color: var(--blokd-danger-border); color: var(--blokd-on-danger-subtle); }
   .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   .tl-body { flex: 1; min-width: 0; display: grid; gap: 0.18rem; padding-top: 0.15rem; }
   .tl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
-  .tl-title { font-size: 0.875rem; font-weight: 550; color: var(--aster-on-surface); }
-  .tl-time { font-size: 0.75rem; font-family: var(--aster-font-mono); color: var(--aster-on-surface-subtle); }
-  .tl-desc { font-size: 0.82rem; color: var(--aster-on-surface-muted); line-height: 1.45; }
+  .tl-title { font-size: 0.875rem; font-weight: 550; color: var(--blokd-on-surface); }
+  .tl-time { font-size: 0.75rem; font-family: var(--blokd-font-mono); color: var(--blokd-on-surface-subtle); }
+  .tl-desc { font-size: 0.82rem; color: var(--blokd-on-surface-muted); line-height: 1.45; }
 `;
 
 export interface TimelineItem {

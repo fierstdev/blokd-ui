@@ -1,6 +1,6 @@
 import './theme.css';
 import { Search, X } from '@lucide/icons';
-import { scope, signal, type Ctx, type View } from '@fierst/aster';
+import { scope, signal, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const cmdScope = scope`
@@ -9,8 +9,8 @@ const cmdScope = scope`
     margin: 0.75rem auto auto;
     width: calc(100vw - 1.5rem);
     max-width: 560px;
-    border-radius: var(--aster-radius-lg);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-lg);
+    color: var(--blokd-on-surface);
     height: fit-content;
     max-height: min(520px, calc(100dvh - 2rem));
     overflow: hidden;
@@ -18,10 +18,10 @@ const cmdScope = scope`
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-      opacity var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-med) var(--aster-ease-motion),
-      display var(--aster-dur-fast),
-      overlay var(--aster-dur-fast);
+      opacity var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-med) var(--blokd-ease-motion),
+      display var(--blokd-dur-fast),
+      overlay var(--blokd-dur-fast);
     transition-behavior: allow-discrete;
   }
   :scope[open] { display: flex; flex-direction: column; }
@@ -47,10 +47,10 @@ const cmdScope = scope`
     align-items: center;
     gap: 0.65rem;
     padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--aster-outline-variant);
+    border-bottom: 1px solid var(--blokd-outline-variant);
   }
   .cmd-icon {
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
@@ -61,34 +61,34 @@ const cmdScope = scope`
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     font-size: 1rem;
   }
-  .cmd-input::placeholder { color: var(--aster-on-surface-variant); opacity: 0.75; }
+  .cmd-input::placeholder { color: var(--blokd-on-surface-variant); opacity: 0.75; }
   .kbd {
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.72rem;
     padding: 0.14rem 0.45rem;
-    border-radius: var(--aster-radius-xs);
-    background: var(--aster-surface-low);
-    border: 1px solid var(--aster-outline-variant);
-    color: var(--aster-on-surface-variant);
+    border-radius: var(--blokd-radius-xs);
+    background: var(--blokd-surface-low);
+    border: 1px solid var(--blokd-outline-variant);
+    color: var(--blokd-on-surface-variant);
     flex-shrink: 0;
   }
   .cmd-close {
     min-width: 30px;
     min-height: 30px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-outline-variant);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-variant);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-outline-variant);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-variant);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     flex-shrink: 0;
   }
-  .cmd-close:hover { background: var(--aster-surface-low); color: var(--aster-on-surface); }
+  .cmd-close:hover { background: var(--blokd-surface-low); color: var(--blokd-on-surface); }
   .cmd-list {
     flex: 1 1 auto;
     min-height: 0;
@@ -107,31 +107,31 @@ const cmdScope = scope`
     font-weight: 650;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
     padding: 0.45rem 0.7rem 0.2rem;
   }
   .cmd-item {
     width: 100%;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.55rem 0.75rem;
     border: none;
-    border-radius: var(--aster-radius-sm);
+    border-radius: var(--blokd-radius-sm);
     background: transparent;
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     font-size: 0.9rem;
     cursor: pointer;
     text-align: left;
-    transition: background var(--aster-dur-fast) var(--aster-ease-standard);
+    transition: background var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
   .cmd-item:hover,
   .cmd-item.is-active {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
   }
   .cmd-item-main { display: grid; gap: 0.08rem; min-width: 0; }
   .cmd-item-label { font-weight: 550; }
@@ -140,7 +140,7 @@ const cmdScope = scope`
     padding: 2rem 1rem;
     text-align: center;
     font-size: 0.9rem;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
   }
   .cmd-footer {
     flex: 0 0 auto;
@@ -148,9 +148,9 @@ const cmdScope = scope`
     align-items: center;
     justify-content: space-between;
     padding: 0.55rem 1rem;
-    border-top: 1px solid var(--aster-outline-variant);
+    border-top: 1px solid var(--blokd-outline-variant);
     font-size: 0.76rem;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
   }
 `;
 
@@ -188,7 +188,7 @@ export function* CommandPalette(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-cmd-${++cmdSeq}`;
+  const uid = `blokd-cmd-${++cmdSeq}`;
   let internalOpen = false;
   let query = '';
   let activeIdx = 0;
@@ -277,7 +277,7 @@ export function* CommandPalette(
         closedby="any"
         onClick={onBackdropClick}
         aria-label="Command palette"
-        class={['aster-surface-popover', cmdScope, props.class].filter(Boolean).join(' ')}
+        class={['blokd-surface-popover', cmdScope, props.class].filter(Boolean).join(' ')}
       >
         <div class="cmd-search-bar">
           <span class="cmd-icon" aria-hidden="true">
@@ -355,7 +355,7 @@ export function* CommandPalette(
 }
 
 /**
- * Aster-native `yield*` Command Picker Flow.
+ * Blokd-native `yield*` Command Picker Flow.
  * Open a frosted Command Palette inline from any `function*` and receive the selected item directly:
  *   const chosen = yield* pickCommand(commands, { placeholder: 'Jump to environment…' });
  */

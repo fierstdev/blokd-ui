@@ -1,26 +1,26 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const meterScope = scope`
-  :scope { display: grid; gap: 0.35rem; font-family: var(--aster-font-sans); }
+  :scope { display: grid; gap: 0.35rem; font-family: var(--blokd-font-sans); }
   .mt-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; }
-  .mt-label { font-weight: 500; color: var(--aster-on-surface); }
-  .mt-val { font-family: var(--aster-font-mono); color: var(--aster-on-surface-muted); }
+  .mt-label { font-weight: 500; color: var(--blokd-on-surface); }
+  .mt-val { font-family: var(--blokd-font-mono); color: var(--blokd-on-surface-muted); }
   .mt-track {
     height: 8px;
     border-radius: 9999px;
-    background: var(--aster-surface-muted);
-    border: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border: 1px solid var(--blokd-border);
     overflow: hidden;
   }
   .mt-fill {
     height: 100%;
     border-radius: 9999px;
-    transition: width var(--aster-dur-med) var(--aster-ease-motion);
+    transition: width var(--blokd-dur-med) var(--blokd-ease-motion);
   }
-  .mt-fill.lvl-ok { background: var(--aster-success); }
-  .mt-fill.lvl-warn { background: var(--aster-warning); }
-  .mt-fill.lvl-high { background: var(--aster-danger); }
+  .mt-fill.lvl-ok { background: var(--blokd-success); }
+  .mt-fill.lvl-warn { background: var(--blokd-warning); }
+  .mt-fill.lvl-high { background: var(--blokd-danger); }
 `;
 
 export function Meter({

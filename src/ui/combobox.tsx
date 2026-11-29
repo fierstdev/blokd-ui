@@ -1,6 +1,6 @@
 import './theme.css';
 import { Check, Plus } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const cbScope = scope`
@@ -8,25 +8,25 @@ const cbScope = scope`
     position: relative;
     display: grid;
     gap: 0.375rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
-  .cb-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  .cb-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .cb-input {
     width: 100%;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0 0.75rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
     font: inherit;
     font-size: 1rem;
     outline: none;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
   @media (min-width: 640px) { .cb-input { font-size: 0.875rem; } }
-  .cb-input:focus { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  .cb-input:focus { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   .cb-menu {
     position: absolute;
     z-index: 45;
@@ -36,7 +36,7 @@ const cbScope = scope`
     max-height: 220px;
     overflow-y: auto;
     padding: 0.3rem;
-    border-radius: var(--aster-radius-md);
+    border-radius: var(--blokd-radius-md);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -49,17 +49,17 @@ const cbScope = scope`
     gap: 0.5rem;
     padding: 0.45rem 0.6rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.85rem;
     cursor: pointer;
     text-align: left;
   }
   .cb-opt:hover,
-  .cb-opt.is-hi { background: var(--aster-surface-muted); }
-  .cb-create { color: var(--aster-primary); font-weight: 500; }
+  .cb-opt.is-hi { background: var(--blokd-surface-muted); }
+  .cb-create { color: var(--blokd-primary); font-weight: 500; }
 `;
 
 let cbSeq = 0;
@@ -77,7 +77,7 @@ export function* Combobox(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-cb-${++cbSeq}`;
+  const uid = `blokd-cb-${++cbSeq}`;
   let internal = props.defaultValue ?? '';
   let query = props.value ?? props.defaultValue ?? '';
   let lastValue = props.value;
@@ -154,7 +154,7 @@ export function* Combobox(
             id={`${uid}-list`}
             role="listbox"
             aria-label={props.label ?? 'Options'}
-            class="aster-surface-popover cb-menu"
+            class="blokd-surface-popover cb-menu"
           >
             {matches.map((opt, idx) => (
               <button
@@ -171,7 +171,7 @@ export function* Combobox(
               >
                 <span>{opt}</span>
                 {opt === current ? (
-                  <Icon icon={Check} size={14} color="var(--aster-primary)" />
+                  <Icon icon={Check} size={14} color="var(--blokd-primary)" />
                 ) : null}
               </button>
             ))}

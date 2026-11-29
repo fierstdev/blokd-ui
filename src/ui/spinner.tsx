@@ -1,6 +1,6 @@
 import './theme.css';
 import { LoaderCircle } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const spinScope = scope`
@@ -8,8 +8,8 @@ const spinScope = scope`
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    color: var(--aster-on-surface-muted);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface-muted);
+    font-family: var(--blokd-font-sans);
     font-size: 0.84rem;
   }
 `;
@@ -22,7 +22,7 @@ const overlayScope = scope`
     z-index: 10;
     display: grid;
     place-items: center;
-    background: color-mix(in srgb, var(--aster-surface) 78%, transparent);
+    background: color-mix(in srgb, var(--blokd-surface) 78%, transparent);
     border-radius: inherit;
   }
 `;

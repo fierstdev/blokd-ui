@@ -1,6 +1,6 @@
 import './theme.css';
 import { Menu } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 import { Sheet } from './sheet';
 
@@ -9,9 +9,9 @@ const navScope = scope`
     position: sticky;
     top: 0;
     z-index: 30;
-    border-bottom: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    font-family: var(--aster-font-sans);
+    border-bottom: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    font-family: var(--blokd-font-sans);
   }
   .nb-inner {
     max-width: 1240px;
@@ -29,22 +29,22 @@ const navScope = scope`
   @media (min-width: 820px) { .nb-links { display: flex; } }
   .nb-link {
     padding: 0.38rem 0.65rem;
-    border-radius: var(--aster-radius-control);
+    border-radius: var(--blokd-radius-control);
     text-decoration: none;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--aster-on-surface-muted);
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    color: var(--blokd-on-surface-muted);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .nb-link:hover, .nb-link.is-active { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .nb-link:hover, .nb-link.is-active { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .nb-right { display: flex; align-items: center; gap: 0.5rem; }
   .nb-burger {
     width: 34px;
     height: 34px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
     cursor: pointer;

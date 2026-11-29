@@ -1,23 +1,23 @@
 import './theme.css';
 import { X } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const sheetScope = scope`
   :scope {
     margin: 0;
     padding: 0;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     max-width: none;
     max-height: none;
     overflow: hidden;
     overscroll-behavior: contain;
     opacity: 1;
     transition:
-      opacity var(--aster-dur-med) var(--aster-ease-standard),
-      transform var(--aster-dur-slow) var(--aster-ease-motion),
-      display var(--aster-dur-med),
-      overlay var(--aster-dur-med);
+      opacity var(--blokd-dur-med) var(--blokd-ease-standard),
+      transform var(--blokd-dur-slow) var(--blokd-ease-motion),
+      display var(--blokd-dur-med),
+      overlay var(--blokd-dur-med);
     transition-behavior: allow-discrete;
   }
   :scope[open] { display: flex; flex-direction: column; }
@@ -53,11 +53,11 @@ const sheetScope = scope`
     width: 100vw;
     height: fit-content;
     max-height: 85dvh;
-    border-radius: var(--aster-radius-lg) var(--aster-radius-lg) 0 0;
+    border-radius: var(--blokd-radius-lg) var(--blokd-radius-lg) 0 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
-    padding-bottom: var(--aster-safe-bottom);
+    padding-bottom: var(--blokd-safe-bottom);
     transform: translateY(0);
   }
   @media (min-width: 640px) {
@@ -67,8 +67,8 @@ const sheetScope = scope`
     }
     :scope.side-bottom {
       width: min(560px, calc(100vw - 2rem));
-      border-left: 1px solid var(--aster-border);
-      border-right: 1px solid var(--aster-border);
+      border-left: 1px solid var(--blokd-border);
+      border-right: 1px solid var(--blokd-border);
     }
   }
 
@@ -82,7 +82,7 @@ const sheetScope = scope`
     width: 36px;
     height: 4px;
     border-radius: 9999px;
-    background: var(--aster-border-strong);
+    background: var(--blokd-border-strong);
     margin: 0.6rem auto 0;
     flex-shrink: 0;
   }
@@ -92,12 +92,12 @@ const sheetScope = scope`
     justify-content: space-between;
     gap: 1rem;
     padding: 1.15rem 1.25rem 0.95rem;
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
     flex-shrink: 0;
   }
   .sheet-title {
     margin: 0;
-    font-family: var(--aster-font-display);
+    font-family: var(--blokd-font-display);
     font-size: 1.05rem;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -105,22 +105,22 @@ const sheetScope = scope`
   .sheet-desc {
     margin: 0.2rem 0 0;
     font-size: 0.85rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
   .sheet-close {
     width: 32px;
     height: 32px;
-    border-radius: var(--aster-radius-sm);
+    border-radius: var(--blokd-radius-sm);
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .sheet-close:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .sheet-close:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .sheet-body {
     flex: 1 1 auto;
     min-height: 0;
@@ -139,9 +139,9 @@ const sheetScope = scope`
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem;
-    padding: 0.9rem 1.25rem calc(0.9rem + var(--aster-safe-bottom));
-    background: var(--aster-surface-muted);
-    border-top: 1px solid var(--aster-border);
+    padding: 0.9rem 1.25rem calc(0.9rem + var(--blokd-safe-bottom));
+    background: var(--blokd-surface-muted);
+    border-top: 1px solid var(--blokd-border);
     flex-shrink: 0;
   }
 `;
@@ -205,7 +205,7 @@ export function Sheet({
       closedby="any"
       onClick={onBackdropClick}
       onClose={onClose}
-      class={['aster-surface-popover', sheetScope, `side-${side}`, extraClass]
+      class={['blokd-surface-popover', sheetScope, `side-${side}`, extraClass]
         .filter(Boolean)
         .join(' ')}
     >

@@ -1,28 +1,28 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const labelScope = scope`
   :scope {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-size: 0.84rem;
     font-weight: 500;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     line-height: 1.4;
   }
-  .req { color: var(--aster-danger); }
+  .req { color: var(--blokd-danger); }
 `;
 
 const fieldWrapScope = scope`
   :scope {
     display: grid;
     gap: 0.375rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
-  .hint { font-size: 0.78rem; color: var(--aster-on-surface-muted); }
-  .err { font-size: 0.78rem; color: var(--aster-danger); font-weight: 500; }
+  .hint { font-size: 0.78rem; color: var(--blokd-on-surface-muted); }
+  .err { font-size: 0.78rem; color: var(--blokd-danger); font-weight: 500; }
 `;
 
 export function Label({

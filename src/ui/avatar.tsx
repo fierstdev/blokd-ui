@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 
 const avatarScope = scope`
   :scope {
@@ -8,15 +8,15 @@ const avatarScope = scope`
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: var(--aster-radius-badge);
-    background: var(--aster-primary-container);
-    color: var(--aster-on-primary-container);
-    font-family: var(--aster-font-display);
+    border-radius: var(--blokd-radius-badge);
+    background: var(--blokd-primary-container);
+    color: var(--blokd-on-primary-container);
+    font-family: var(--blokd-font-display);
     font-weight: 650;
     letter-spacing: -0.02em;
-    border: 1px solid var(--aster-outline-variant);
+    border: 1px solid var(--blokd-outline-variant);
     user-select: none;
-    transition: border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+    transition: border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   :scope.sz-sm { width: 30px; height: 30px; font-size: 0.72rem; }
   :scope.sz-md { width: 40px; height: 40px; font-size: 0.88rem; }
@@ -39,14 +39,14 @@ const avatarScope = scope`
     height: 28%;
     min-width: 9px;
     min-height: 9px;
-    border-radius: var(--aster-radius-full);
-    border: 2px solid var(--aster-surface);
-    background: var(--aster-outline);
+    border-radius: var(--blokd-radius-full);
+    border: 2px solid var(--blokd-surface);
+    background: var(--blokd-outline);
   }
-  .status.st-online { background: var(--aster-success); }
-  .status.st-away { background: var(--aster-warning); }
-  .status.st-busy { background: var(--aster-danger); }
-  .status.st-offline { background: var(--aster-outline); }
+  .status.st-online { background: var(--blokd-success); }
+  .status.st-away { background: var(--blokd-warning); }
+  .status.st-busy { background: var(--blokd-danger); }
+  .status.st-offline { background: var(--blokd-outline); }
 `;
 
 const avatarGroupScope = scope`
@@ -59,19 +59,19 @@ const avatarGroupScope = scope`
   }
   :scope > * {
     position: relative;
-    box-shadow: 0 0 0 2px var(--aster-surface);
-    transition: transform var(--aster-dur-fast) var(--aster-ease-motion);
+    box-shadow: 0 0 0 2px var(--blokd-surface);
+    transition: transform var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   :scope > *:hover { z-index: 2; transform: translateY(-2px); }
   .overflow-badge {
     display: inline-grid;
     place-items: center;
     padding: 0 0.45rem;
-    border-radius: var(--aster-radius-badge);
-    background: var(--aster-surface-high);
-    color: var(--aster-on-surface);
-    border: 1px solid var(--aster-outline-variant);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-badge);
+    background: var(--blokd-surface-high);
+    color: var(--blokd-on-surface);
+    border: 1px solid var(--blokd-outline-variant);
+    font-family: var(--blokd-font-mono);
     font-weight: 650;
   }
   .overflow-badge.sz-sm { height: 30px; min-width: 30px; font-size: 0.7rem; }

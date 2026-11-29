@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const kbdScope = scope`
   :scope {
@@ -9,12 +9,12 @@ const kbdScope = scope`
     min-width: 1.35rem;
     height: 1.35rem;
     padding: 0 0.35rem;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-border);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-border);
     border-bottom-width: 2px;
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
-    font-family: var(--aster-font-mono);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
+    font-family: var(--blokd-font-mono);
     font-size: 0.72rem;
     font-weight: 500;
     line-height: 1;

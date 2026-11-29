@@ -1,23 +1,23 @@
-# Integrating AsterUI
+# Integrating Blokd UI
 
 ## Install, inspect and update owned files
 
 | Command or option                    | Behavior                                                                                                                 |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `vp dlx @fierst/ui list`             | List slugs, descriptions and direct registry dependencies.                                                               |
-| `vp dlx @fierst/ui init`             | Install the shared theme controller, CSS and Lucide icon helper.                                                         |
-| `vp dlx @fierst/ui add dialog toast` | Resolve both items and their transitive registry dependencies once, then copy their files. You can use add without init. |
+| `vp dlx @fierst/blokd-ui list`             | List slugs, descriptions and direct registry dependencies.                                                               |
+| `vp dlx @fierst/blokd-ui init`             | Install the shared theme controller, CSS and Lucide icon helper.                                                         |
+| `vp dlx @fierst/blokd-ui add dialog toast` | Resolve both items and their transitive registry dependencies once, then copy their files. You can use add without init. |
 | `--dir src/controls`                 | Change the destination from `src/ui`. Use the same directory for related items so sibling imports resolve.               |
 | `--registry ./public/r`              | Read index.json and item manifests from a local directory. The default registry ships in the npm package.                |
-| `--registry https://ui.fierst.dev/r` | Read manifests from an HTTP(S) base URL.                                                                                 |
+| `--registry https://ui.blokd.dev/r` | Read manifests from an HTTP(S) base URL.                                                                                 |
 | `--force`                            | Replace existing target files, including resolved dependencies. Without this flag existing files are skipped.            |
 
-Run the npm dependency command printed by the installer. Registry dependencies are other source items, while package dependencies such as `@lucide/icons` belong in the consuming project. Use a versioned invocation such as `npx @fierst/ui@1.1.0 add dialog` for reproducible installs from the bundled registry. To update edited components, install the new version into a separate directory, compare the files and merge the changes you want. Include theme and icon dependencies in that comparison.
+Run the npm dependency command printed by the installer. Registry dependencies are other source items, while package dependencies such as `@lucide/icons` belong in the consuming project. Use a versioned invocation such as `npx @fierst/blokd-ui@1.1.0 add dialog` for reproducible installs from the bundled registry. To update edited components, install the new version into a separate directory, compare the files and merge the changes you want. Include theme and icon dependencies in that comparison.
 
-The Node API is available after installing `@fierst/ui` as a development dependency. Both functions return promises.
+The Node API is available after installing `@fierst/blokd-ui` as a development dependency. Both functions return promises.
 
 ```js
-import { addComponents, listRegistryItems } from '@fierst/ui/bin/aster-ui.mjs';
+import { addComponents, listRegistryItems } from '@fierst/blokd-ui/bin/blokd-ui.mjs';
 
 const items = await listRegistryItems();
 const result = await addComponents(['dialog', 'toast'], process.cwd(), {
@@ -31,12 +31,12 @@ Pass a registry path or URL to `listRegistryItems(source)` or use `{ registry: s
 
 ## Render and update components
 
-Use TSX with the Aster Vite plugin and `jsxImportSource: "@fierst/aster"`. Render components as JSX, including components implemented as generator functions. Aster supplies their context. In the reference, `View` denotes renderable content, `?` marks an optional prop, and destructuring defaults show the value used when omitted. Each contract names its callbacks and their payloads. Some wrap native events; others deliver the next value directly.
+Use TSX with the Blokd Vite plugin and `jsxImportSource: "@fierst/blokd"`. Render components as JSX, including components implemented as generator functions. Blokd supplies their context. In the reference, `View` denotes renderable content, `?` marks an optional prop, and destructuring defaults show the value used when omitted. Each contract names its callbacks and their payloads. Some wrap native events; others deliver the next value directly.
 
 For a controlled switch, keep the value in the parent. For a standalone switch, pass `defaultChecked` for the initial value and optionally observe changes with `onChange`.
 
 ```tsx
-import { signal } from '@fierst/aster';
+import { signal } from '@fierst/blokd';
 import { Switch } from './ui/switch';
 
 export function* Preferences() {
@@ -75,10 +75,10 @@ export function ContactForm({ save }: { save: (email: string) => void }) {
 
 ## Dialogs, decisions and notifications
 
-Render a controlled overlay when the parent owns its open state. For a multi-step interaction, delegate from an Aster generator with `yield*`. The helper yields views until a decision arrives, then execution resumes with the result. Set the trigger back to idle before rendering the next frame.
+Render a controlled overlay when the parent owns its open state. For a multi-step interaction, delegate from an Blokd generator with `yield*`. The helper yields views until a decision arrives, then execution resumes with the result. Set the trigger back to idle before rendering the next frame.
 
 ```tsx
-import { signal } from '@fierst/aster';
+import { signal } from '@fierst/blokd';
 import { confirmDialog } from './ui/dialog';
 import { Toaster, toast } from './ui/toast';
 

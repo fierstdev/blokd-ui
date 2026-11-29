@@ -1,18 +1,18 @@
 import './theme.css';
 import { ChevronDown } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const accScope = scope`
   :scope {
     display: grid;
-    border: 1px solid var(--aster-border);
-    border-radius: var(--aster-radius-lg);
-    background: var(--aster-surface);
+    border: 1px solid var(--blokd-border);
+    border-radius: var(--blokd-radius-lg);
+    background: var(--blokd-surface);
     overflow: hidden;
   }
   details {
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
   }
   details:last-child { border-bottom: none; }
 
@@ -23,31 +23,31 @@ const accScope = scope`
     justify-content: space-between;
     gap: 1rem;
     padding: 0.85rem 1.05rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--aster-dur-fast) var(--aster-ease-standard);
+    transition: background-color var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--aster-surface-muted); }
-  summary:focus-visible { outline: none; box-shadow: inset var(--aster-focus-ring); }
+  summary:hover { background: var(--blokd-surface-muted); }
+  summary:focus-visible { outline: none; box-shadow: inset var(--blokd-focus-ring); }
 
   .chev {
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    transition: transform var(--aster-dur-med) var(--aster-ease-motion);
+    transition: transform var(--blokd-dur-med) var(--blokd-ease-motion);
   }
   details[open] .chev { transform: rotate(180deg); }
 
   .acc-panel {
     padding: 0 1.05rem 0.95rem;
     font-size: 0.84rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     line-height: 1.55;
   }
 `;
@@ -81,7 +81,7 @@ export function Accordion({
   class?: string;
 }) {
   const isSingle = exclusive !== undefined ? exclusive : type === 'single';
-  const groupName = isSingle ? `aster-acc-${++accSeq}` : undefined;
+  const groupName = isSingle ? `blokd-acc-${++accSeq}` : undefined;
 
   return (
     <div class={[accScope, extraClass].filter(Boolean).join(' ')}>

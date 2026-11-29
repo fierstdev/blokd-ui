@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 
 const tabsScope = scope`
   :scope { display: grid; gap: 1rem; min-width: 0; }
@@ -10,8 +10,8 @@ const tabsScope = scope`
     align-items: center;
     gap: 2px;
     padding: 3px;
-    border-radius: var(--aster-radius-control);
-    background: var(--aster-surface-muted);
+    border-radius: var(--blokd-radius-control);
+    background: var(--blokd-surface-muted);
     width: fit-content;
     max-width: 100%;
     overflow-x: auto;
@@ -20,27 +20,27 @@ const tabsScope = scope`
   }
   .tablist.v-segmented .tab {
     flex-shrink: 0;
-    height: calc(var(--aster-control-sm) - 2px);
+    height: calc(var(--blokd-control-sm) - 2px);
     padding: 0 0.75rem;
-    border-radius: calc(var(--aster-radius-control) - 2px);
+    border-radius: calc(var(--blokd-radius-control) - 2px);
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-muted);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface-muted);
+    font-family: var(--blokd-font-sans);
     font-size: 0.84rem;
     font-weight: 500;
     cursor: pointer;
     touch-action: manipulation;
     transition:
-      background-color var(--aster-dur-fast) var(--aster-ease-standard),
-      color var(--aster-dur-fast) var(--aster-ease-standard),
-      box-shadow var(--aster-dur-fast) var(--aster-ease-standard);
+      background-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      box-shadow var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
-  .tablist.v-segmented .tab:hover { color: var(--aster-on-surface); }
+  .tablist.v-segmented .tab:hover { color: var(--blokd-on-surface); }
   .tablist.v-segmented .tab.is-active {
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
   }
 
   /* Variant 2: Underline (TailwindUI classic) */
@@ -48,7 +48,7 @@ const tabsScope = scope`
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -61,19 +61,19 @@ const tabsScope = scope`
     border: none;
     border-bottom: 2px solid transparent;
     background: transparent;
-    color: var(--aster-on-surface-muted);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface-muted);
+    font-family: var(--blokd-font-sans);
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
     touch-action: manipulation;
-    transition: color var(--aster-dur-fast), border-color var(--aster-dur-fast);
+    transition: color var(--blokd-dur-fast), border-color var(--blokd-dur-fast);
   }
-  .tablist.v-underline .tab:hover { color: var(--aster-on-surface); border-bottom-color: var(--aster-border-strong); }
-  .tablist.v-underline .tab.is-active { color: var(--aster-primary); border-bottom-color: var(--aster-primary); }
+  .tablist.v-underline .tab:hover { color: var(--blokd-on-surface); border-bottom-color: var(--blokd-border-strong); }
+  .tablist.v-underline .tab.is-active { color: var(--blokd-primary); border-bottom-color: var(--blokd-primary); }
 
   .tablist::-webkit-scrollbar { display: none; }
-  .tab:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .tab:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .tabpanel { outline: none; min-width: 0; }
 `;
 
@@ -97,7 +97,7 @@ export function* Tabs(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-tabs-${++tabSeq}`;
+  const uid = `blokd-tabs-${++tabSeq}`;
   let internalId = props.defaultValue ?? props.items[0]?.id ?? '';
 
   for (props of ctx) {

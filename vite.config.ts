@@ -1,12 +1,12 @@
 import { defineConfig } from 'vite-plus';
 import { readFileSync } from 'node:fs';
-import aster from '@fierst/aster/vite';
+import blokd from '@fierst/blokd/vite';
 
 export default defineConfig({
   plugins: [
-    aster(),
+    blokd(),
     {
-      name: 'aster-ui-documentation',
+      name: 'blokd-ui-documentation',
       generateBundle() {
         this.emitFile({
           type: 'asset',

@@ -1,11 +1,11 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const formScope = scope`
   :scope {
     display: grid;
     gap: 1.5rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
 `;
 
@@ -15,13 +15,13 @@ const secScope = scope`
     grid-template-columns: 1fr;
     gap: 1rem 1.75rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
   }
   @media (min-width: 768px) {
     :scope.is-split { grid-template-columns: minmax(200px, 34%) minmax(0, 1fr); }
   }
-  .fs-title { margin: 0; font-size: 0.94rem; font-weight: 600; color: var(--aster-on-surface); }
-  .fs-desc { margin: 0.25rem 0 0; font-size: 0.82rem; color: var(--aster-on-surface-muted); line-height: 1.5; }
+  .fs-title { margin: 0; font-size: 0.94rem; font-weight: 600; color: var(--blokd-on-surface); }
+  .fs-desc { margin: 0.25rem 0 0; font-size: 0.82rem; color: var(--blokd-on-surface-muted); line-height: 1.5; }
   .fs-fields { display: grid; gap: 0.95rem; min-width: 0; }
 `;
 

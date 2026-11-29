@@ -1,6 +1,6 @@
 import './theme.css';
 import { Star } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const rateScope = scope`
@@ -8,30 +8,30 @@ const rateScope = scope`
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .star-btn {
     border: none;
     background: transparent;
     padding: 0.18rem;
-    border-radius: var(--aster-radius-xs);
-    color: var(--aster-border-strong);
+    border-radius: var(--blokd-radius-xs);
+    color: var(--blokd-border-strong);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform var(--aster-dur-fast) var(--aster-ease-motion), color var(--aster-dur-fast);
+    transition: transform var(--blokd-dur-fast) var(--blokd-ease-motion), color var(--blokd-dur-fast);
   }
   .star-btn:hover:not(:disabled) { transform: scale(1.12); }
-  .star-btn:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .star-btn:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .star-btn:disabled { cursor: default; }
-  .star-btn.is-filled { color: var(--aster-warning); }
+  .star-btn.is-filled { color: var(--blokd-warning); }
   .star-btn.is-filled svg { fill: currentColor; }
   .rate-text {
     margin-left: 0.35rem;
     font-size: 0.8rem;
-    font-family: var(--aster-font-mono);
-    color: var(--aster-on-surface-muted);
+    font-family: var(--blokd-font-mono);
+    color: var(--blokd-on-surface-muted);
   }
 `;
 

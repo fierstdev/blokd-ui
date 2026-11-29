@@ -1,6 +1,6 @@
 import './theme.css';
 import { GripVertical } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const resScope = scope`
@@ -8,11 +8,11 @@ const resScope = scope`
     display: flex;
     width: 100%;
     min-height: 200px;
-    border: 1px solid var(--aster-border);
-    border-radius: var(--aster-radius-lg);
-    background: var(--aster-surface);
+    border: 1px solid var(--blokd-border);
+    border-radius: var(--blokd-radius-lg);
+    background: var(--blokd-surface);
     overflow: hidden;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   :scope.dir-vertical { flex-direction: column; }
   .pane {
@@ -25,7 +25,7 @@ const resScope = scope`
     position: relative;
     flex: 0 0 auto;
     width: 9px;
-    background: var(--aster-border);
+    background: var(--blokd-border);
     background-clip: content-box;
     padding: 0 4px;
     cursor: col-resize;
@@ -33,7 +33,7 @@ const resScope = scope`
     place-items: center;
     touch-action: none;
     user-select: none;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
   :scope.dir-vertical .handle {
     width: auto;
@@ -42,18 +42,18 @@ const resScope = scope`
     cursor: row-resize;
   }
   .handle:hover,
-  .handle.is-dragging { background-color: var(--aster-primary); }
-  .handle:focus-visible { outline: none; background-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  .handle.is-dragging { background-color: var(--blokd-primary); }
+  .handle:focus-visible { outline: none; background-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   .grip {
     width: 18px;
     height: 24px;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-subtle);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-subtle);
     display: inline-grid;
     place-items: center;
-    box-shadow: var(--aster-shadow-xs);
+    box-shadow: var(--blokd-shadow-xs);
     pointer-events: none;
   }
   :scope.dir-vertical .grip { transform: rotate(90deg); }

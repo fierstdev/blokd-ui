@@ -1,24 +1,24 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const mScope = scope`
-  :scope { position: relative; display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .m-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { position: relative; display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .m-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   textarea {
     width: 100%;
     min-height: 82px;
     padding: 0.6rem 0.75rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
     font: inherit;
     font-size: 0.875rem;
     resize: vertical;
     outline: none;
   }
-  textarea:focus { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  textarea:focus { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   .m-menu {
     position: absolute;
     z-index: 45;
@@ -26,7 +26,7 @@ const mScope = scope`
     left: 0;
     width: min(260px, 100%);
     padding: 0.3rem;
-    border-radius: var(--aster-radius-md);
+    border-radius: var(--blokd-radius-md);
     display: grid;
     gap: 2px;
   }
@@ -37,16 +37,16 @@ const mScope = scope`
     justify-content: space-between;
     padding: 0.42rem 0.6rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.84rem;
     cursor: pointer;
     text-align: left;
   }
-  .m-opt:hover { background: var(--aster-surface-muted); }
-  .m-handle { font-family: var(--aster-font-mono); font-size: 0.76rem; color: var(--aster-on-surface-subtle); }
+  .m-opt:hover { background: var(--blokd-surface-muted); }
+  .m-handle { font-family: var(--blokd-font-mono); font-size: 0.76rem; color: var(--blokd-on-surface-subtle); }
 `;
 
 export interface MentionCandidate {
@@ -68,7 +68,7 @@ export function* MentionInput(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-mention-${++mSeq}`;
+  const uid = `blokd-mention-${++mSeq}`;
   let internal = props.defaultValue ?? '';
 
   for (props of ctx) {
@@ -108,7 +108,7 @@ export function* MentionInput(
           onInput={(e: Event) => setVal((e.target as HTMLTextAreaElement).value)}
         />
         {hits.length > 0 ? (
-          <div role="group" aria-label="Mention suggestions" class="aster-surface-popover m-menu">
+          <div role="group" aria-label="Mention suggestions" class="blokd-surface-popover m-menu">
             {hits.map((c) => (
               <button
                 key={c.handle}

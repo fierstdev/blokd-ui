@@ -1,6 +1,6 @@
 import './theme.css';
 import { Inbox } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon, type LucideIconInput } from './icon';
 
 const emptyScope = scope`
@@ -12,18 +12,18 @@ const emptyScope = scope`
     text-align: center;
     gap: 0.55rem;
     padding: 2.25rem 1.5rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px dashed var(--aster-border-strong);
-    background: var(--aster-surface);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px dashed var(--blokd-border-strong);
+    background: var(--blokd-surface);
+    font-family: var(--blokd-font-sans);
   }
   .em-icon {
     width: 44px;
     height: 44px;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     margin-bottom: 0.2rem;
@@ -32,12 +32,12 @@ const emptyScope = scope`
     margin: 0;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
   .em-desc {
     margin: 0;
     font-size: 0.84rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     max-width: 42ch;
     line-height: 1.5;
   }

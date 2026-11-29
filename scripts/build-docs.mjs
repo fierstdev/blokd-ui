@@ -3,7 +3,7 @@ import { parseSync } from 'oxc-parser';
 
 const read = (path) => fs.readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trimEnd();
 const registry = JSON.parse(read('registry.json'));
-const repo = 'https://github.com/fierstdev/ui/blob/v' + registry.version + '/';
+const repo = 'https://github.com/fierstdev/blokd-ui/blob/v' + registry.version + '/';
 const items = registry.items.toSorted((a, b) => a.name.localeCompare(b.name, 'en'));
 
 function declarations(file, source) {
@@ -54,7 +54,7 @@ for (const item of items) {
   const block = [
     '## ' + slug,
     item.description,
-    'Install with `vp dlx @fierst/ui add ' +
+    'Install with `vp dlx @fierst/blokd-ui add ' +
       slug +
       '`. ' +
       'Direct registry dependencies: ' +
@@ -92,7 +92,7 @@ for (const item of items) {
   block.push(links.join(' · '), 'API contracts', '```ts\n' + contracts.join('\n\n') + '\n```');
   if (slug === 'theme') {
     const css = read('src/ui/theme.css');
-    const tokens = [...new Set(Array.from(css.matchAll(/(--aster-[\w-]+)\s*:/g), (m) => m[1]))];
+    const tokens = [...new Set(Array.from(css.matchAll(/(--blokd-[\w-]+)\s*:/g), (m) => m[1]))];
     block.push(
       'CSS tokens defined by the shared theme',
       tokens.map((t) => '- `' + t + '`').join('\n'),
@@ -106,14 +106,14 @@ const catalog = [
   '# Component and API reference',
   'The ' +
     items.length +
-    ' registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Aster supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.',
+    ' registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.',
   index.join('\n'),
   ...sections,
 ].join('\n\n');
 
 const guide = [
-  '# AsterUI (@fierst/ui) ' + registry.version,
-  '> Code-owned TSX components for Aster. This single-file manual contains installation, theming, integration and the public API for every registry item.',
+  '# Blokd UI (@fierst/blokd-ui) ' + registry.version,
+  '> Code-owned TSX components for Blokd. This single-file manual contains installation, theming, integration and the public API for every registry item.',
   ...['README.md', 'docs/themes.md', 'docs/integration.md', 'DESIGN.md'].map((file) =>
     read(file).replace(/\]\((?!https?:|#)([^)]+)\)/g, '](' + repo + '$1)'),
   ),

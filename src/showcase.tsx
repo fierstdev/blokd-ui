@@ -14,7 +14,7 @@ import {
   Sun,
   X,
 } from '@lucide/icons';
-import { render, scope, signal, type Ctx } from '@fierst/aster';
+import { render, scope, signal, type Ctx } from '@fierst/blokd';
 import {
   initTheme,
   setTheme,
@@ -98,11 +98,11 @@ const topbarScope = scope`
     border: 2px solid transparent;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform var(--aster-dur-fast) var(--aster-ease-motion);
+    transition: transform var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   .swatch:hover { transform: scale(1.12); }
   .swatch.is-selected {
-    border-color: var(--aster-on-surface);
+    border-color: var(--blokd-on-surface);
     transform: scale(1.12);
   }
   .chroma-wrap {
@@ -116,7 +116,7 @@ const topbarScope = scope`
     width: 96px;
     height: 10px;
     border-radius: 9999px;
-    border: 1px solid var(--aster-border);
+    border: 1px solid var(--blokd-border);
     cursor: pointer;
     background: linear-gradient(
       to right,
@@ -135,17 +135,17 @@ const topbarScope = scope`
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background: var(--aster-surface);
-    border: 2px solid var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-surface);
+    border: 2px solid var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
   }
   .chroma-slider::-moz-range-thumb {
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background: var(--aster-surface);
-    border: 2px solid var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-surface);
+    border: 2px solid var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
   }
 `;
 
@@ -161,14 +161,14 @@ const pageScope = scope`
 const mobileFrameScope = scope`
   :scope {
     min-height: 100dvh;
-    background: var(--aster-bg);
-    color: var(--aster-on-surface);
+    background: var(--blokd-bg);
+    color: var(--blokd-on-surface);
     display: grid;
     grid-template-rows: auto 1fr;
     place-items: center;
     gap: 1rem;
     padding: 1rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .mf-bar {
     display: flex;
@@ -176,18 +176,18 @@ const mobileFrameScope = scope`
     gap: 0.75rem;
     padding: 0.45rem 0.75rem;
     border-radius: 9999px;
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-sm);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-sm);
     font-size: 0.82rem;
   }
   .mf-shell {
     width: 390px;
     height: min(844px, calc(100dvh - 5.5rem));
     border-radius: 36px;
-    border: 8px solid var(--aster-border-strong);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.35));
+    border: 8px solid var(--blokd-border-strong);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.35));
     overflow: hidden;
   }
   .mf-iframe {
@@ -195,7 +195,7 @@ const mobileFrameScope = scope`
     height: 100%;
     border: none;
     display: block;
-    background: var(--aster-bg);
+    background: var(--blokd-bg);
   }
 `;
 
@@ -509,14 +509,14 @@ export function* ShowcaseApp(_props: Record<string, any>, ctx: Ctx) {
           <div class="mf-bar">
             <Icon icon={Smartphone} size={14} />
             <strong>Mobile Preview</strong>
-            <span style="color:var(--aster-on-surface-muted)">390 × 844</span>
+            <span style="color:var(--blokd-on-surface-muted)">390 × 844</span>
             <Button size="sm" variant="outline" onClick={() => mobilePreview.set(false)}>
               <Icon icon={X} size={13} />
               <span>Desktop View</span>
             </Button>
           </div>
           <div class="mf-shell">
-            <iframe class="mf-iframe" src={iframeSrc} title="AsterUI Mobile Preview" />
+            <iframe class="mf-iframe" src={iframeSrc} title="Blokd UI Mobile Preview" />
           </div>
         </div>
       );
@@ -530,7 +530,7 @@ export function* ShowcaseApp(_props: Record<string, any>, ctx: Ctx) {
           brand={
             <span style="display:inline-flex; align-items:center; gap:0.45rem; font-weight:600; letter-spacing:-0.015em">
               <Icon icon={Sparkles} size={16} />
-              <span>AsterUI</span>
+              <span>Blokd UI</span>
               <Badge tone="neutral">107 Items</Badge>
             </span>
           }
@@ -545,8 +545,8 @@ export function* ShowcaseApp(_props: Record<string, any>, ctx: Ctx) {
                     <div style="font-size:0.875rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
                       Fierst Studio
                     </div>
-                    <div style="font-size:0.75rem; color:var(--aster-on-surface-muted)">
-                      ui.fierst.dev
+                    <div style="font-size:0.75rem; color:var(--blokd-on-surface-muted)">
+                      ui.blokd.dev
                     </div>
                   </div>
                 </>
@@ -556,8 +556,8 @@ export function* ShowcaseApp(_props: Record<string, any>, ctx: Ctx) {
                   <Avatar name="Ada Lovelace" size="sm" status="online" />
                   <div class="sb-text" style="min-width:0; line-height:1.25">
                     <div style="font-size:0.8125rem; font-weight:500">Ada Lovelace</div>
-                    <div style="font-size:0.72rem; color:var(--aster-on-surface-muted)">
-                      @fierst/ui
+                    <div style="font-size:0.72rem; color:var(--blokd-on-surface-muted)">
+                      @fierst/blokd-ui
                     </div>
                   </div>
                 </>

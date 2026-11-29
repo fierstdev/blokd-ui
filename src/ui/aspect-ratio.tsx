@@ -1,13 +1,13 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const arScope = scope`
   :scope {
     position: relative;
     width: 100%;
     overflow: hidden;
-    border-radius: var(--aster-radius-md);
-    background: var(--aster-surface-muted);
+    border-radius: var(--blokd-radius-md);
+    background: var(--blokd-surface-muted);
   }
   :scope > img,
   :scope > video,

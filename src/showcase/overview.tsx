@@ -3,7 +3,7 @@ import { SiteMenu } from '../ui/site-menu.tsx';
 import { ExampleViewer } from '../ui/example-viewer.tsx';
 import { ArticlePreview } from '../ui/article-preview.tsx';
 import { Activity, Cpu, Globe, Play, RefreshCw, Rocket, Sparkles, Zap } from '@lucide/icons';
-import { type Ctx } from '@fierst/aster';
+import { type Ctx } from '@fierst/blokd';
 import { PageHeader } from '../ui/page-header.tsx';
 import { Breadcrumb } from '../ui/breadcrumb.tsx';
 import { Alert, Banner } from '../ui/alert.tsx';
@@ -62,7 +62,7 @@ async function* EdgeHealthProbe(props: { run: number }, ctx: Ctx) {
     <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap">
       <div>
         <strong style="display:block; font-size:0.9rem">All 310 Edge POPs Healthy</strong>
-        <span style="font-size:0.8rem; color:var(--aster-on-surface-muted)">
+        <span style="font-size:0.8rem; color:var(--blokd-on-surface-muted)">
           Probe #{props.run} resolved via <code>async function*</code>
         </span>
       </div>
@@ -87,12 +87,12 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
         <PageHeader
           eyebrow="Fierst Cloud Console"
           title="Edge Fleet & Telemetry"
-          description="Live interactive showcase of AsterUI components working together on shared signals and native yield* flows."
+          description="Live interactive showcase of Blokd UI components working together on shared signals and native yield* flows."
           breadcrumb={
             <Breadcrumb
               items={[
                 { label: 'Fierst', href: '#fierst', onClick: (e) => e.preventDefault() },
-                { label: 'AsterUI', href: '#asterui', onClick: (e) => e.preventDefault() },
+                { label: 'Blokd UI', href: '#blokdui', onClick: (e) => e.preventDefault() },
                 { label: 'Overview' },
               ]}
             />
@@ -221,7 +221,7 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
                   { label: '/webhooks/oidc', value: 2190 },
                 ]}
               />
-              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--aster-on-surface-muted)">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--blokd-on-surface-muted)">
                 <span>Error budget burn</span>
                 <Sparkline values={[4, 3, 5, 2, 2, 1, 1]} tone="success" />
               </div>
@@ -308,7 +308,7 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
 
           <Card
             title="Release Highlights (Carousel & Alert)"
-            description="Swipe or step through key AsterUI capabilities."
+            description="Swipe or step through key Blokd UI capabilities."
           >
             <div style="display:grid; gap:1rem">
               <Carousel
@@ -320,7 +320,7 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
                       <div style="padding:1.25rem; display:grid; gap:0.4rem">
                         <Badge tone="primary">Zero-VDOM</Badge>
                         <strong style="font-size:1rem">Native yield* UI Flows</strong>
-                        <p style="margin:0; font-size:0.85rem; color:var(--aster-on-surface-muted)">
+                        <p style="margin:0; font-size:0.85rem; color:var(--blokd-on-surface-muted)">
                           Modals, date pickers, command palettes, approvals, and wizards return
                           typed values straight inline.
                         </p>
@@ -333,7 +333,7 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
                       <div style="padding:1.25rem; display:grid; gap:0.4rem">
                         <Badge tone="success">OKLCH</Badge>
                         <strong style="font-size:1rem">Single-Seed Theme Engine</strong>
-                        <p style="margin:0; font-size:0.85rem; color:var(--aster-on-surface-muted)">
+                        <p style="margin:0; font-size:0.85rem; color:var(--blokd-on-surface-muted)">
                           Switch Zinc, Blue, Emerald, Violet, Rose, or Amber seeds in the topbar
                           with zero runtime CSS-in-JS.
                         </p>
@@ -346,9 +346,9 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
                       <div style="padding:1.25rem; display:grid; gap:0.4rem">
                         <Badge tone="warning">107 Items</Badge>
                         <strong style="font-size:1rem">Code-Owned Registry</strong>
-                        <p style="margin:0; font-size:0.85rem; color:var(--aster-on-surface-muted)">
+                        <p style="margin:0; font-size:0.85rem; color:var(--blokd-on-surface-muted)">
                           Install any component into your repo with{' '}
-                          <code>vp dlx @fierst/ui add</code> and customize freely.
+                          <code>vp dlx @fierst/blokd-ui add</code> and customize freely.
                         </p>
                       </div>
                     ),
@@ -372,7 +372,7 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
 
         <ConsentBanner
           title="Telemetry & Local Preferences"
-          description="AsterUI stores your chosen OKLCH seed, radius, and color mode locally in localStorage."
+          description="Blokd UI stores your chosen OKLCH seed, radius, and color mode locally in localStorage."
           onAccept={() => toast.success('Preferences saved')}
           onDecline={() => toast.show('Using session defaults')}
         />
@@ -381,10 +381,10 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
           brand={
             <span style="display:inline-flex; align-items:center; gap:0.4rem; font-weight:600">
               <Icon icon={Sparkles} size={15} />
-              <span>AsterUI</span>
+              <span>Blokd UI</span>
             </span>
           }
-          tagline="107 mobile-first, code-owned components for @fierst/aster."
+          tagline="107 mobile-first, code-owned components for @fierst/blokd."
           columns={[
             {
               heading: 'Workspaces',
@@ -398,8 +398,8 @@ export function* OverviewWorkspace(_props: Record<string, any>, ctx: Ctx) {
               heading: 'Resources',
               links: [
                 { label: 'Component Directory', href: '#directory' },
-                { label: 'GitHub Repository', href: 'https://github.com/fierstdev/ui' },
-                { label: '@fierst/aster Core', href: 'https://github.com/fierstdev/aster' },
+                { label: 'GitHub Repository', href: 'https://github.com/fierstdev/blokd-ui' },
+                { label: '@fierst/blokd Core', href: 'https://github.com/fierstdev/blokd' },
               ],
             },
           ]}

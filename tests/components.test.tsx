@@ -2,7 +2,7 @@ import { SiteMenu } from '../src/ui/site-menu.tsx';
 import { ExampleViewer } from '../src/ui/example-viewer.tsx';
 import { ArticlePreview } from '../src/ui/article-preview.tsx';
 import { describe, expect, it } from 'vite-plus/test';
-import { renderToString } from '@fierst/aster/ssr';
+import { renderToString } from '@fierst/blokd/ssr';
 import { Check } from '@lucide/icons';
 import { initTheme } from '../src/ui/theme.ts';
 import registry from '../registry.json';

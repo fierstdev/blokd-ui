@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const gridScope = scope`
   :scope { display: grid; grid-template-columns: 1fr; gap: 1rem; min-width: 0; }
@@ -19,20 +19,20 @@ const bentoCardScope = scope`
     justify-content: space-between;
     gap: 0.85rem;
     padding: 1.25rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
     min-width: 0;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  :scope:hover { border-color: var(--aster-border-strong); box-shadow: var(--aster-shadow-sm); }
+  :scope:hover { border-color: var(--blokd-border-strong); box-shadow: var(--blokd-shadow-sm); }
   @media (min-width: 960px) {
     :scope.span-2 { grid-column: span 2; }
     :scope.row-2 { grid-row: span 2; }
   }
-  .bc-title { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--aster-on-surface); }
-  .bc-desc { margin: 0.25rem 0 0; font-size: 0.84rem; color: var(--aster-on-surface-muted); }
+  .bc-title { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--blokd-on-surface); }
+  .bc-desc { margin: 0.25rem 0 0; font-size: 0.84rem; color: var(--blokd-on-surface-muted); }
 `;
 
 export function Grid({

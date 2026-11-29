@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// AsterUI CLI — Zero-Dependency Code-Owned Component Registry Installer
+// Blokd UI CLI — Zero-Dependency Code-Owned Component Registry Installer
 // Usage:
-//   vp dlx @fierst/ui init [--dir src/ui]
-//   vp dlx @fierst/ui list
-//   vp dlx @fierst/ui add button dialog toast [--dir src/ui] [--force] [--registry https://ui.fierst.dev/r]
+//   vp dlx @fierst/blokd-ui init [--dir src/ui]
+//   vp dlx @fierst/blokd-ui list
+//   vp dlx @fierst/blokd-ui add button dialog toast [--dir src/ui] [--force] [--registry https://ui.blokd.dev/r]
 
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -26,7 +26,7 @@ async function loadManifest(name, registrySource) {
   const filePath = path.join(dir, `${name}.json`);
   if (!fs.existsSync(filePath)) {
     throw new Error(
-      `Unknown AsterUI component "${name}". Run "aster-ui list" to see available components.`,
+      `Unknown Blokd UI component "${name}". Run "blokd-ui list" to see available components.`,
     );
   }
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -160,7 +160,7 @@ if (isMain) {
   try {
     if (cmd === 'list') {
       const items = await listRegistryItems(registry);
-      console.log('\nAsterUI Registry Components:\n');
+      console.log('\nBlokd UI Registry Components:\n');
       for (const it of items) {
         const deps = it.registryDependencies?.length
           ? ` (deps: ${it.registryDependencies.join(', ')})`
@@ -176,11 +176,11 @@ if (isMain) {
         console.log(`\nInstall required icon package:\n  vp add ${res.dependencies.join(' ')}`);
       }
       console.log(
-        `\nInitialized AsterUI theme tokens & Lucide Icon helper in ${uiDir}/. UI components load theme.css automatically.\n`,
+        `\nInitialized Blokd UI theme tokens & Lucide Icon helper in ${uiDir}/. UI components load theme.css automatically.\n`,
       );
     } else if (cmd === 'add') {
       if (positional.length === 0) {
-        console.error('Usage: aster-ui add <component...> [--dir src/ui] [--force]');
+        console.error('Usage: blokd-ui add <component...> [--dir src/ui] [--force]');
         process.exit(1);
       }
       const res = await addComponents(positional, process.cwd(), { uiDir, force, registry });
@@ -194,16 +194,16 @@ if (isMain) {
       }
       console.log('');
     } else {
-      console.log(`AsterUI — Code-Owned Native Web Component Registry by Fierst LLC
+      console.log(`Blokd UI — Code-Owned Native Web Component Registry by Fierst LLC
 
 Usage:
-  vp dlx @fierst/ui init                  Install theme.css, theme.ts, and Lucide icon.tsx into src/ui/
-  vp dlx @fierst/ui list                  List all available registry components
-  vp dlx @fierst/ui add <names...>        Copy owned components + registryDependencies into src/ui/
+  vp dlx @fierst/blokd-ui init                  Install theme.css, theme.ts, and Lucide icon.tsx into src/ui/
+  vp dlx @fierst/blokd-ui list                  List all available registry components
+  vp dlx @fierst/blokd-ui add <names...>        Copy owned components + registryDependencies into src/ui/
 `);
     }
   } catch (err) {
-    console.error(`[@fierst/ui] ${err instanceof Error ? err.message : String(err)}`);
+    console.error(`[@fierst/blokd-ui] ${err instanceof Error ? err.message : String(err)}`);
     process.exit(1);
   }
 }

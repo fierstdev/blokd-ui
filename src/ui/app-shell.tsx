@@ -1,6 +1,6 @@
 import './theme.css';
 import { Menu, PanelLeftClose, PanelLeftOpen } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon, type LucideIconInput } from './icon';
 import { Sheet } from './sheet';
 
@@ -10,9 +10,9 @@ const shellScope = scope`
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    background: var(--aster-bg);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    background: var(--blokd-bg);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
   }
   @media (min-width: 960px) {
     :scope {
@@ -36,8 +36,8 @@ const shellScope = scope`
       position: sticky;
       top: 0;
       height: 100dvh;
-      border-right: 1px solid var(--aster-border);
-      background: var(--aster-surface);
+      border-right: 1px solid var(--blokd-border);
+      background: var(--blokd-surface);
       overflow-x: hidden;
       overflow-y: auto;
     }
@@ -53,8 +53,8 @@ const shellScope = scope`
     justify-content: space-between;
     gap: 0.65rem 0.75rem;
     padding: 0.6rem 1rem;
-    background: var(--aster-surface);
-    border-bottom: 1px solid var(--aster-border);
+    background: var(--blokd-surface);
+    border-bottom: 1px solid var(--blokd-border);
   }
   @media (min-width: 960px) {
     .topbar {
@@ -71,17 +71,17 @@ const shellScope = scope`
   .mobile-menu-btn {
     width: 34px;
     height: 34px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     touch-action: manipulation;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
-  .mobile-menu-btn:hover { background: var(--aster-surface-muted); }
+  .mobile-menu-btn:hover { background: var(--blokd-surface-muted); }
   @media (min-width: 960px) {
     .mobile-menu-btn { display: none; }
   }
@@ -92,21 +92,21 @@ const shellScope = scope`
     .collapse-btn {
       width: 32px;
       height: 32px;
-      border-radius: var(--aster-radius-control);
-      border: 1px solid var(--aster-border);
-      background: var(--aster-surface);
-      color: var(--aster-on-surface-muted);
+      border-radius: var(--blokd-radius-control);
+      border: 1px solid var(--blokd-border);
+      background: var(--blokd-surface);
+      color: var(--blokd-on-surface-muted);
       display: inline-grid;
       place-items: center;
       cursor: pointer;
-      transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+      transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
     }
-    .collapse-btn:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+    .collapse-btn:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   }
 
   .main-content {
     min-width: 0;
-    padding: 1.15rem 1rem calc(2.5rem + var(--aster-safe-bottom));
+    padding: 1.15rem 1rem calc(2.5rem + var(--blokd-safe-bottom));
   }
   @media (min-width: 640px) {
     .main-content { padding: 1.5rem; }
@@ -128,7 +128,7 @@ const sidebarScope = scope`
     align-items: center;
     gap: 0.65rem;
     padding: 0.85rem 0.85rem;
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
     min-height: 56px;
   }
   .sb-nav {
@@ -144,7 +144,7 @@ const sidebarScope = scope`
     align-items: center;
     gap: 0.65rem;
     padding: 0.75rem 0.85rem;
-    border-top: 1px solid var(--aster-border);
+    border-top: 1px solid var(--blokd-border);
   }
   /* Collapsed rail: center avatar/icon cleanly and hide all text metadata */
   :scope.is-collapsed .sb-header,
@@ -171,9 +171,9 @@ const navItemScope = scope`
     width: 100%;
     min-height: 36px;
     padding: 0.45rem 0.65rem;
-    border-radius: var(--aster-radius-control);
+    border-radius: var(--blokd-radius-control);
     text-decoration: none;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
@@ -182,17 +182,17 @@ const navItemScope = scope`
     text-align: left;
     touch-action: manipulation;
     transition:
-      background-color var(--aster-dur-fast) var(--aster-ease-standard),
-      color var(--aster-dur-fast) var(--aster-ease-standard);
+      background-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      color var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
   :scope:hover {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
   }
-  :scope:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  :scope:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   :scope.is-active {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
     font-weight: 600;
   }
   .nav-label {

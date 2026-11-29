@@ -1,19 +1,19 @@
 {
-  "name": "@fierst/ui",
+  "name": "@fierst/blokd-ui",
   "version": "1.1.0",
-  "description": "AsterUI — Proven, code-owned, mobile-first UI component registry for Aster by Fierst LLC with single-seed OKLCH theming and @lucide/icons.",
-  "homepage": "https://ui.fierst.dev",
+  "description": "Blokd UI — Proven, code-owned, mobile-first UI component registry for Blokd by Fierst LLC with single-seed OKLCH theming and @lucide/icons.",
+  "homepage": "https://ui.blokd.dev",
   "bugs": {
-    "url": "https://github.com/fierstdev/ui/issues"
+    "url": "https://github.com/fierstdev/blokd-ui/issues"
   },
   "license": "MIT",
   "author": "Fierst LLC <hello@fierst.dev>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/fierstdev/ui.git"
+    "url": "https://github.com/fierstdev/blokd-ui.git"
   },
   "bin": {
-    "aster-ui": "./bin/aster-ui.mjs"
+    "blokd-ui": "./bin/blokd-ui.mjs"
   },
   "files": [
     "bin",
@@ -38,7 +38,7 @@
     "test:browser": "playwright test"
   },
   "devDependencies": {
-    "@fierst/aster": "^1.2.0",
+    "@fierst/blokd": "^1.2.0",
     "@lucide/icons": "^1.77.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.10",

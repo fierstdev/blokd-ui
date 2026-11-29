@@ -1,10 +1,10 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const sepScope = scope`
   :scope {
     flex-shrink: 0;
-    background: var(--aster-border);
+    background: var(--blokd-border);
   }
   :scope.dir-horizontal {
     height: 1px;
@@ -20,17 +20,17 @@ const sepScope = scope`
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--aster-on-surface-subtle);
+    color: var(--blokd-on-surface-subtle);
   }
   :scope.has-label::before,
   :scope.has-label::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--aster-border);
+    background: var(--blokd-border);
   }
 `;
 

@@ -1,15 +1,15 @@
 import './theme.css';
 import { ChevronDown, Wrench } from '@lucide/icons';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 import { Badge, type BadgeTone } from './badge';
 import { Icon } from './icon';
 
 const tcScope = scope`
   :scope {
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    font-family: var(--blokd-font-sans);
     overflow: hidden;
   }
   summary {
@@ -23,30 +23,30 @@ const tcScope = scope`
     user-select: none;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--aster-surface-muted); }
+  summary:hover { background: var(--blokd-surface-muted); }
   .tc-left { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
-  .tc-name { font-family: var(--aster-font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--aster-on-surface); }
+  .tc-name { font-family: var(--blokd-font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--blokd-on-surface); }
   .tc-right { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .tc-chev { color: var(--aster-on-surface-subtle); display: inline-flex; transition: transform var(--aster-dur-fast); }
+  .tc-chev { color: var(--blokd-on-surface-subtle); display: inline-flex; transition: transform var(--blokd-dur-fast); }
   :scope[open] .tc-chev { transform: rotate(180deg); }
   .tc-body {
-    border-top: 1px solid var(--aster-border);
+    border-top: 1px solid var(--blokd-border);
     padding: 0.7rem 0.85rem;
     display: grid;
     gap: 0.6rem;
-    background: var(--aster-surface-muted);
+    background: var(--blokd-surface-muted);
   }
-  .tc-sec-lbl { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--aster-on-surface-subtle); margin-bottom: 0.2rem; display: block; }
+  .tc-sec-lbl { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blokd-on-surface-subtle); margin-bottom: 0.2rem; display: block; }
   pre {
     margin: 0;
     padding: 0.55rem 0.7rem;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    font-family: var(--blokd-font-mono);
     font-size: 0.76rem;
     overflow-x: auto;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
 `;
 
@@ -96,7 +96,7 @@ export function ToolCallCard({
         </span>
         <span class="tc-right">
           {durationMs !== undefined ? (
-            <span style="font-family:var(--aster-font-mono); font-size:0.72rem; color:var(--aster-on-surface-subtle)">
+            <span style="font-family:var(--blokd-font-mono); font-size:0.72rem; color:var(--blokd-on-surface-subtle)">
               {durationMs}ms
             </span>
           ) : null}

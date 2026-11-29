@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const segScope = scope`
   :scope {
@@ -7,10 +7,10 @@ const segScope = scope`
     align-items: center;
     gap: 2px;
     padding: 3px;
-    border-radius: var(--aster-radius-control);
-    background: var(--aster-surface-muted);
-    border: 1px solid var(--aster-border);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-control);
+    background: var(--blokd-surface-muted);
+    border: 1px solid var(--blokd-border);
+    font-family: var(--blokd-font-sans);
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -19,26 +19,26 @@ const segScope = scope`
   :scope.is-full { display: flex; width: 100%; }
   :scope.is-full .seg-btn { flex: 1; }
   .seg-btn {
-    height: calc(var(--aster-control-sm) - 2px);
+    height: calc(var(--blokd-control-sm) - 2px);
     padding: 0 0.75rem;
     border: none;
-    border-radius: calc(var(--aster-radius-control) - 2px);
+    border-radius: calc(var(--blokd-radius-control) - 2px);
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     font: inherit;
     font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
     touch-action: manipulation;
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .seg-btn:hover:not(:disabled) { color: var(--aster-on-surface); }
-  .seg-btn:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .seg-btn:hover:not(:disabled) { color: var(--blokd-on-surface); }
+  .seg-btn:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .seg-btn.is-active {
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
   }
   .seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 `;

@@ -1,16 +1,16 @@
 import './theme.css';
 import { ChevronRight, File, Folder, FolderOpen } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const treeScope = scope`
   :scope {
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-size: 0.85rem;
     user-select: none;
   }
   ul { list-style: none; margin: 0; padding: 0; }
-  .branch { padding-left: 1.15rem; border-left: 1px solid var(--aster-border); margin-left: 0.65rem; }
+  .branch { padding-left: 1.15rem; border-left: 1px solid var(--blokd-border); margin-left: 0.65rem; }
   .node-btn {
     width: 100%;
     display: flex;
@@ -18,17 +18,17 @@ const treeScope = scope`
     gap: 0.45rem;
     padding: 0.35rem 0.55rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
-  .node-btn:hover { background: var(--aster-surface-muted); }
-  .node-btn.is-selected { background: var(--aster-primary-subtle); color: var(--aster-on-primary-subtle); font-weight: 550; }
-  .chev { display: inline-flex; color: var(--aster-on-surface-subtle); transition: transform var(--aster-dur-fast); }
+  .node-btn:hover { background: var(--blokd-surface-muted); }
+  .node-btn.is-selected { background: var(--blokd-primary-subtle); color: var(--blokd-on-primary-subtle); font-weight: 550; }
+  .chev { display: inline-flex; color: var(--blokd-on-surface-subtle); transition: transform var(--blokd-dur-fast); }
   .chev.is-open { transform: rotate(90deg); }
   .spacer { width: 14px; display: inline-block; flex-shrink: 0; }
 `;

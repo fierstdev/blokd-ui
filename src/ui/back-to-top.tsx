@@ -1,32 +1,32 @@
 import './theme.css';
 import { ArrowUp } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const bttScope = scope`
   :scope {
     position: fixed;
-    right: calc(1.25rem + var(--aster-safe-right));
-    bottom: calc(1.25rem + var(--aster-safe-bottom));
+    right: calc(1.25rem + var(--blokd-safe-right));
+    bottom: calc(1.25rem + var(--blokd-safe-bottom));
     z-index: 40;
     height: 38px;
     padding: 0 0.85rem;
     border-radius: 9999px;
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-md);
-    font-family: var(--aster-font-sans);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-md);
+    font-family: var(--blokd-font-sans);
     font-size: 0.8125rem;
     font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
     cursor: pointer;
-    transition: transform var(--aster-dur-fast), background-color var(--aster-dur-fast);
+    transition: transform var(--blokd-dur-fast), background-color var(--blokd-dur-fast);
   }
-  :scope:hover { background: var(--aster-surface-muted); transform: translateY(-2px); }
-  :scope:focus-visible { outline: none; box-shadow: var(--aster-focus-ring), var(--aster-shadow-md); }
+  :scope:hover { background: var(--blokd-surface-muted); transform: translateY(-2px); }
+  :scope:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring), var(--blokd-shadow-md); }
 `;
 
 export function* BackToTop(

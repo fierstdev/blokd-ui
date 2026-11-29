@@ -1,13 +1,13 @@
 import './theme.css';
 import { ChevronsUpDown } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const colScope = scope`
   :scope {
     display: grid;
     gap: 0.5rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .col-head {
     display: flex;
@@ -18,23 +18,23 @@ const colScope = scope`
   .col-title {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
   .col-toggle {
     width: 32px;
     height: 32px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface-muted);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     touch-action: manipulation;
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .col-toggle:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
-  .col-toggle:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .col-toggle:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
+  .col-toggle:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .col-body {
     display: grid;
     gap: 0.5rem;
@@ -55,7 +55,7 @@ export function* Collapsible(
   },
   ctx: Ctx,
 ) {
-  const panelId = `aster-col-${++colSeq}`;
+  const panelId = `blokd-col-${++colSeq}`;
   let internalOpen = props.defaultOpen ?? false;
 
   for (props of ctx) {

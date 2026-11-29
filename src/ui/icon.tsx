@@ -1,5 +1,5 @@
 import './theme.css';
-import { _tpl, _slot, scope, type CompiledTemplate, type SlotView } from '@fierst/aster';
+import { _tpl, _slot, scope, type CompiledTemplate, type SlotView } from '@fierst/blokd';
 
 /** Standard Lucide child element tuple (`['path', { d: '...' }]`). */
 export type LucideIconNode = readonly [
@@ -28,9 +28,9 @@ const iconScope = scope`
     flex-shrink: 0;
   }
   :scope.is-spin {
-    animation: aster-icon-spin 0.8s linear infinite;
+    animation: blokd-icon-spin 0.8s linear infinite;
   }
-  @keyframes aster-icon-spin {
+  @keyframes blokd-icon-spin {
     to { transform: rotate(360deg); }
   }
 `;
@@ -89,7 +89,7 @@ function getIconTemplate(input: LucideIconInput): CompiledTemplate {
   const html =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${escapeAttr(vbW)} ${escapeAttr(vbH)}" ` +
     `fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ` +
-    `data-aster-a0="">${inner}</svg>`;
+    `data-blokd-a0="">${inner}</svg>`;
 
   cached = _tpl(html, [{ kind: 'spread', path: [0] }]);
   templateCache.set(input as object, cached);
@@ -101,7 +101,7 @@ export interface IconProps {
   icon: LucideIconInput;
   /** Icon width & height in px or CSS length (default: 18). */
   size?: number | string;
-  /** SVG stroke width (default: 1.75 for AsterUI optical balance). */
+  /** SVG stroke width (default: 1.75 for Blokd UI optical balance). */
   strokeWidth?: number;
   /** Scale stroke width inversely with `size` so lines stay visually consistent at any scale. */
   absoluteStrokeWidth?: boolean;
@@ -116,7 +116,7 @@ export interface IconProps {
 }
 
 /**
- * AsterUI Lucide Icon component — zero-runtime-overhead Slot-Compiled SVG.
+ * Blokd UI Lucide Icon component — zero-runtime-overhead Slot-Compiled SVG.
  * Works identically in Client DOM, Shadow DOM Web Components, and SSR.
  *
  * @example

@@ -1,7 +1,7 @@
 {
-  "name": "@fierst/ui",
+  "name": "@fierst/blokd-ui",
   "version": "1.1.0",
-  "homepage": "https://ui.fierst.dev",
+  "homepage": "https://ui.blokd.dev",
   "items": [
     {
       "name": "theme",
@@ -115,7 +115,7 @@
       "name": "dialog",
       "type": "ui:component",
       "title": "Dialog & yield* confirmDialog()",
-      "description": "Opaque elevated native <dialog> with Safari-safe scrollable body, backdrop light-dismiss, and Aster's yield* confirmDialog() flow.",
+      "description": "Opaque elevated native <dialog> with Safari-safe scrollable body, backdrop light-dismiss, and Blokd's yield* confirmDialog() flow.",
       "dependencies": [
         "@lucide/icons"
       ],
@@ -642,7 +642,7 @@
       "name": "stepper",
       "type": "ui:component",
       "title": "Stepper & yield* runWizard()",
-      "description": "Responsive multi-step progress indicator plus Aster-native yield* runWizard() generator flow.",
+      "description": "Responsive multi-step progress indicator plus Blokd-native yield* runWizard() generator flow.",
       "dependencies": [
         "@lucide/icons"
       ],
@@ -659,7 +659,7 @@
       "name": "drawer",
       "type": "ui:component",
       "title": "Drawer & yield* promptDrawer()",
-      "description": "Mobile-first bottom action drawer built on Sheet plus Aster-native yield* promptDrawer() flow.",
+      "description": "Mobile-first bottom action drawer built on Sheet plus Blokd-native yield* promptDrawer() flow.",
       "dependencies": [],
       "registryDependencies": [
         "theme",
@@ -1151,7 +1151,7 @@
       "name": "tour",
       "type": "ui:component",
       "title": "TourCard & yield* runTour()",
-      "description": "Multi-step product onboarding card plus Aster-native yield* runTour() generator flow.",
+      "description": "Multi-step product onboarding card plus Blokd-native yield* runTour() generator flow.",
       "dependencies": [
         "@lucide/icons"
       ],

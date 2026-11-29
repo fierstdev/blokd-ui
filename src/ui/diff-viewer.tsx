@@ -1,13 +1,13 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const diffScope = scope`
   :scope {
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
     overflow: hidden;
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.8rem;
   }
   .df-head {
@@ -15,14 +15,14 @@ const diffScope = scope`
     align-items: center;
     justify-content: space-between;
     padding: 0.5rem 0.85rem;
-    background: var(--aster-surface-muted);
-    border-bottom: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border-bottom: 1px solid var(--blokd-border);
     font-size: 0.76rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
   .df-stats { display: inline-flex; gap: 0.5rem; font-weight: 600; }
-  .df-add { color: var(--aster-success); }
-  .df-del { color: var(--aster-on-danger-subtle); }
+  .df-add { color: var(--blokd-success); }
+  .df-del { color: var(--blokd-on-danger-subtle); }
   .df-body { overflow-x: auto; }
   .df-line {
     display: grid;
@@ -31,9 +31,9 @@ const diffScope = scope`
     line-height: 1.55;
     white-space: pre;
   }
-  .df-line.k-add { background: var(--aster-success-subtle); color: var(--aster-on-success-subtle); }
-  .df-line.k-del { background: var(--aster-danger-subtle); color: var(--aster-on-danger-subtle); }
-  .df-ln { color: var(--aster-on-surface-subtle); user-select: none; text-align: right; padding-right: 0.6rem; }
+  .df-line.k-add { background: var(--blokd-success-subtle); color: var(--blokd-on-success-subtle); }
+  .df-line.k-del { background: var(--blokd-danger-subtle); color: var(--blokd-on-danger-subtle); }
+  .df-ln { color: var(--blokd-on-surface-subtle); user-select: none; text-align: right; padding-right: 0.6rem; }
   .df-sig { user-select: none; font-weight: 700; }
 `;
 

@@ -1,23 +1,23 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const tokScope = scope`
-  :scope { display: grid; gap: 0.45rem; font-family: var(--aster-font-sans); }
+  :scope { display: grid; gap: 0.45rem; font-family: var(--blokd-font-sans); }
   .tu-head { display: flex; justify-content: space-between; font-size: 0.8125rem; }
-  .tu-lbl { font-weight: 500; color: var(--aster-on-surface); }
-  .tu-num { font-family: var(--aster-font-mono); color: var(--aster-on-surface-muted); }
+  .tu-lbl { font-weight: 500; color: var(--blokd-on-surface); }
+  .tu-num { font-family: var(--blokd-font-mono); color: var(--blokd-on-surface-muted); }
   .tu-bar {
     display: flex;
     height: 8px;
     border-radius: 9999px;
     overflow: hidden;
-    background: var(--aster-surface-muted);
-    border: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border: 1px solid var(--blokd-border);
   }
-  .seg-in { background: var(--aster-primary); }
-  .seg-cache { background: var(--aster-success); }
-  .seg-out { background: var(--aster-warning); }
-  .tu-leg { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.75rem; color: var(--aster-on-surface-muted); }
+  .seg-in { background: var(--blokd-primary); }
+  .seg-cache { background: var(--blokd-success); }
+  .seg-out { background: var(--blokd-warning); }
+  .tu-leg { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.75rem; color: var(--blokd-on-surface-muted); }
   .tu-item { display: inline-flex; align-items: center; gap: 0.35rem; }
   .tu-dot { width: 8px; height: 8px; border-radius: 2px; }
 `;

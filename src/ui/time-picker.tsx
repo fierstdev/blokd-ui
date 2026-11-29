@@ -1,34 +1,34 @@
 import './theme.css';
 import { Clock } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const tpScope = scope`
-  :scope { display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .tp-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .tp-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .tp-wrap {
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0 0.7rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .tp-wrap:focus-within { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .tp-icon { color: var(--aster-on-surface-subtle); display: inline-flex; flex-shrink: 0; }
+  .tp-wrap:focus-within { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .tp-icon { color: var(--blokd-on-surface-subtle); display: inline-flex; flex-shrink: 0; }
   select {
     flex: 1;
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.875rem;
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     cursor: pointer;
   }
 `;
@@ -58,7 +58,7 @@ export function* TimePicker(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-tp-${++tpSeq}`;
+  const uid = `blokd-tp-${++tpSeq}`;
   let internal = props.defaultValue ?? '09:00';
 
   for (props of ctx) {

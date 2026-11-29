@@ -2,7 +2,7 @@
 
 ## [1.1.0] - 2026-11-28
 
-- Added SiteMenu from the Fierst mobile navigation, ExampleViewer from the Aster and AsterUI documentation, and ArticlePreview from the Note publishing pilot. All three use the existing theme and ship as code-owned registry entries.
+- Added SiteMenu from the Fierst mobile navigation, ExampleViewer from the Blokd and Blokd UI documentation, and ArticlePreview from the Note publishing pilot. All three use the existing theme and ship as code-owned registry entries.
 
 ## [1.0.2] - 2026-11-27
 
@@ -10,20 +10,20 @@
 
 ## [1.0.1] - 2026-11-27
 
-- Updated the registry for Aster 1.2.0. Slider and RangeSlider now pass their numeric bounds and step as strings to native range inputs.
+- Updated the registry for Blokd 1.2.0. Slider and RangeSlider now pass their numeric bounds and step as strings to native range inputs.
 - The installer verifies each file's SHA-256 checksum when its manifest supplies one, before copying any requested component.
-- Components load their shared theme stylesheet automatically and use local imports compatible with the Aster 1.2.0 starter's TypeScript configuration.
+- Components load their shared theme stylesheet automatically and use local imports compatible with the Blokd 1.2.0 starter's TypeScript configuration.
 
 ## [1.0.0] - 2026-11-27
 
-- Tested the 104-item registry against Aster 1.0. Each item has an isolated installer check, with server-render coverage for all 103 component modules and initialization coverage for the shared theme.
+- Tested the 104-item registry against Blokd 1.0. Each item has an isolated installer check, with server-render coverage for all 103 component modules and initialization coverage for the shared theme.
 - Improved desktop and mobile contrast, keyboard navigation, dialog naming, confirmation reset, file selection, and screen-reader state for form controls.
 - Corrected chart totals and range indicators at their boundaries, clipboard failure handling, and registry dependency resolution.
 - Added Chromium accessibility and interaction checks to CI and the release workflow.
 
 ## [1.0.0-alpha.1] - 2026-11-25
 
-Initial **104-component** release of **AsterUI** (`@fierst/ui`) — code-owned, consensus-driven UI components for Aster powered by crisp opaque surfaces, single-seed OKLCH theming (`zinc`, `blue`, `emerald`, `violet`, `rose`, `amber`), sensible micro-animations, and `@lucide/icons`.
+Initial **104-component** release of **Blokd UI** (`@fierst/blokd-ui`) — code-owned, consensus-driven UI components for Blokd powered by crisp opaque surfaces, single-seed OKLCH theming (`zinc`, `blue`, `emerald`, `violet`, `rose`, `amber`), sensible micro-animations, and `@lucide/icons`.
 
 ### Added (104 Registry Items)
 

@@ -1,9 +1,9 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const stScope = scope`
   :scope {
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -13,10 +13,10 @@ const stScope = scope`
     height: 1em;
     margin-left: 2px;
     vertical-align: -0.15em;
-    background: var(--aster-primary);
-    animation: aster-blink 0.9s steps(2, start) infinite;
+    background: var(--blokd-primary);
+    animation: blokd-blink 0.9s steps(2, start) infinite;
   }
-  @keyframes aster-blink {
+  @keyframes blokd-blink {
     to { opacity: 0; }
   }
 `;

@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const vhScope = scope`
   :scope {
@@ -22,21 +22,21 @@ const skipScope = scope`
     top: 0.75rem;
     z-index: 100;
     padding: 0.5rem 0.9rem;
-    border-radius: var(--aster-radius-control);
-    background: var(--aster-primary);
-    color: var(--aster-on-primary);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-control);
+    background: var(--blokd-primary);
+    color: var(--blokd-on-primary);
+    font-family: var(--blokd-font-sans);
     font-size: 0.85rem;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: var(--aster-shadow-md);
+    box-shadow: var(--blokd-shadow-md);
     transform: translateY(-140%);
-    transition: transform var(--aster-dur-fast);
+    transition: transform var(--blokd-dur-fast);
   }
   :scope:focus {
     transform: translateY(0);
     outline: none;
-    box-shadow: var(--aster-focus-ring), var(--aster-shadow-md);
+    box-shadow: var(--blokd-focus-ring), var(--blokd-shadow-md);
   }
 `;
 

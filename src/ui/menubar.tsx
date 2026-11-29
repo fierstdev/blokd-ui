@@ -1,6 +1,6 @@
 import './theme.css';
 import { navigateMenu } from './theme';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const mbScope = scope`
   :scope {
@@ -8,11 +8,11 @@ const mbScope = scope`
     align-items: center;
     gap: 0.2rem;
     padding: 3px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
+    font-family: var(--blokd-font-sans);
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -23,19 +23,19 @@ const mbScope = scope`
     height: 30px;
     padding: 0 0.65rem;
     border: none;
-    border-radius: calc(var(--aster-radius-control) - 2px);
+    border-radius: calc(var(--blokd-radius-control) - 2px);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.84rem;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
   .mb-trigger:hover,
-  .mb-trigger.is-open { background: var(--aster-surface-muted); }
-  .mb-trigger:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .mb-trigger.is-open { background: var(--blokd-surface-muted); }
+  .mb-trigger:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .mb-menu {
     position: absolute;
     z-index: 55;
@@ -43,7 +43,7 @@ const mbScope = scope`
     left: 0;
     min-width: 196px;
     padding: 0.35rem;
-    border-radius: var(--aster-radius-md);
+    border-radius: var(--blokd-radius-md);
     display: grid;
     gap: 2px;
   }
@@ -56,18 +56,18 @@ const mbScope = scope`
     gap: 1rem;
     padding: 0.38rem 0.6rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.84rem;
     cursor: pointer;
     text-align: left;
   }
-  .mb-item:hover:not(:disabled) { background: var(--aster-surface-muted); }
+  .mb-item:hover:not(:disabled) { background: var(--blokd-surface-muted); }
   .mb-item:disabled { opacity: 0.45; cursor: not-allowed; }
-  .mb-kbd { font-family: var(--aster-font-mono); font-size: 0.72rem; color: var(--aster-on-surface-subtle); }
-  .mb-sep { height: 1px; background: var(--aster-border); margin: 0.25rem 0.3rem; }
+  .mb-kbd { font-family: var(--blokd-font-mono); font-size: 0.72rem; color: var(--blokd-on-surface-subtle); }
+  .mb-sep { height: 1px; background: var(--blokd-border); margin: 0.25rem 0.3rem; }
 `;
 
 export interface MenubarMenu {
@@ -174,7 +174,7 @@ export function* Menubar(
                   role="menu"
                   aria-label={menu.label}
                   onKeyDown={navigateMenu}
-                  class="aster-surface-popover mb-menu"
+                  class="blokd-surface-popover mb-menu"
                 >
                   {menu.items.map((item) => (
                     <div key={item.id}>

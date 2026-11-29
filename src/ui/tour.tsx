@@ -1,6 +1,6 @@
 import './theme.css';
 import { X } from '@lucide/icons';
-import { scope, signal, type View } from '@fierst/aster';
+import { scope, signal, type View } from '@fierst/blokd';
 import { Button } from './button';
 import { Icon } from './icon';
 
@@ -8,27 +8,27 @@ const tourScope = scope`
   :scope {
     width: min(360px, calc(100vw - 1.5rem));
     padding: 1rem 1.1rem;
-    border-radius: var(--aster-radius-lg);
+    border-radius: var(--blokd-radius-lg);
     display: grid;
     gap: 0.7rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .tr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-  .tr-step { font-family: var(--aster-font-mono); font-size: 0.72rem; font-weight: 600; color: var(--aster-primary); }
-  .tr-title { margin: 0.15rem 0 0; font-size: 0.95rem; font-weight: 600; color: var(--aster-on-surface); }
-  .tr-body { margin: 0; font-size: 0.84rem; color: var(--aster-on-surface-muted); line-height: 1.5; }
+  .tr-step { font-family: var(--blokd-font-mono); font-size: 0.72rem; font-weight: 600; color: var(--blokd-primary); }
+  .tr-title { margin: 0.15rem 0 0; font-size: 0.95rem; font-weight: 600; color: var(--blokd-on-surface); }
+  .tr-body { margin: 0; font-size: 0.84rem; color: var(--blokd-on-surface-muted); line-height: 1.5; }
   .tr-close {
     width: 26px;
     height: 26px;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
   }
-  .tr-close:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .tr-close:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .tr-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.35rem; }
 `;
 
@@ -60,7 +60,7 @@ export function TourCard({
     <div
       role="dialog"
       aria-label={step.title}
-      class={['aster-surface-popover', tourScope, extraClass].filter(Boolean).join(' ')}
+      class={['blokd-surface-popover', tourScope, extraClass].filter(Boolean).join(' ')}
     >
       <div class="tr-head">
         <div>
@@ -89,7 +89,7 @@ export function TourCard({
 }
 
 /**
- * Aster-native `yield*` Onboarding Tour Flow!
+ * Blokd-native `yield*` Onboarding Tour Flow!
  * Returns `true` if the user completed the tour, or `false` if skipped early.
  */
 export function* runTour(steps: readonly TourStep[]): Generator<View, boolean, any> {

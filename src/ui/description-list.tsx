@@ -1,24 +1,24 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const dlScope = scope`
   :scope {
     margin: 0;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
     overflow: hidden;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .dl-row {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.25rem;
     padding: 0.85rem 1.15rem;
-    border-bottom: 1px solid var(--aster-border);
+    border-bottom: 1px solid var(--blokd-border);
   }
   .dl-row:last-child { border-bottom: none; }
-  :scope.is-striped .dl-row:nth-child(even) { background: var(--aster-surface-muted); }
+  :scope.is-striped .dl-row:nth-child(even) { background: var(--blokd-surface-muted); }
   @media (min-width: 640px) {
     .dl-row {
       grid-template-columns: minmax(140px, 32%) minmax(0, 1fr);
@@ -29,12 +29,12 @@ const dlScope = scope`
   dt {
     font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
   dd {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     min-width: 0;
   }
 `;

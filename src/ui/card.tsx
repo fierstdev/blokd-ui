@@ -1,28 +1,28 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const cardScope = scope`
   :scope {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    border-radius: var(--aster-radius-lg);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-lg);
+    color: var(--blokd-on-surface);
     overflow: hidden;
   }
   :scope.v-default {
-    background: var(--aster-surface);
-    border: 1px solid var(--aster-border);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-surface);
+    border: 1px solid var(--blokd-border);
+    box-shadow: var(--blokd-shadow-xs);
   }
   :scope.v-elevated {
-    background: var(--aster-surface);
-    border: 1px solid var(--aster-border);
-    box-shadow: var(--aster-shadow-md);
+    background: var(--blokd-surface);
+    border: 1px solid var(--blokd-border);
+    box-shadow: var(--blokd-shadow-md);
   }
   :scope.v-muted {
-    background: var(--aster-surface-muted);
-    border: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border: 1px solid var(--blokd-border);
   }
   .card-header {
     display: flex;
@@ -33,7 +33,7 @@ const cardScope = scope`
   }
   .card-title {
     margin: 0;
-    font-family: var(--aster-font-display);
+    font-family: var(--blokd-font-display);
     font-size: 0.98rem;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -42,7 +42,7 @@ const cardScope = scope`
   .card-desc {
     margin: 0.25rem 0 0;
     font-size: 0.84rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     line-height: 1.45;
   }
   .card-content {
@@ -57,8 +57,8 @@ const cardScope = scope`
     justify-content: flex-end;
     gap: 0.5rem;
     padding: 0.85rem 1.25rem;
-    background: var(--aster-surface-muted);
-    border-top: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border-top: 1px solid var(--blokd-border);
   }
 `;
 

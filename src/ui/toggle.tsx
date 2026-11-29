@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 
 const toggleScope = scope`
   :scope {
@@ -7,32 +7,32 @@ const toggleScope = scope`
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    height: var(--aster-control-md);
-    min-width: var(--aster-control-md);
+    height: var(--blokd-control-md);
+    min-width: var(--blokd-control-md);
     padding: 0 0.65rem;
-    border-radius: var(--aster-radius-control);
+    border-radius: var(--blokd-radius-control);
     border: 1px solid transparent;
     background: transparent;
-    color: var(--aster-on-surface-muted);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface-muted);
+    font-family: var(--blokd-font-sans);
     font-size: 0.84rem;
     font-weight: 500;
     cursor: pointer;
     touch-action: manipulation;
     transition:
-      background-color var(--aster-dur-fast) var(--aster-ease-standard),
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      color var(--aster-dur-fast) var(--aster-ease-standard);
+      background-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      color var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
-  :scope.sz-sm { height: var(--aster-control-sm); min-width: var(--aster-control-sm); padding: 0 0.5rem; font-size: 0.8rem; }
-  :scope.v-outline { border-color: var(--aster-border); background: var(--aster-surface); }
-  :scope:hover:not(:disabled) { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
-  :scope:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  :scope.sz-sm { height: var(--blokd-control-sm); min-width: var(--blokd-control-sm); padding: 0 0.5rem; font-size: 0.8rem; }
+  :scope.v-outline { border-color: var(--blokd-border); background: var(--blokd-surface); }
+  :scope:hover:not(:disabled) { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
+  :scope:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   :scope:disabled { opacity: 0.45; pointer-events: none; }
   :scope.is-pressed {
-    background: var(--aster-primary-subtle);
-    color: var(--aster-on-primary-subtle);
-    border-color: var(--aster-primary-border);
+    background: var(--blokd-primary-subtle);
+    color: var(--blokd-on-primary-subtle);
+    border-color: var(--blokd-primary-border);
   }
 `;
 
@@ -42,9 +42,9 @@ const tgGroupScope = scope`
     align-items: center;
     gap: 0.25rem;
     padding: 3px;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
   }
 `;
 

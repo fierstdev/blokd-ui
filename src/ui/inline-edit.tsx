@@ -1,34 +1,34 @@
 import './theme.css';
 import { Check, Pencil, X } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const ieScope = scope`
-  :scope { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--aster-font-sans); max-width: 100%; }
+  :scope { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--blokd-font-sans); max-width: 100%; }
   .ie-view {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.25rem 0.5rem;
     border: 1px solid transparent;
-    border-radius: var(--aster-radius-sm);
+    border-radius: var(--blokd-radius-sm);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color var(--aster-dur-fast), border-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), border-color var(--blokd-dur-fast);
   }
-  .ie-view:hover { background: var(--aster-surface-muted); border-color: var(--aster-border); }
-  .ie-pen { color: var(--aster-on-surface-subtle); opacity: 0.7; display: inline-flex; }
+  .ie-view:hover { background: var(--blokd-surface-muted); border-color: var(--blokd-border); }
+  .ie-pen { color: var(--blokd-on-surface-subtle); opacity: 0.7; display: inline-flex; }
   .ie-input {
     height: 30px;
     padding: 0 0.55rem;
-    border-radius: var(--aster-radius-sm);
-    border: 1px solid var(--aster-primary);
-    box-shadow: var(--aster-focus-ring);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-sm);
+    border: 1px solid var(--blokd-primary);
+    box-shadow: var(--blokd-focus-ring);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.875rem;
     outline: none;
@@ -36,15 +36,15 @@ const ieScope = scope`
   .ie-btn {
     width: 28px;
     height: 28px;
-    border-radius: var(--aster-radius-sm);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-sm);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
   }
-  .ie-btn.save { background: var(--aster-primary); color: var(--aster-on-primary); border-color: var(--aster-primary); }
+  .ie-btn.save { background: var(--blokd-primary); color: var(--blokd-on-primary); border-color: var(--blokd-primary); }
 `;
 
 export function* InlineEdit(

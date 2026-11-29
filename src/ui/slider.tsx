@@ -1,11 +1,11 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const sliderScope = scope`
   :scope {
     display: grid;
     gap: 0.45rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .header {
     display: flex;
@@ -13,15 +13,15 @@ const sliderScope = scope`
     justify-content: space-between;
     gap: 0.75rem;
   }
-  .label { font-size: 0.86rem; font-weight: 550; color: var(--aster-on-surface); }
+  .label { font-size: 0.86rem; font-weight: 550; color: var(--blokd-on-surface); }
   .val-pill {
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.78rem;
     font-weight: 600;
     padding: 0.14rem 0.5rem;
-    border-radius: var(--aster-radius-badge);
-    background: var(--aster-primary-container);
-    color: var(--aster-on-primary-container);
+    border-radius: var(--blokd-radius-badge);
+    background: var(--blokd-primary-container);
+    color: var(--blokd-on-primary-container);
   }
   .track-wrap {
     position: relative;
@@ -34,13 +34,13 @@ const sliderScope = scope`
     appearance: none;
     width: 100%;
     height: 8px;
-    border-radius: var(--aster-radius-full);
+    border-radius: var(--blokd-radius-full);
     background: linear-gradient(
       to right,
-      var(--aster-primary) 0%,
-      var(--aster-primary) var(--fill-pct, 50%),
-      var(--aster-surface-high) var(--fill-pct, 50%),
-      var(--aster-surface-high) 100%
+      var(--blokd-primary) 0%,
+      var(--blokd-primary) var(--fill-pct, 50%),
+      var(--blokd-surface-high) var(--fill-pct, 50%),
+      var(--blokd-surface-high) 100%
     );
     outline: none;
     cursor: pointer;
@@ -53,37 +53,37 @@ const sliderScope = scope`
     width: 18px;
     height: 18px;
     border-radius: 9999px;
-    background: var(--aster-surface);
-    border: 2.5px solid var(--aster-primary);
-    box-shadow: var(--aster-shadow-sm);
+    background: var(--blokd-surface);
+    border: 2.5px solid var(--blokd-primary);
+    box-shadow: var(--blokd-shadow-sm);
     cursor: pointer;
     transition:
-      transform var(--aster-dur-fast) var(--aster-ease-motion),
-      border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion),
+      border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   input[type='range']::-moz-range-track { background: transparent; border: none; height: 8px; }
   input[type='range']::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 9999px;
-    background: var(--aster-surface);
-    border: 2.5px solid var(--aster-primary);
-    box-shadow: var(--aster-shadow-sm);
+    background: var(--blokd-surface);
+    border: 2.5px solid var(--blokd-primary);
+    box-shadow: var(--blokd-shadow-sm);
     cursor: pointer;
     transition:
-      transform var(--aster-dur-fast) var(--aster-ease-motion),
-      border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion),
+      border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   input[type='range']:hover:not(:disabled)::-webkit-slider-thumb { transform: scale(1.1); }
   input[type='range']:hover:not(:disabled)::-moz-range-thumb { transform: scale(1.1); }
-  input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: var(--aster-focus-ring); }
-  input[type='range']:focus-visible::-moz-range-thumb { box-shadow: var(--aster-focus-ring); }
+  input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: var(--blokd-focus-ring); }
+  input[type='range']:focus-visible::-moz-range-thumb { box-shadow: var(--blokd-focus-ring); }
   .marks {
     display: flex;
     justify-content: space-between;
     font-size: 0.74rem;
-    color: var(--aster-on-surface-variant);
-    font-family: var(--aster-font-mono);
+    color: var(--blokd-on-surface-variant);
+    font-family: var(--blokd-font-mono);
   }
 `;
 
@@ -106,7 +106,7 @@ export function* Slider(
   },
   ctx: Ctx,
 ) {
-  const uid = props.id ?? `aster-sl-${++sliderSeq}`;
+  const uid = props.id ?? `blokd-sl-${++sliderSeq}`;
   let internal = props.defaultValue ?? props.min ?? 0;
 
   for (props of ctx) {

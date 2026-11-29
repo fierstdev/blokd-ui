@@ -1,17 +1,17 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const lcScope = scope`
-  :scope { display: grid; gap: 0.5rem; font-family: var(--aster-font-sans); min-width: 0; }
-  .lc-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--aster-on-surface-muted); }
-  .lc-val { font-family: var(--aster-font-mono); font-weight: 600; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.5rem; font-family: var(--blokd-font-sans); min-width: 0; }
+  .lc-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--blokd-on-surface-muted); }
+  .lc-val { font-family: var(--blokd-font-mono); font-weight: 600; color: var(--blokd-on-surface); }
   svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .grid-line { stroke: var(--aster-border); stroke-dasharray: 3 3; }
-  .line-path { fill: none; stroke: var(--aster-primary); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-  .area-path { fill: var(--aster-primary); opacity: 0.12; }
-  .pt { fill: var(--aster-surface); stroke: var(--aster-primary); stroke-width: 2; cursor: pointer; }
-  .pt.is-active { fill: var(--aster-primary); }
-  .axis-lbl { fill: var(--aster-on-surface-subtle); font-size: 11px; }
+  .grid-line { stroke: var(--blokd-border); stroke-dasharray: 3 3; }
+  .line-path { fill: none; stroke: var(--blokd-primary); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .area-path { fill: var(--blokd-primary); opacity: 0.12; }
+  .pt { fill: var(--blokd-surface); stroke: var(--blokd-primary); stroke-width: 2; cursor: pointer; }
+  .pt.is-active { fill: var(--blokd-primary); }
+  .axis-lbl { fill: var(--blokd-on-surface-subtle); font-size: 11px; }
 `;
 
 export function* LineChart(

@@ -1,6 +1,6 @@
 import './theme.css';
 import { Check, ChevronDown } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 import { positionPopover } from './theme';
 
@@ -8,23 +8,23 @@ const selectScope = scope`
   :scope {
     display: grid;
     gap: 0.35rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     position: relative;
   }
   .sel-label {
     font-size: 0.84rem;
     font-weight: 550;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
   .sel-trigger {
     width: 100%;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     touch-action: manipulation;
     padding: 0 0.85rem;
-    border-radius: var(--aster-radius-sm);
-    border: 1px solid var(--aster-outline-variant);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-sm);
+    border: 1px solid var(--blokd-outline-variant);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 1rem;
     display: flex;
@@ -34,20 +34,20 @@ const selectScope = scope`
     cursor: pointer;
     text-align: left;
     transition:
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      border-radius var(--aster-dur-fast) var(--aster-ease-motion),
-      box-shadow var(--aster-dur-fast) var(--aster-ease-standard);
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-radius var(--blokd-dur-fast) var(--blokd-ease-motion),
+      box-shadow var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
   @media (min-width: 640px) {
     .sel-trigger { font-size: 0.9rem; }
   }
-  .sel-trigger:hover:not(:disabled) { border-color: var(--aster-outline); }
-  .sel-trigger:focus-visible { outline: none; border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .sel-trigger.is-invalid { border-color: var(--aster-danger); }
+  .sel-trigger:hover:not(:disabled) { border-color: var(--blokd-outline); }
+  .sel-trigger:focus-visible { outline: none; border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .sel-trigger.is-invalid { border-color: var(--blokd-danger); }
   .sel-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
-  .sel-placeholder { color: var(--aster-on-surface-variant); opacity: 0.75; }
+  .sel-placeholder { color: var(--blokd-on-surface-variant); opacity: 0.75; }
   .sel-caret {
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
@@ -58,8 +58,8 @@ const selectScope = scope`
     inset: auto;
     margin: 0;
     padding: 0.4rem;
-    border-radius: var(--aster-radius-md);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-md);
+    color: var(--blokd-on-surface);
     width: min(320px, calc(100vw - 1.5rem));
     height: auto;
     max-height: 70dvh;
@@ -68,10 +68,10 @@ const selectScope = scope`
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-      opacity var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion),
-      display var(--aster-dur-fast),
-      overlay var(--aster-dur-fast);
+      opacity var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion),
+      display var(--blokd-dur-fast),
+      overlay var(--blokd-dur-fast);
     transition-behavior: allow-discrete;
   }
   .sel-pop:popover-open { display: flex; flex-direction: column; }
@@ -87,10 +87,10 @@ const selectScope = scope`
     width: 100%;
     padding: 0.45rem 0.65rem;
     margin-bottom: 0.35rem;
-    border: 1px solid var(--aster-outline-variant);
-    border-radius: var(--aster-radius-xs);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border: 1px solid var(--blokd-outline-variant);
+    border-radius: var(--blokd-radius-xs);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 1rem;
     outline: none;
@@ -98,7 +98,7 @@ const selectScope = scope`
   @media (min-width: 640px) {
     .sel-search { font-size: 0.86rem; }
   }
-  .sel-search:focus { border-color: var(--aster-primary); }
+  .sel-search:focus { border-color: var(--blokd-primary); }
   .sel-list {
     flex: 1 1 auto;
     min-height: 0;
@@ -112,35 +112,35 @@ const selectScope = scope`
   .sel-list > * { flex-shrink: 0; }
   .sel-opt {
     width: 100%;
-    min-height: var(--aster-control-sm);
+    min-height: var(--blokd-control-sm);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.5rem 0.7rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.88rem;
     cursor: pointer;
     text-align: left;
-    transition: background var(--aster-dur-fast) var(--aster-ease-standard);
+    transition: background var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
   .sel-opt:hover:not(:disabled),
   .sel-opt.is-highlighted {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
   }
   .sel-opt:disabled { opacity: 0.42; cursor: not-allowed; }
   .sel-opt-text { display: grid; gap: 0.06rem; min-width: 0; }
   .sel-opt-label { font-weight: 500; }
   .sel-opt-desc { font-size: 0.76rem; opacity: 0.72; }
-  .sel-check { color: var(--aster-primary); display: inline-flex; flex-shrink: 0; }
-  .sel-empty { padding: 1rem; text-align: center; font-size: 0.84rem; color: var(--aster-on-surface-variant); }
-  .sel-hint { font-size: 0.8rem; color: var(--aster-on-surface-variant); }
-  .sel-error { font-size: 0.8rem; color: var(--aster-danger); font-weight: 500; }
+  .sel-check { color: var(--blokd-primary); display: inline-flex; flex-shrink: 0; }
+  .sel-empty { padding: 1rem; text-align: center; font-size: 0.84rem; color: var(--blokd-on-surface-variant); }
+  .sel-hint { font-size: 0.8rem; color: var(--blokd-on-surface-variant); }
+  .sel-error { font-size: 0.8rem; color: var(--blokd-danger); font-weight: 500; }
 `;
 
 export interface SelectOption {
@@ -169,7 +169,7 @@ export function* Select(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-sel-${++selectSeq}`;
+  const uid = `blokd-sel-${++selectSeq}`;
   const popId = `${uid}-pop`;
   let internalVal = props.defaultValue ?? '';
   let query = '';
@@ -273,7 +273,7 @@ export function* Select(
         <div
           id={popId}
           popover="auto"
-          class="aster-surface-popover sel-pop"
+          class="blokd-surface-popover sel-pop"
           on:toggle={onToggle}
           onKeyDown={onKeyDown}
         >

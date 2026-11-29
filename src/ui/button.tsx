@@ -1,6 +1,6 @@
 import './theme.css';
 import { LoaderCircle } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const btnScope = scope`
@@ -9,10 +9,10 @@ const btnScope = scope`
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-weight: 500;
     line-height: 1;
-    border-radius: var(--aster-radius-control);
+    border-radius: var(--blokd-radius-control);
     border: 1px solid transparent;
     cursor: pointer;
     user-select: none;
@@ -20,62 +20,62 @@ const btnScope = scope`
     white-space: nowrap;
     touch-action: manipulation;
     transition:
-      background-color var(--aster-dur-fast) var(--aster-ease-standard),
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      color var(--aster-dur-fast) var(--aster-ease-standard),
-      box-shadow var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion);
+      background-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      box-shadow var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
-  :scope:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  :scope:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   :scope:active:not(:disabled) { transform: scale(0.98); }
   :scope:disabled { opacity: 0.5; pointer-events: none; }
 
   /* Proven shadcn / TailwindUI control heights */
-  :scope.sz-sm { height: var(--aster-control-sm); padding: 0 0.75rem; font-size: 0.8125rem; }
-  :scope.sz-md { height: var(--aster-control-md); padding: 0 1rem; font-size: 0.875rem; }
-  :scope.sz-lg { height: var(--aster-control-lg); padding: 0 1.25rem; font-size: 0.9375rem; }
-  :scope.sz-icon { height: var(--aster-control-md); width: var(--aster-control-md); padding: 0; }
+  :scope.sz-sm { height: var(--blokd-control-sm); padding: 0 0.75rem; font-size: 0.8125rem; }
+  :scope.sz-md { height: var(--blokd-control-md); padding: 0 1rem; font-size: 0.875rem; }
+  :scope.sz-lg { height: var(--blokd-control-lg); padding: 0 1.25rem; font-size: 0.9375rem; }
+  :scope.sz-icon { height: var(--blokd-control-md); width: var(--blokd-control-md); padding: 0; }
 
   :scope.v-primary {
-    background: var(--aster-primary);
-    color: var(--aster-on-primary);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-primary);
+    color: var(--blokd-on-primary);
+    box-shadow: var(--blokd-shadow-xs);
   }
-  :scope.v-primary:hover { background: var(--aster-primary-hover); }
+  :scope.v-primary:hover { background: var(--blokd-primary-hover); }
 
   :scope.v-secondary {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
   }
-  :scope.v-secondary:hover { background: var(--aster-surface-accent); }
+  :scope.v-secondary:hover { background: var(--blokd-surface-accent); }
 
   :scope.v-outline {
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    border-color: var(--aster-input-border);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    border-color: var(--blokd-input-border);
+    box-shadow: var(--blokd-shadow-xs);
   }
   :scope.v-outline:hover {
-    background: var(--aster-surface-muted);
-    border-color: var(--aster-border-strong);
+    background: var(--blokd-surface-muted);
+    border-color: var(--blokd-border-strong);
   }
 
   :scope.v-ghost {
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
-  :scope.v-ghost:hover { background: var(--aster-surface-muted); }
+  :scope.v-ghost:hover { background: var(--blokd-surface-muted); }
 
   :scope.v-destructive {
-    background: var(--aster-danger);
-    color: var(--aster-on-danger);
-    box-shadow: var(--aster-shadow-xs);
+    background: var(--blokd-danger);
+    color: var(--blokd-on-danger);
+    box-shadow: var(--blokd-shadow-xs);
   }
-  :scope.v-destructive:hover { background: var(--aster-danger-hover); }
+  :scope.v-destructive:hover { background: var(--blokd-danger-hover); }
 
   :scope.v-link {
     background: transparent;
-    color: var(--aster-primary);
+    color: var(--blokd-primary);
     padding-left: 0.25rem;
     padding-right: 0.25rem;
   }

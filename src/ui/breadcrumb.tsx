@@ -1,11 +1,11 @@
 import './theme.css';
 import { ChevronRight } from '@lucide/icons';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const bcScope = scope`
   :scope {
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-size: 0.86rem;
     max-width: 100%;
     overflow-x: auto;
@@ -28,24 +28,24 @@ const bcScope = scope`
     gap: 0.25rem;
   }
   a {
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
     text-decoration: none;
     padding: 0.22rem 0.45rem;
-    border-radius: var(--aster-radius-xs);
-    transition: background var(--aster-dur-fast) var(--aster-ease-standard), color var(--aster-dur-fast);
+    border-radius: var(--blokd-radius-xs);
+    transition: background var(--blokd-dur-fast) var(--blokd-ease-standard), color var(--blokd-dur-fast);
   }
   a:hover {
-    background: var(--aster-surface-low);
-    color: var(--aster-on-surface);
+    background: var(--blokd-surface-low);
+    color: var(--blokd-on-surface);
   }
-  a:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  a:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
   .current {
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font-weight: 600;
     padding: 0.22rem 0.45rem;
   }
   .sep {
-    color: var(--aster-outline);
+    color: var(--blokd-outline);
     display: inline-flex;
     align-items: center;
   }

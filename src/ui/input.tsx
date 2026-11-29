@@ -1,37 +1,37 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const fieldScope = scope`
   :scope {
     display: grid;
     gap: 0.375rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   .field-label {
     font-size: 0.84rem;
     font-weight: 500;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
   .control-wrap {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--aster-surface);
-    border: 1px solid var(--aster-input-border);
-    border-radius: var(--aster-radius-control);
+    background: var(--blokd-surface);
+    border: 1px solid var(--blokd-input-border);
+    border-radius: var(--blokd-radius-control);
     padding: 0 0.75rem;
-    min-height: var(--aster-control-md);
-    box-shadow: var(--aster-shadow-xs);
+    min-height: var(--blokd-control-md);
+    box-shadow: var(--blokd-shadow-xs);
     transition:
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      box-shadow var(--aster-dur-fast) var(--aster-ease-standard);
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      box-shadow var(--blokd-dur-fast) var(--blokd-ease-standard);
   }
-  .control-wrap:hover { border-color: var(--aster-border-strong); }
+  .control-wrap:hover { border-color: var(--blokd-border-strong); }
   .control-wrap:focus-within {
-    border-color: var(--aster-primary);
-    box-shadow: var(--aster-focus-ring);
+    border-color: var(--blokd-primary);
+    box-shadow: var(--blokd-focus-ring);
   }
-  .control-wrap.is-invalid { border-color: var(--aster-danger); }
+  .control-wrap.is-invalid { border-color: var(--blokd-danger); }
   .control-wrap.is-invalid:focus-within {
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
   }
@@ -41,7 +41,7 @@ const fieldScope = scope`
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     /* 16px on mobile prevents iOS Safari zoom; 14px on desktop */
     font-size: 1rem;
@@ -51,16 +51,16 @@ const fieldScope = scope`
     input, textarea { font-size: 0.875rem; }
   }
   textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
-  input::placeholder, textarea::placeholder { color: var(--aster-on-surface-subtle); }
+  input::placeholder, textarea::placeholder { color: var(--blokd-on-surface-subtle); }
   .adorn {
-    color: var(--aster-on-surface-subtle);
+    color: var(--blokd-on-surface-subtle);
     font-size: 0.8125rem;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
   }
-  .field-hint { font-size: 0.78rem; color: var(--aster-on-surface-muted); }
-  .field-error { font-size: 0.78rem; color: var(--aster-danger); font-weight: 500; }
+  .field-hint { font-size: 0.78rem; color: var(--blokd-on-surface-muted); }
+  .field-error { font-size: 0.78rem; color: var(--blokd-danger); font-weight: 500; }
 `;
 
 let fieldSeq = 0;
@@ -84,7 +84,7 @@ export function Input({
   class?: string;
   [key: string]: any;
 }) {
-  const inputId = id ?? `aster-in-${++fieldSeq}`;
+  const inputId = id ?? `blokd-in-${++fieldSeq}`;
   const descId = error || hint ? `${inputId}-desc` : undefined;
   return (
     <div class={[fieldScope, extraClass].filter(Boolean).join(' ')}>
@@ -133,7 +133,7 @@ export function Textarea({
   class?: string;
   [key: string]: any;
 }) {
-  const inputId = id ?? `aster-ta-${++fieldSeq}`;
+  const inputId = id ?? `blokd-ta-${++fieldSeq}`;
   const descId = error || hint ? `${inputId}-desc` : undefined;
   return (
     <div class={[fieldScope, extraClass].filter(Boolean).join(' ')}>

@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 
 const tipScope = scope`
   :scope {
@@ -19,16 +19,16 @@ const tipScope = scope`
     max-width: min(260px, calc(100vw - 2rem));
     text-align: center;
     padding: 0.32rem 0.62rem;
-    border-radius: var(--aster-radius-sm);
-    background: var(--aster-inverted-bg);
-    color: var(--aster-inverted-fg);
-    box-shadow: var(--aster-shadow-md);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-sm);
+    background: var(--blokd-inverted-bg);
+    color: var(--blokd-inverted-fg);
+    box-shadow: var(--blokd-shadow-md);
+    font-family: var(--blokd-font-sans);
     font-size: 0.75rem;
     font-weight: 500;
     transition:
-      opacity var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion);
+      opacity var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   .tip-bubble.align-start { left: 0; transform: translateY(3px) scale(0.97); }
   .tip-bubble.align-end { left: auto; right: 0; transform: translateY(3px) scale(0.97); }
@@ -54,7 +54,7 @@ export function* Tooltip(
   },
   ctx: Ctx,
 ) {
-  const tipId = `aster-tip-${++tipSeq}`;
+  const tipId = `blokd-tip-${++tipSeq}`;
   let open = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
 

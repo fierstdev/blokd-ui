@@ -1,44 +1,44 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const dotScope = scope`
   :scope {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
   .pip-wrap { position: relative; width: 9px; height: 9px; display: inline-flex; }
-  .pip { width: 9px; height: 9px; border-radius: 50%; background: var(--aster-on-surface-subtle); position: relative; z-index: 1; }
+  .pip { width: 9px; height: 9px; border-radius: 50%; background: var(--blokd-on-surface-subtle); position: relative; z-index: 1; }
   .pulse {
     position: absolute;
     inset: 0;
     border-radius: 50%;
     opacity: 0.55;
-    animation: aster-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: blokd-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
-  :scope.st-operational .pip, :scope.st-operational .pulse { background: var(--aster-success); }
-  :scope.st-degraded .pip, :scope.st-degraded .pulse { background: var(--aster-warning); }
-  :scope.st-outage .pip, :scope.st-outage .pulse { background: var(--aster-danger); }
-  @keyframes aster-ping {
+  :scope.st-operational .pip, :scope.st-operational .pulse { background: var(--blokd-success); }
+  :scope.st-degraded .pip, :scope.st-degraded .pulse { background: var(--blokd-warning); }
+  :scope.st-outage .pip, :scope.st-outage .pulse { background: var(--blokd-danger); }
+  @keyframes blokd-ping {
     75%, 100% { transform: scale(2.1); opacity: 0; }
   }
 `;
 
 const upScope = scope`
-  :scope { display: grid; gap: 0.4rem; font-family: var(--aster-font-sans); }
+  :scope { display: grid; gap: 0.4rem; font-family: var(--blokd-font-sans); }
   .up-head { display: flex; justify-content: space-between; font-size: 0.8125rem; }
-  .up-name { font-weight: 550; color: var(--aster-on-surface); }
-  .up-pct { font-family: var(--aster-font-mono); color: var(--aster-success); font-weight: 600; }
+  .up-name { font-weight: 550; color: var(--blokd-on-surface); }
+  .up-pct { font-family: var(--blokd-font-mono); color: var(--blokd-success); font-weight: 600; }
   .up-bars { display: flex; gap: 2px; height: 26px; align-items: stretch; }
-  .up-seg { flex: 1; border-radius: 2px; background: var(--aster-success); opacity: 0.88; transition: opacity var(--aster-dur-fast); }
+  .up-seg { flex: 1; border-radius: 2px; background: var(--blokd-success); opacity: 0.88; transition: opacity var(--blokd-dur-fast); }
   .up-seg:hover { opacity: 1; }
-  .up-seg.s-degraded { background: var(--aster-warning); }
-  .up-seg.s-outage { background: var(--aster-danger); }
-  .up-seg.s-empty { background: var(--aster-surface-accent); }
+  .up-seg.s-degraded { background: var(--blokd-warning); }
+  .up-seg.s-outage { background: var(--blokd-danger); }
+  .up-seg.s-empty { background: var(--blokd-surface-accent); }
 `;
 
 export function StatusDot({

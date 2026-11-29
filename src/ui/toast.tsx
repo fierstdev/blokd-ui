@@ -1,6 +1,6 @@
 import './theme.css';
 import { X } from '@lucide/icons';
-import { signal, scope } from '@fierst/aster';
+import { signal, scope } from '@fierst/blokd';
 import { Icon } from './icon';
 
 export type ToastTone = 'neutral' | 'success' | 'warning' | 'danger';
@@ -28,7 +28,7 @@ export function showToast(
   title: string,
   opts: { description?: string; tone?: ToastTone; duration?: number } = {},
 ): string {
-  const id = `aster-t-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const id = `blokd-t-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   const item: ToastItem = {
     id,
     title,
@@ -59,9 +59,9 @@ export const toast = {
 const toasterScope = scope`
   :scope {
     position: fixed;
-    left: calc(0.75rem + var(--aster-safe-left));
-    right: calc(0.75rem + var(--aster-safe-right));
-    bottom: calc(0.75rem + var(--aster-safe-bottom));
+    left: calc(0.75rem + var(--blokd-safe-left));
+    right: calc(0.75rem + var(--blokd-safe-right));
+    bottom: calc(0.75rem + var(--blokd-safe-bottom));
     z-index: 60;
     display: grid;
     gap: 0.6rem;
@@ -82,8 +82,8 @@ const toasterScope = scope`
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.85rem 1rem;
-    border-radius: var(--aster-radius-md);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-md);
+    color: var(--blokd-on-surface);
   }
   .dot {
     width: 8px;
@@ -91,25 +91,25 @@ const toasterScope = scope`
     border-radius: 50%;
     margin-top: 0.42rem;
     flex-shrink: 0;
-    background: var(--aster-primary);
+    background: var(--blokd-primary);
   }
-  .tone-success .dot { background: var(--aster-success); }
-  .tone-warning .dot { background: var(--aster-warning); }
-  .tone-danger .dot { background: var(--aster-danger); }
+  .tone-success .dot { background: var(--blokd-success); }
+  .tone-warning .dot { background: var(--blokd-warning); }
+  .tone-danger .dot { background: var(--blokd-danger); }
   .body { flex: 1; display: grid; gap: 0.15rem; }
   .title { font-size: 0.88rem; font-weight: 600; }
-  .desc { font-size: 0.8rem; color: var(--aster-on-surface-variant); }
+  .desc { font-size: 0.8rem; color: var(--blokd-on-surface-variant); }
   .close {
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-variant);
+    color: var(--blokd-on-surface-variant);
     cursor: pointer;
     padding: 0.25rem;
     display: inline-grid;
     place-items: center;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
   }
-  .close:hover { background: var(--aster-surface-low); color: var(--aster-on-surface); }
+  .close:hover { background: var(--blokd-surface-low); color: var(--blokd-on-surface); }
 `;
 
 export function* Toaster() {
@@ -119,7 +119,7 @@ export function* Toaster() {
       yield (
         <div class={toasterScope} role="region" aria-label="Notifications" aria-live="polite">
           {list.map((t) => (
-            <div key={t.id} class={`aster-surface-popover toast-item tone-${t.tone}`} role="status">
+            <div key={t.id} class={`blokd-surface-popover toast-item tone-${t.tone}`} role="status">
               <span class="dot" aria-hidden="true" />
               <div class="body">
                 <span class="title">{t.title}</span>

@@ -1,30 +1,30 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const phInScope = scope`
-  :scope { display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .ph-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .ph-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .ph-wrap {
     display: flex;
     align-items: stretch;
-    min-height: var(--aster-control-md);
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
+    min-height: var(--blokd-control-md);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
     overflow: hidden;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .ph-wrap:focus-within { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  .ph-wrap:focus-within { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   select {
     border: none;
-    border-right: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    border-right: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
     padding: 0 0.55rem;
     font: inherit;
     font-size: 0.8125rem;
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     outline: none;
     cursor: pointer;
   }
@@ -34,7 +34,7 @@ const phInScope = scope`
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     padding: 0 0.75rem;
     font: inherit;
     font-size: 1rem;
@@ -64,7 +64,7 @@ export function* PhoneInput(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-phone-${++phSeq}`;
+  const uid = `blokd-phone-${++phSeq}`;
   let dial = props.defaultCountry ?? '+1';
   let localNum = '';
 

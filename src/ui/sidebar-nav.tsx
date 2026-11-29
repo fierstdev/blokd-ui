@@ -1,10 +1,10 @@
 import './theme.css';
 import { ChevronDown } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon, type LucideIconInput } from './icon';
 
 const snavScope = scope`
-  :scope { display: grid; gap: 0.75rem; font-family: var(--aster-font-sans); }
+  :scope { display: grid; gap: 0.75rem; font-family: var(--blokd-font-sans); }
   .sg-head {
     width: 100%;
     display: flex;
@@ -13,15 +13,15 @@ const snavScope = scope`
     padding: 0.25rem 0.55rem;
     border: none;
     background: transparent;
-    color: var(--aster-on-surface-subtle);
+    color: var(--blokd-on-surface-subtle);
     font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     cursor: pointer;
   }
-  .sg-head:hover { color: var(--aster-on-surface-muted); }
-  .sg-chev { display: inline-flex; transition: transform var(--aster-dur-fast); }
+  .sg-head:hover { color: var(--blokd-on-surface-muted); }
+  .sg-chev { display: inline-flex; transition: transform var(--blokd-dur-fast); }
   .sg-chev.is-closed { transform: rotate(-90deg); }
   .sg-list { display: grid; gap: 2px; }
   .sg-link {
@@ -30,14 +30,14 @@ const snavScope = scope`
     justify-content: space-between;
     gap: 0.6rem;
     padding: 0.45rem 0.6rem;
-    border-radius: var(--aster-radius-control);
+    border-radius: var(--blokd-radius-control);
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 500;
-    color: var(--aster-on-surface-muted);
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    color: var(--blokd-on-surface-muted);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .sg-link:hover, .sg-link.is-active { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .sg-link:hover, .sg-link.is-active { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .sg-link.is-active { font-weight: 600; }
   .sg-left { display: inline-flex; align-items: center; gap: 0.55rem; min-width: 0; }
 `;

@@ -1,6 +1,6 @@
 import './theme.css';
 import { Check, Minus } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const checkScope = scope`
@@ -12,7 +12,7 @@ const checkScope = scope`
     cursor: pointer;
     user-select: none;
     touch-action: manipulation;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
     min-height: 28px;
   }
   :scope.is-disabled { opacity: 0.45; cursor: not-allowed; }
@@ -20,24 +20,24 @@ const checkScope = scope`
     display: flex;
     width: 100%;
     padding: 0.85rem 1rem;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-outline-variant);
-    background: var(--aster-surface);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-outline-variant);
+    background: var(--blokd-surface);
     transition:
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      background var(--aster-dur-fast) var(--aster-ease-standard),
-      border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      background var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   :scope.is-card:hover:not(.is-disabled) {
-    border-color: var(--aster-outline);
-    background: var(--aster-surface-low);
+    border-color: var(--blokd-outline);
+    background: var(--blokd-surface-low);
   }
   :scope.is-card.is-checked {
-    border-color: var(--aster-primary);
-    background: var(--aster-primary-container);
+    border-color: var(--blokd-primary);
+    background: var(--blokd-primary-container);
   }
-  :scope.is-card.is-checked .label { color: var(--aster-on-primary-container); }
-  :scope.is-card.is-checked .desc { color: var(--aster-on-primary-container); opacity: 0.82; }
+  :scope.is-card.is-checked .label { color: var(--blokd-on-primary-container); }
+  :scope.is-card.is-checked .desc { color: var(--blokd-on-primary-container); opacity: 0.82; }
 
   .native-input {
     position: absolute;
@@ -51,67 +51,67 @@ const checkScope = scope`
     width: 20px;
     height: 20px;
     margin-top: 1px;
-    border-radius: var(--aster-radius-xs);
-    border: 1.5px solid var(--aster-outline);
-    background: var(--aster-surface);
-    color: var(--aster-on-primary);
+    border-radius: var(--blokd-radius-xs);
+    border: 1.5px solid var(--blokd-outline);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-primary);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
     transition:
-      background var(--aster-dur-fast) var(--aster-ease-standard),
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion),
-      border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+      background var(--blokd-dur-fast) var(--blokd-ease-standard),
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion),
+      border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   @media (pointer: coarse) {
     .box { width: 22px; height: 22px; }
   }
   .native-input:focus-visible + .box {
-    box-shadow: var(--aster-focus-ring);
-    border-color: var(--aster-primary);
+    box-shadow: var(--blokd-focus-ring);
+    border-color: var(--blokd-primary);
   }
   :scope:active:not(.is-disabled) .box { transform: scale(0.92); }
   .box.is-checked {
-    background: var(--aster-primary);
-    border-color: var(--aster-primary);
+    background: var(--blokd-primary);
+    border-color: var(--blokd-primary);
   }
 
   .radio-dot {
     width: 20px;
     height: 20px;
     margin-top: 1px;
-    border-radius: var(--aster-radius-full);
-    border: 1.5px solid var(--aster-outline);
-    background: var(--aster-surface);
+    border-radius: var(--blokd-radius-full);
+    border: 1.5px solid var(--blokd-outline);
+    background: var(--blokd-surface);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
     transition:
-      border-color var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion);
+      border-color var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   @media (pointer: coarse) {
     .radio-dot { width: 22px; height: 22px; }
   }
   .native-input:focus-visible + .radio-dot {
-    box-shadow: var(--aster-focus-ring);
-    border-color: var(--aster-primary);
+    box-shadow: var(--blokd-focus-ring);
+    border-color: var(--blokd-primary);
   }
-  .radio-dot.is-checked { border-color: var(--aster-primary); border-width: 2px; }
+  .radio-dot.is-checked { border-color: var(--blokd-primary); border-width: 2px; }
   .radio-pip {
     width: 10px;
     height: 10px;
-    border-radius: var(--aster-radius-full);
-    background: var(--aster-primary);
+    border-radius: var(--blokd-radius-full);
+    background: var(--blokd-primary);
     transform: scale(0);
-    transition: transform var(--aster-dur-med) var(--aster-ease-motion);
+    transition: transform var(--blokd-dur-med) var(--blokd-ease-motion);
   }
   .radio-dot.is-checked .radio-pip { transform: scale(1); }
 
   .copy { display: grid; gap: 0.12rem; }
-  .label { font-size: 0.92rem; font-weight: 550; color: var(--aster-on-surface); line-height: 1.35; }
-  .desc { font-size: 0.82rem; color: var(--aster-on-surface-variant); line-height: 1.4; }
+  .label { font-size: 0.92rem; font-weight: 550; color: var(--blokd-on-surface); line-height: 1.35; }
+  .desc { font-size: 0.82rem; color: var(--blokd-on-surface-variant); line-height: 1.4; }
 `;
 
 const groupScope = scope`
@@ -121,7 +121,7 @@ const groupScope = scope`
     padding: 0;
     display: grid;
     gap: 0.55rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   :scope.is-horizontal {
     display: flex;
@@ -133,7 +133,7 @@ const groupScope = scope`
     margin-bottom: 0.35rem;
     font-size: 0.84rem;
     font-weight: 600;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
   }
 `;
 
@@ -279,7 +279,7 @@ export function* RadioGroup(
   },
   ctx: Ctx,
 ) {
-  const groupName = props.name ?? `aster-rg-${++radioGroupSeq}`;
+  const groupName = props.name ?? `blokd-rg-${++radioGroupSeq}`;
   let internal = props.defaultValue ?? props.options[0]?.value ?? '';
 
   for (props of ctx) {

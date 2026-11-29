@@ -1,5 +1,5 @@
 import { ArrowRight } from '@lucide/icons';
-import { type Ctx } from '@fierst/aster';
+import { type Ctx } from '@fierst/blokd';
 import { PageHeader } from '../ui/page-header.tsx';
 import { SearchInput } from '../ui/search-input.tsx';
 import { SegmentedControl } from '../ui/segmented-control.tsx';
@@ -157,7 +157,7 @@ export function* DirectoryWorkspace(_props: Record<string, any>, ctx: Ctx) {
       <div style="display:grid; gap:1.25rem">
         <PageHeader
           eyebrow="Registry Catalog"
-          title={`All ${CATALOG.length} AsterUI Modules`}
+          title={`All ${CATALOG.length} Blokd UI Modules`}
           description="Search every code-owned component, copy its install command, or jump straight to its live interactive workspace."
         />
 
@@ -197,7 +197,7 @@ export function* DirectoryWorkspace(_props: Record<string, any>, ctx: Ctx) {
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem">
                   <a
                     href={
-                      'https://github.com/fierstdev/ui/blob/main/docs/components.md#' + item.slug
+                      'https://github.com/fierstdev/blokd-ui/blob/main/docs/components.md#' + item.slug
                     }
                   >
                     <code>{item.slug}</code>
@@ -205,7 +205,7 @@ export function* DirectoryWorkspace(_props: Record<string, any>, ctx: Ctx) {
                   <Badge tone="neutral">{item.category}</Badge>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem">
-                  <CopyButton text={`vp dlx @fierst/ui add ${item.slug}`} label="Copy CLI" />
+                  <CopyButton text={`vp dlx @fierst/blokd-ui add ${item.slug}`} label="Copy CLI" />
                   <Button size="sm" variant="ghost" onClick={() => navSection.set(item.workspace)}>
                     <span>Open</span>
                     <Icon icon={ArrowRight} size={13} />

@@ -1,6 +1,6 @@
 import './theme.css';
 import { ExternalLink } from '@lucide/icons';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const citScope = scope`
@@ -12,39 +12,39 @@ const citScope = scope`
     height: 1.15rem;
     padding: 0 0.3rem;
     margin: 0 0.1rem;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-primary-border);
-    background: var(--aster-primary-subtle);
-    color: var(--aster-on-primary-subtle);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-primary-border);
+    background: var(--blokd-primary-subtle);
+    color: var(--blokd-on-primary-subtle);
+    font-family: var(--blokd-font-mono);
     font-size: 0.68rem;
     font-weight: 600;
     text-decoration: none;
     vertical-align: super;
     line-height: 1;
-    transition: background-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast);
   }
-  :scope:hover { background: var(--aster-primary); color: var(--aster-on-primary); }
+  :scope:hover { background: var(--blokd-primary); color: var(--blokd-on-primary); }
 `;
 
 const srcScope = scope`
-  :scope { display: flex; flex-wrap: wrap; gap: 0.45rem; font-family: var(--aster-font-sans); }
+  :scope { display: flex; flex-wrap: wrap; gap: 0.45rem; font-family: var(--blokd-font-sans); }
   .src-card {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.35rem 0.65rem;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 500;
-    transition: border-color var(--aster-dur-fast), background-color var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), background-color var(--blokd-dur-fast);
   }
-  .src-card:hover { background: var(--aster-surface-muted); border-color: var(--aster-border-strong); }
-  .src-idx { font-family: var(--aster-font-mono); font-size: 0.7rem; color: var(--aster-primary); font-weight: 600; }
+  .src-card:hover { background: var(--blokd-surface-muted); border-color: var(--blokd-border-strong); }
+  .src-idx { font-family: var(--blokd-font-mono); font-size: 0.7rem; color: var(--blokd-primary); font-weight: 600; }
 `;
 
 export function CitationBadge({

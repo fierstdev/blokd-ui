@@ -1,32 +1,32 @@
 import './theme.css';
 import { Eye, EyeOff } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const pwScope = scope`
-  :scope { display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .pw-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .pw-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .pw-wrap {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0 0.45rem 0 0.75rem;
-    min-height: var(--aster-control-md);
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    min-height: var(--blokd-control-md);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .pw-wrap:focus-within { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .pw-wrap.is-invalid { border-color: var(--aster-danger); }
+  .pw-wrap:focus-within { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .pw-wrap.is-invalid { border-color: var(--blokd-danger); }
   input {
     flex: 1;
     min-width: 0;
     border: none;
     outline: none;
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 1rem;
   }
@@ -35,22 +35,22 @@ const pwScope = scope`
     width: 28px;
     height: 28px;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
   }
-  .eye-btn:hover { background: var(--aster-surface-muted); color: var(--aster-on-surface); }
+  .eye-btn:hover { background: var(--blokd-surface-muted); color: var(--blokd-on-surface); }
   .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 2px; }
-  .bar { height: 4px; border-radius: 9999px; background: var(--aster-surface-accent); transition: background-color var(--aster-dur-fast); }
-  .bar.s-1 { background: var(--aster-danger); }
-  .bar.s-2 { background: var(--aster-warning); }
-  .bar.s-3 { background: var(--aster-primary); }
-  .bar.s-4 { background: var(--aster-success); }
-  .pw-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--aster-on-surface-muted); }
-  .pw-err { font-size: 0.78rem; color: var(--aster-danger); font-weight: 500; }
+  .bar { height: 4px; border-radius: 9999px; background: var(--blokd-surface-accent); transition: background-color var(--blokd-dur-fast); }
+  .bar.s-1 { background: var(--blokd-danger); }
+  .bar.s-2 { background: var(--blokd-warning); }
+  .bar.s-3 { background: var(--blokd-primary); }
+  .bar.s-4 { background: var(--blokd-success); }
+  .pw-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--blokd-on-surface-muted); }
+  .pw-err { font-size: 0.78rem; color: var(--blokd-danger); font-weight: 500; }
 `;
 
 function scorePassword(val: string): number {
@@ -80,7 +80,7 @@ export function* PasswordInput(
   },
   ctx: Ctx,
 ) {
-  const uid = props.id ?? `aster-pw-${++pwSeq}`;
+  const uid = props.id ?? `blokd-pw-${++pwSeq}`;
   let internal = props.defaultValue ?? '';
   let revealed = false;
 

@@ -1,5 +1,5 @@
 import './theme.css';
-import { signal, type View } from '@fierst/aster';
+import { signal, type View } from '@fierst/blokd';
 import { Sheet } from './sheet';
 import { Button } from './button';
 
@@ -45,7 +45,7 @@ export interface DrawerAction {
 }
 
 /**
- * Aster-native `yield*` Mobile Action Sheet Flow:
+ * Blokd-native `yield*` Mobile Action Sheet Flow:
  *   const actionId = yield* promptDrawer({ title: 'Deployment Actions', actions: [...] });
  */
 export function* promptDrawer(opts: {

@@ -1,5 +1,5 @@
-// AsterUI — Reactive Theme Controller & Cross-Browser Overlay Primitives
-import { signal } from '@fierst/aster';
+// Blokd UI — Reactive Theme Controller & Cross-Browser Overlay Primitives
+import { signal } from '@fierst/blokd';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type ThemePreset = 'zinc' | 'blue' | 'emerald' | 'violet' | 'rose' | 'amber';
@@ -38,20 +38,20 @@ export const themeState = signal<ThemeConfig>({
 function applyToRoot(cfg: ThemeConfig) {
   if (typeof document === 'undefined') return;
   const el = document.documentElement;
-  el.dataset.asterMode = cfg.mode;
-  el.dataset.asterPreset = cfg.preset;
-  el.dataset.asterRadius = cfg.radius;
-  el.dataset.asterDensity = cfg.density;
+  el.dataset.blokdMode = cfg.mode;
+  el.dataset.blokdPreset = cfg.preset;
+  el.dataset.blokdRadius = cfg.radius;
+  el.dataset.blokdDensity = cfg.density;
   if (cfg.customHue !== undefined) {
-    el.style.setProperty('--aster-seed-hue', String(cfg.customHue));
+    el.style.setProperty('--blokd-seed-hue', String(cfg.customHue));
     if (cfg.preset === 'zinc') {
-      el.style.setProperty('--aster-seed-chroma', '0.20');
+      el.style.setProperty('--blokd-seed-chroma', '0.20');
     } else {
-      el.style.removeProperty('--aster-seed-chroma');
+      el.style.removeProperty('--blokd-seed-chroma');
     }
   } else {
-    el.style.removeProperty('--aster-seed-hue');
-    el.style.removeProperty('--aster-seed-chroma');
+    el.style.removeProperty('--blokd-seed-hue');
+    el.style.removeProperty('--blokd-seed-chroma');
   }
 }
 
@@ -61,7 +61,7 @@ export function setTheme(patch: Partial<ThemeConfig>, persist = true): void {
   applyToRoot(next);
   if (persist && typeof window !== 'undefined') {
     try {
-      window.localStorage.setItem('aster-ui-theme', JSON.stringify(next));
+      window.localStorage.setItem('blokd-ui-theme', JSON.stringify(next));
     } catch {}
   }
 }
@@ -70,7 +70,7 @@ export function initTheme(defaults: Partial<ThemeConfig> = {}): ThemeConfig {
   let saved: Partial<ThemeConfig> = {};
   if (typeof window !== 'undefined') {
     try {
-      const raw = window.localStorage.getItem('aster-ui-theme');
+      const raw = window.localStorage.getItem('blokd-ui-theme');
       if (raw) saved = JSON.parse(raw);
     } catch {}
   }

@@ -1,19 +1,19 @@
 import './theme.css';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 
 const rsScope = scope`
-  :scope { display: grid; gap: 0.45rem; font-family: var(--aster-font-sans); }
+  :scope { display: grid; gap: 0.45rem; font-family: var(--blokd-font-sans); }
   .rs-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-  .rs-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  .rs-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .rs-val {
-    font-family: var(--aster-font-mono);
+    font-family: var(--blokd-font-mono);
     font-size: 0.76rem;
     font-weight: 600;
     padding: 0.12rem 0.45rem;
-    border-radius: var(--aster-radius-badge);
-    background: var(--aster-primary-subtle);
-    color: var(--aster-on-primary-subtle);
-    border: 1px solid var(--aster-primary-border);
+    border-radius: var(--blokd-radius-badge);
+    background: var(--blokd-primary-subtle);
+    color: var(--blokd-on-primary-subtle);
+    border: 1px solid var(--blokd-primary-border);
   }
   .rs-track-wrap {
     position: relative;
@@ -27,13 +27,13 @@ const rsScope = scope`
     right: 0;
     height: 6px;
     border-radius: 9999px;
-    background: var(--aster-surface-accent);
+    background: var(--blokd-surface-accent);
   }
   .rs-fill {
     position: absolute;
     height: 6px;
     border-radius: 9999px;
-    background: var(--aster-primary);
+    background: var(--blokd-primary);
   }
   input[type='range'] {
     position: absolute;
@@ -52,9 +52,9 @@ const rsScope = scope`
     width: 18px;
     height: 18px;
     border-radius: 9999px;
-    background: var(--aster-surface);
-    border: 2px solid var(--aster-primary);
-    box-shadow: var(--aster-shadow-sm);
+    background: var(--blokd-surface);
+    border: 2px solid var(--blokd-primary);
+    box-shadow: var(--blokd-shadow-sm);
     cursor: pointer;
   }
   input[type='range']::-moz-range-thumb {
@@ -62,9 +62,9 @@ const rsScope = scope`
     width: 18px;
     height: 18px;
     border-radius: 9999px;
-    background: var(--aster-surface);
-    border: 2px solid var(--aster-primary);
-    box-shadow: var(--aster-shadow-sm);
+    background: var(--blokd-surface);
+    border: 2px solid var(--blokd-primary);
+    box-shadow: var(--blokd-shadow-sm);
     cursor: pointer;
   }
 `;

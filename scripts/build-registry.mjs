@@ -66,5 +66,5 @@ export function buildRegistry(rootDir = ROOT) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const count = buildRegistry();
-  console.log(`[@fierst/ui] Built ${count} registry manifests in public/r/`);
+  console.log(`[@fierst/blokd-ui] Built ${count} registry manifests in public/r/`);
 }

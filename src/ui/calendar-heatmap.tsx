@@ -1,21 +1,21 @@
 import './theme.css';
-import { scope } from '@fierst/aster';
+import { scope } from '@fierst/blokd';
 
 const hmScope = scope`
-  :scope { display: grid; gap: 0.5rem; font-family: var(--aster-font-sans); overflow-x: auto; }
+  :scope { display: grid; gap: 0.5rem; font-family: var(--blokd-font-sans); overflow-x: auto; }
   .hm-grid { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: 12px; gap: 3px; }
   .hm-cell {
     width: 12px;
     height: 12px;
     border-radius: 2px;
-    background: var(--aster-surface-muted);
-    border: 1px solid var(--aster-border);
+    background: var(--blokd-surface-muted);
+    border: 1px solid var(--blokd-border);
   }
-  .hm-cell.l-1 { background: color-mix(in srgb, var(--aster-primary) 24%, var(--aster-surface)); border-color: transparent; }
-  .hm-cell.l-2 { background: color-mix(in srgb, var(--aster-primary) 50%, var(--aster-surface)); border-color: transparent; }
-  .hm-cell.l-3 { background: color-mix(in srgb, var(--aster-primary) 76%, var(--aster-surface)); border-color: transparent; }
-  .hm-cell.l-4 { background: var(--aster-primary); border-color: transparent; }
-  .hm-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 0.72rem; color: var(--aster-on-surface-subtle); }
+  .hm-cell.l-1 { background: color-mix(in srgb, var(--blokd-primary) 24%, var(--blokd-surface)); border-color: transparent; }
+  .hm-cell.l-2 { background: color-mix(in srgb, var(--blokd-primary) 50%, var(--blokd-surface)); border-color: transparent; }
+  .hm-cell.l-3 { background: color-mix(in srgb, var(--blokd-primary) 76%, var(--blokd-surface)); border-color: transparent; }
+  .hm-cell.l-4 { background: var(--blokd-primary); border-color: transparent; }
+  .hm-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 0.72rem; color: var(--blokd-on-surface-subtle); }
 `;
 
 export function CalendarHeatmap({

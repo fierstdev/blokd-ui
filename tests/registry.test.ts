@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vite-plus/test';
-import { addComponents, listRegistryItems } from '../bin/aster-ui.mjs';
+import { addComponents, listRegistryItems } from '../bin/blokd-ui.mjs';
 
 const EXPECTED_ITEMS = [
   'theme',
@@ -114,7 +114,7 @@ const EXPECTED_ITEMS = [
   'site-menu',
 ];
 
-describe('AsterUI Code-Owned Registry & CLI (107 Items)', () => {
+describe('Blokd UI Code-Owned Registry & CLI (107 Items)', () => {
   it('lists all 107 built registry items with non-empty embedded source manifests', async () => {
     const items = await listRegistryItems();
     expect(items.length).toBe(107);
@@ -125,7 +125,7 @@ describe('AsterUI Code-Owned Registry & CLI (107 Items)', () => {
   });
 
   it('recursively resolves registryDependencies + npm dependencies and installs files non-destructively', async () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aster-ui-test-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blokd-ui-test-'));
     try {
       const first = await addComponents(
         ['approval-card', 'alert-dialog', 'navbar', 'date-range-picker', 'workflow-graph'],
@@ -174,7 +174,7 @@ describe('AsterUI Code-Owned Registry & CLI (107 Items)', () => {
 });
 describe('standalone registry installs', () => {
   it('rejects a damaged manifest before copying any component', async () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aster-ui-checksum-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blokd-ui-checksum-'));
     try {
       const project = path.join(tmp, 'project');
       const theme = JSON.parse(fs.readFileSync('public/r/theme.json', 'utf8'));
@@ -190,7 +190,7 @@ describe('standalone registry installs', () => {
   });
 
   it.each(EXPECTED_ITEMS)('installs %s with its source and all local imports', async (name) => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aster-ui-item-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blokd-ui-item-'));
     try {
       const result = await addComponents([name], tmp);
       for (const target of result.copied) {

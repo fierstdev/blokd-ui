@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Rocket, Wand2 } from '@lucide/icons';
-import { type Ctx } from '@fierst/aster';
+import { type Ctx } from '@fierst/blokd';
 import { PageHeader } from '../ui/page-header.tsx';
 import { Stepper } from '../ui/stepper.tsx';
 import { SegmentedControl } from '../ui/segmented-control.tsx';
@@ -59,7 +59,7 @@ export function* FormsWorkspace(_props: Record<string, any>, ctx: Ctx) {
         <PageHeader
           eyebrow="Release & Billing"
           title="Complete Form & Input Suite"
-          description="Every AsterUI input primitive wired to a live release configuration. Saving deploys straight into Overview and Ops."
+          description="Every Blokd UI input primitive wired to a live release configuration. Saving deploys straight into Overview and Ops."
           actions={
             <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap">
               <SegmentedControl
@@ -122,7 +122,7 @@ export function* FormsWorkspace(_props: Record<string, any>, ctx: Ctx) {
                   <Input
                     label="Project Slug"
                     value={cfg.projectName}
-                    leading="aster.fierst.dev/"
+                    leading="blokd.dev/"
                     onInput={(e: Event) =>
                       updateRelease('projectName', (e.target as HTMLInputElement).value)
                     }
@@ -139,9 +139,9 @@ export function* FormsWorkspace(_props: Record<string, any>, ctx: Ctx) {
                     <Combobox
                       label="Runtime Preset (Combobox)"
                       options={[
-                        'Aster + Vite+',
-                        'Aster SSR Edge',
-                        'Aster Web Components',
+                        'Blokd + Vite+',
+                        'Blokd SSR Edge',
+                        'Blokd Web Components',
                         'Static Registry',
                       ]}
                       value={cfg.framework}

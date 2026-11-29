@@ -1,34 +1,34 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const tblScope = scope`
   :scope {
     width: 100%;
     overflow-x: auto;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    font-family: var(--blokd-font-sans);
   }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
-  caption { padding: 0.65rem 1rem; font-size: 0.78rem; color: var(--aster-on-surface-muted); caption-side: bottom; border-top: 1px solid var(--aster-border); }
-  thead { background: var(--aster-surface-muted); }
+  caption { padding: 0.65rem 1rem; font-size: 0.78rem; color: var(--blokd-on-surface-muted); caption-side: bottom; border-top: 1px solid var(--blokd-border); }
+  thead { background: var(--blokd-surface-muted); }
   th {
     padding: 0.65rem 0.9rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--aster-on-surface-muted);
-    border-bottom: 1px solid var(--aster-border);
+    color: var(--blokd-on-surface-muted);
+    border-bottom: 1px solid var(--blokd-border);
     white-space: nowrap;
   }
   td {
     padding: 0.7rem 0.9rem;
-    color: var(--aster-on-surface);
-    border-bottom: 1px solid var(--aster-border);
+    color: var(--blokd-on-surface);
+    border-bottom: 1px solid var(--blokd-border);
   }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: var(--aster-surface-muted); }
-  .is-num { text-align: right; font-family: var(--aster-font-mono); font-variant-numeric: tabular-nums; }
+  tbody tr:hover { background: var(--blokd-surface-muted); }
+  .is-num { text-align: right; font-family: var(--blokd-font-mono); font-variant-numeric: tabular-nums; }
 `;
 
 export function Table(props: { class?: string; children?: View }) {

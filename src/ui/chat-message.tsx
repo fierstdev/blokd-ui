@@ -1,6 +1,6 @@
 import './theme.css';
 import { Bot, User } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const msgScope = scope`
@@ -8,49 +8,49 @@ const msgScope = scope`
     display: flex;
     align-items: flex-start;
     gap: 0.7rem;
-    font-family: var(--aster-font-sans);
+    font-family: var(--blokd-font-sans);
   }
   :scope.role-user { flex-direction: row-reverse; }
   .cm-avatar {
     width: 30px;
     height: 30px;
-    border-radius: var(--aster-radius-badge);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-badge);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
   }
   :scope.role-assistant .cm-avatar {
-    background: var(--aster-primary-subtle);
-    border-color: var(--aster-primary-border);
-    color: var(--aster-on-primary-subtle);
+    background: var(--blokd-primary-subtle);
+    border-color: var(--blokd-primary-border);
+    color: var(--blokd-on-primary-subtle);
   }
   .cm-col { display: grid; gap: 0.25rem; max-width: min(640px, 85%); min-width: 0; }
   :scope.role-user .cm-col { justify-items: end; }
-  .cm-meta { display: flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; color: var(--aster-on-surface-subtle); }
-  .cm-author { font-weight: 600; color: var(--aster-on-surface-muted); }
+  .cm-meta { display: flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; color: var(--blokd-on-surface-subtle); }
+  .cm-author { font-weight: 600; color: var(--blokd-on-surface-muted); }
   .cm-bubble {
     padding: 0.7rem 0.9rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     font-size: 0.875rem;
     line-height: 1.55;
-    box-shadow: var(--aster-shadow-xs);
+    box-shadow: var(--blokd-shadow-xs);
   }
   :scope.role-user .cm-bubble {
-    background: var(--aster-primary-subtle);
-    color: var(--aster-on-primary-subtle);
-    --aster-on-surface: var(--aster-on-primary-subtle);
-    --aster-on-surface-muted: var(--aster-on-primary-subtle);
-    border-color: var(--aster-primary-border);
+    background: var(--blokd-primary-subtle);
+    color: var(--blokd-on-primary-subtle);
+    --blokd-on-surface: var(--blokd-on-primary-subtle);
+    --blokd-on-surface-muted: var(--blokd-on-primary-subtle);
+    border-color: var(--blokd-primary-border);
   }
   :scope.role-system .cm-bubble {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
     font-size: 0.8125rem;
   }
   .cm-actions { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem; }

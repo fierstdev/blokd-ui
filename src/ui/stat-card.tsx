@@ -1,6 +1,6 @@
 import './theme.css';
 import { TrendingDown, TrendingUp } from '@lucide/icons';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 import { Icon, type LucideIconInput } from './icon';
 
 const statScope = scope`
@@ -9,11 +9,11 @@ const statScope = scope`
     flex-direction: column;
     gap: 0.45rem;
     padding: 1.15rem 1.25rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    box-shadow: var(--aster-shadow-xs);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    box-shadow: var(--blokd-shadow-xs);
+    font-family: var(--blokd-font-sans);
     min-width: 0;
   }
   .st-top {
@@ -25,9 +25,9 @@ const statScope = scope`
   .st-label {
     font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
-  .st-icon { color: var(--aster-on-surface-subtle); display: inline-flex; }
+  .st-icon { color: var(--blokd-on-surface-subtle); display: inline-flex; }
   .st-val-row {
     display: flex;
     align-items: baseline;
@@ -36,12 +36,12 @@ const statScope = scope`
     flex-wrap: wrap;
   }
   .st-val {
-    font-family: var(--aster-font-display);
+    font-family: var(--blokd-font-display);
     font-size: 1.6rem;
     font-weight: 700;
     letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     line-height: 1.15;
   }
   .st-delta {
@@ -49,29 +49,29 @@ const statScope = scope`
     align-items: center;
     gap: 0.2rem;
     padding: 0.12rem 0.45rem;
-    border-radius: var(--aster-radius-badge);
+    border-radius: var(--blokd-radius-badge);
     font-size: 0.74rem;
     font-weight: 600;
     border: 1px solid transparent;
   }
   .st-delta.tr-up {
-    background: var(--aster-success-subtle);
-    color: var(--aster-on-success-subtle);
-    border-color: var(--aster-success-border);
+    background: var(--blokd-success-subtle);
+    color: var(--blokd-on-success-subtle);
+    border-color: var(--blokd-success-border);
   }
   .st-delta.tr-down {
-    background: var(--aster-danger-subtle);
-    color: var(--aster-on-danger-subtle);
-    border-color: var(--aster-danger-border);
+    background: var(--blokd-danger-subtle);
+    color: var(--blokd-on-danger-subtle);
+    border-color: var(--blokd-danger-border);
   }
   .st-delta.tr-neutral {
-    background: var(--aster-surface-muted);
-    color: var(--aster-on-surface-muted);
-    border-color: var(--aster-border);
+    background: var(--blokd-surface-muted);
+    color: var(--blokd-on-surface-muted);
+    border-color: var(--blokd-border);
   }
-  .st-sub { font-size: 0.76rem; color: var(--aster-on-surface-subtle); }
+  .st-sub { font-size: 0.76rem; color: var(--blokd-on-surface-subtle); }
   .spark { width: 100%; height: 28px; display: block; margin-top: 0.15rem; }
-  .spark polyline { fill: none; stroke: var(--aster-primary); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .spark polyline { fill: none; stroke: var(--blokd-primary); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 `;
 
 const gridScope = scope`

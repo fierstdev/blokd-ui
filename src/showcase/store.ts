@@ -1,4 +1,4 @@
-import { signal } from '@fierst/aster';
+import { signal } from '@fierst/blokd';
 import type { KanbanCardItem } from '../ui/kanban.tsx';
 import type { TimelineItem } from '../ui/timeline.tsx';
 import type { WorkflowNode } from '../ui/workflow-graph.tsx';
@@ -145,7 +145,7 @@ export const kanbanCards = signal<KanbanCardItem[]>([
     id: 'k1',
     columnId: 'queued',
     title: 'Sync pnpm-lock.yaml for CI',
-    meta: 'fierstdev/ui',
+    meta: 'fierstdev/blokd-ui',
     tag: 'chore',
     tagTone: 'neutral',
   },
@@ -168,7 +168,7 @@ export const kanbanCards = signal<KanbanCardItem[]>([
   {
     id: 'k4',
     columnId: 'live',
-    title: 'Publish @fierst/aster@1.0.0-alpha.2',
+    title: 'Publish @fierst/blokd@1.0.0-alpha.2',
     meta: 'OIDC provenance',
     tag: 'live',
     tagTone: 'success',
@@ -228,10 +228,10 @@ export const chatMessages = signal<AgentMessage[]>([
 ]);
 
 export const releaseConfig = signal({
-  projectName: 'aster-cloud',
+  projectName: 'blokd-cloud',
   region: 'pdx',
   replicaRegions: ['pdx', 'iad', 'fra'] as string[],
-  framework: 'Aster + Vite+',
+  framework: 'Blokd + Vite+',
   deployDate: '2026-11-26',
   windowRange: { start: '2026-11-26', end: '2026-12-03' } as DateRange,
   deployTime: '14:30',
@@ -246,7 +246,7 @@ export const releaseConfig = signal({
   features: ['ssr', 'revive'] as string[],
   plan: 'pro',
   autoRevive: true,
-  notes: 'Shipping 104 code-owned AsterUI components with OIDC provenance.',
+  notes: 'Shipping 104 code-owned Blokd UI components with OIDC provenance.',
   rating: 5,
   files: [] as string[],
 });

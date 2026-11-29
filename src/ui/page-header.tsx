@@ -1,5 +1,5 @@
 import './theme.css';
-import { scope, type View } from '@fierst/aster';
+import { scope, type View } from '@fierst/blokd';
 
 const phScope = scope`
   :scope {
@@ -7,8 +7,8 @@ const phScope = scope`
     flex-direction: column;
     gap: 0.75rem;
     padding-bottom: 1.15rem;
-    border-bottom: 1px solid var(--aster-border);
-    font-family: var(--aster-font-sans);
+    border-bottom: 1px solid var(--blokd-border);
+    font-family: var(--blokd-font-sans);
   }
   .ph-row {
     display: flex;
@@ -28,21 +28,21 @@ const phScope = scope`
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--aster-primary);
+    color: var(--blokd-primary);
   }
   .ph-title {
     margin: 0;
-    font-family: var(--aster-font-display);
+    font-family: var(--blokd-font-display);
     font-size: clamp(1.35rem, 3vw, 1.75rem);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     line-height: 1.2;
   }
   .ph-desc {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     max-width: 65ch;
   }
   .ph-meta {
@@ -52,7 +52,7 @@ const phScope = scope`
     gap: 0.5rem 1rem;
     margin-top: 0.25rem;
     font-size: 0.8125rem;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
   }
   .ph-actions {
     display: flex;

@@ -1,22 +1,22 @@
 import './theme.css';
 import { Check, ChevronDown, X } from '@lucide/icons';
-import { scope, type Ctx } from '@fierst/aster';
+import { scope, type Ctx } from '@fierst/blokd';
 import { Icon } from './icon';
 import { positionPopover } from './theme';
 
 const msScope = scope`
-  :scope { display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .ms-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .ms-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .ms-trigger {
     position: relative;
     width: 100%;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0.3rem 0.65rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -24,12 +24,12 @@ const msScope = scope`
     cursor: pointer;
     text-align: left;
     touch-action: manipulation;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
   .ms-open { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
   .ms-chip-rm { position: relative; z-index: 1; }
-  .ms-trigger:hover { border-color: var(--aster-border-strong); }
-  .ms-trigger:focus-within { outline: none; border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  .ms-trigger:hover { border-color: var(--blokd-border-strong); }
+  .ms-trigger:focus-within { outline: none; border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   .ms-chips {
     display: flex;
     align-items: center;
@@ -43,10 +43,10 @@ const msScope = scope`
     align-items: center;
     gap: 0.2rem;
     padding: 0.1rem 0.4rem;
-    border-radius: var(--aster-radius-xs);
-    background: var(--aster-primary-subtle);
-    border: 1px solid var(--aster-primary-border);
-    color: var(--aster-on-primary-subtle);
+    border-radius: var(--blokd-radius-xs);
+    background: var(--blokd-primary-subtle);
+    border: 1px solid var(--blokd-primary-border);
+    color: var(--blokd-on-primary-subtle);
     font-size: 0.76rem;
     font-weight: 500;
   }
@@ -59,13 +59,13 @@ const msScope = scope`
     place-items: center;
     cursor: pointer;
   }
-  .ms-placeholder { color: var(--aster-on-surface-subtle); font-size: 0.875rem; }
+  .ms-placeholder { color: var(--blokd-on-surface-subtle); font-size: 0.875rem; }
   .ms-pop {
     position: fixed;
     inset: auto;
     margin: 0;
     padding: 0.4rem;
-    border-radius: var(--aster-radius-md);
+    border-radius: var(--blokd-radius-md);
     width: min(320px, calc(100vw - 1.5rem));
     height: auto;
     max-height: 65dvh;
@@ -79,15 +79,15 @@ const msScope = scope`
     width: 100%;
     padding: 0.42rem 0.6rem;
     margin-bottom: 0.35rem;
-    border: 1px solid var(--aster-input-border);
-    border-radius: var(--aster-radius-xs);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border: 1px solid var(--blokd-input-border);
+    border-radius: var(--blokd-radius-xs);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.875rem;
     outline: none;
   }
-  .ms-search:focus { border-color: var(--aster-primary); }
+  .ms-search:focus { border-color: var(--blokd-primary); }
   .ms-list {
     flex: 1 1 auto;
     min-height: 0;
@@ -106,16 +106,16 @@ const msScope = scope`
     gap: 0.6rem;
     padding: 0.45rem 0.65rem;
     border: none;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     background: transparent;
-    color: var(--aster-on-surface);
+    color: var(--blokd-on-surface);
     font: inherit;
     font-size: 0.85rem;
     cursor: pointer;
     text-align: left;
   }
-  .ms-opt:hover { background: var(--aster-surface-muted); }
-  .ms-opt-check { color: var(--aster-primary); display: inline-flex; }
+  .ms-opt:hover { background: var(--blokd-surface-muted); }
+  .ms-opt-check { color: var(--blokd-primary); display: inline-flex; }
 `;
 
 export interface MultiSelectOption {
@@ -137,7 +137,7 @@ export function* MultiSelect(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-ms-${++msSeq}`;
+  const uid = `blokd-ms-${++msSeq}`;
   const popId = `${uid}-pop`;
   let internal = [...(props.defaultValue ?? [])];
   let query = '';
@@ -216,7 +216,7 @@ export function* MultiSelect(
           <Icon icon={ChevronDown} size={15} />
         </div>
 
-        <div id={popId} popover="auto" class="aster-surface-popover ms-pop" on:toggle={onTogglePop}>
+        <div id={popId} popover="auto" class="blokd-surface-popover ms-pop" on:toggle={onTogglePop}>
           <input
             type="text"
             class="ms-search"

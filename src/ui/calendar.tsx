@@ -1,6 +1,6 @@
 import './theme.css';
 import { Calendar as CalendarIcon, ChevronDown, ChevronLeft, ChevronRight } from '@lucide/icons';
-import { scope, signal, type Ctx, type View } from '@fierst/aster';
+import { scope, signal, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 import { Dialog } from './dialog';
 import { Button } from './button';
@@ -12,11 +12,11 @@ const calScope = scope`
     flex-direction: column;
     gap: 0.65rem;
     padding: 0.85rem;
-    border-radius: var(--aster-radius-lg);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-lg);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     width: 100%;
     max-width: 320px;
   }
@@ -50,42 +50,42 @@ const calScope = scope`
     -webkit-appearance: none;
     height: 30px;
     padding: 0 1.45rem 0 0.5rem;
-    border-radius: var(--aster-radius-sm);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    border-radius: var(--blokd-radius-sm);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
-    transition: border-color var(--aster-dur-fast), background-color var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), background-color var(--blokd-dur-fast);
   }
-  .cal-select:hover { background: var(--aster-surface-muted); border-color: var(--aster-border-strong); }
-  .cal-select:focus-visible { outline: none; border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
+  .cal-select:hover { background: var(--blokd-surface-muted); border-color: var(--blokd-border-strong); }
+  .cal-select:focus-visible { outline: none; border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
   .cal-select-chev {
     position: absolute;
     right: 0.35rem;
     pointer-events: none;
-    color: var(--aster-on-surface-muted);
+    color: var(--blokd-on-surface-muted);
     display: inline-flex;
   }
 
   .nav-btn {
     width: 30px;
     height: 30px;
-    border-radius: var(--aster-radius-sm);
-    border: 1px solid var(--aster-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
+    border-radius: var(--blokd-radius-sm);
+    border: 1px solid var(--blokd-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
     display: inline-grid;
     place-items: center;
     cursor: pointer;
     flex-shrink: 0;
     touch-action: manipulation;
-    transition: background-color var(--aster-dur-fast), border-color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), border-color var(--blokd-dur-fast);
   }
-  .nav-btn:hover { background: var(--aster-surface-muted); border-color: var(--aster-border-strong); }
-  .nav-btn:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
+  .nav-btn:hover { background: var(--blokd-surface-muted); border-color: var(--blokd-border-strong); }
+  .nav-btn:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
 
   .cal-grid {
     display: grid;
@@ -96,35 +96,35 @@ const calScope = scope`
   .dow {
     font-size: 0.72rem;
     font-weight: 500;
-    color: var(--aster-on-surface-subtle);
+    color: var(--blokd-on-surface-subtle);
     padding: 0.25rem 0;
   }
   .day {
     width: 100%;
     height: 34px;
     border: 1px solid transparent;
-    border-radius: var(--aster-radius-sm);
+    border-radius: var(--blokd-radius-sm);
     background: transparent;
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
     font-size: 0.84rem;
     font-weight: 450;
     cursor: pointer;
     display: inline-grid;
     place-items: center;
     touch-action: manipulation;
-    transition: background-color var(--aster-dur-fast), color var(--aster-dur-fast);
+    transition: background-color var(--blokd-dur-fast), color var(--blokd-dur-fast);
   }
-  .day:hover:not(:disabled) { background: var(--aster-surface-muted); }
-  .day:focus-visible { outline: none; box-shadow: var(--aster-focus-ring); }
-  .day.is-outside { color: var(--aster-on-surface-muted); }
-  .day.is-today { background: var(--aster-surface-muted); font-weight: 600; }
+  .day:hover:not(:disabled) { background: var(--blokd-surface-muted); }
+  .day:focus-visible { outline: none; box-shadow: var(--blokd-focus-ring); }
+  .day.is-outside { color: var(--blokd-on-surface-muted); }
+  .day.is-today { background: var(--blokd-surface-muted); font-weight: 600; }
   .day.is-selected {
-    background: var(--aster-primary);
-    color: var(--aster-on-primary);
+    background: var(--blokd-primary);
+    color: var(--blokd-on-primary);
     font-weight: 600;
   }
-  .day.is-selected:hover:not(:disabled) { background: var(--aster-primary-hover); }
+  .day.is-selected:hover:not(:disabled) { background: var(--blokd-primary-hover); }
   .day:disabled { opacity: 0.3; cursor: not-allowed; }
 
   .cal-foot {
@@ -133,50 +133,50 @@ const calScope = scope`
     justify-content: space-between;
     gap: 0.5rem;
     padding-top: 0.5rem;
-    border-top: 1px solid var(--aster-border);
+    border-top: 1px solid var(--blokd-border);
   }
   .cal-jump-input {
     width: 118px;
     height: 28px;
     padding: 0 0.5rem;
-    border-radius: var(--aster-radius-xs);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-mono);
+    border-radius: var(--blokd-radius-xs);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-mono);
     font-size: 0.78rem;
     outline: none;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
-  .cal-jump-input:focus { border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .cal-jump-input.is-err { border-color: var(--aster-danger); }
+  .cal-jump-input:focus { border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .cal-jump-input.is-err { border-color: var(--blokd-danger); }
   .today-btn {
     border: none;
     background: transparent;
-    color: var(--aster-primary);
-    font-family: var(--aster-font-sans);
+    color: var(--blokd-primary);
+    font-family: var(--blokd-font-sans);
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
     padding: 0.25rem 0.5rem;
-    border-radius: var(--aster-radius-xs);
-    transition: background-color var(--aster-dur-fast);
+    border-radius: var(--blokd-radius-xs);
+    transition: background-color var(--blokd-dur-fast);
   }
-  .today-btn:hover { background: var(--aster-primary-subtle); }
+  .today-btn:hover { background: var(--blokd-primary-subtle); }
 `;
 
 const pickerScope = scope`
-  :scope { display: grid; gap: 0.375rem; font-family: var(--aster-font-sans); }
-  .dp-label { font-size: 0.84rem; font-weight: 500; color: var(--aster-on-surface); }
+  :scope { display: grid; gap: 0.375rem; font-family: var(--blokd-font-sans); }
+  .dp-label { font-size: 0.84rem; font-weight: 500; color: var(--blokd-on-surface); }
   .dp-trigger {
     width: 100%;
-    min-height: var(--aster-control-md);
+    min-height: var(--blokd-control-md);
     padding: 0 0.8rem;
-    border-radius: var(--aster-radius-control);
-    border: 1px solid var(--aster-input-border);
-    background: var(--aster-surface);
-    color: var(--aster-on-surface);
-    box-shadow: var(--aster-shadow-xs);
+    border-radius: var(--blokd-radius-control);
+    border: 1px solid var(--blokd-input-border);
+    background: var(--blokd-surface);
+    color: var(--blokd-on-surface);
+    box-shadow: var(--blokd-shadow-xs);
     font: inherit;
     font-size: 1rem;
     display: flex;
@@ -185,20 +185,20 @@ const pickerScope = scope`
     gap: 0.5rem;
     cursor: pointer;
     touch-action: manipulation;
-    transition: border-color var(--aster-dur-fast), box-shadow var(--aster-dur-fast);
+    transition: border-color var(--blokd-dur-fast), box-shadow var(--blokd-dur-fast);
   }
   @media (min-width: 640px) {
     .dp-trigger { font-size: 0.875rem; }
   }
-  .dp-trigger:hover { border-color: var(--aster-border-strong); }
-  .dp-trigger:focus-visible { outline: none; border-color: var(--aster-primary); box-shadow: var(--aster-focus-ring); }
-  .dp-placeholder { color: var(--aster-on-surface-subtle); }
+  .dp-trigger:hover { border-color: var(--blokd-border-strong); }
+  .dp-trigger:focus-visible { outline: none; border-color: var(--blokd-primary); box-shadow: var(--blokd-focus-ring); }
+  .dp-placeholder { color: var(--blokd-on-surface-subtle); }
   .dp-pop {
     position: fixed;
     inset: auto;
     margin: 0;
     padding: 0.5rem;
-    border-radius: var(--aster-radius-lg);
+    border-radius: var(--blokd-radius-lg);
     width: min(322px, calc(100vw - 1.5rem));
     height: auto;
     overflow: auto;
@@ -206,10 +206,10 @@ const pickerScope = scope`
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-      opacity var(--aster-dur-fast) var(--aster-ease-standard),
-      transform var(--aster-dur-fast) var(--aster-ease-motion),
-      display var(--aster-dur-fast),
-      overlay var(--aster-dur-fast);
+      opacity var(--blokd-dur-fast) var(--blokd-ease-standard),
+      transform var(--blokd-dur-fast) var(--blokd-ease-motion),
+      display var(--blokd-dur-fast),
+      overlay var(--blokd-dur-fast);
     transition-behavior: allow-discrete;
   }
   .dp-pop:not(:popover-open) { display: none; }
@@ -529,7 +529,7 @@ export function* DatePicker(
   },
   ctx: Ctx,
 ) {
-  const uid = `aster-dp-${++dpSeq}`;
+  const uid = `blokd-dp-${++dpSeq}`;
   const popId = `${uid}-pop`;
   let internalVal = props.defaultValue ?? '';
   let isOpen = false;
@@ -580,7 +580,7 @@ export function* DatePicker(
           </span>
           <Icon icon={CalendarIcon} size={15} />
         </button>
-        <div id={popId} popover="auto" class="aster-surface-popover dp-pop" on:toggle={onToggle}>
+        <div id={popId} popover="auto" class="blokd-surface-popover dp-pop" on:toggle={onToggle}>
           <Calendar
             value={current}
             min={props.min}
@@ -598,7 +598,7 @@ export function* DatePicker(
 }
 
 /**
- * Aster-native `yield*` Date Picker Modal Flow.
+ * Blokd-native `yield*` Date Picker Modal Flow.
  * Includes direct Month/Year dropdowns and quick date typing (ideal for birthdates or scheduling):
  *   const releaseDate = yield* pickDate({ title: 'Schedule Rollout', initial: '2026-12-01' });
  */

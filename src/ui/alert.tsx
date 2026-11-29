@@ -1,6 +1,6 @@
 import './theme.css';
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from '@lucide/icons';
-import { scope, type Ctx, type View } from '@fierst/aster';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
 const alertScope = scope`
@@ -9,32 +9,32 @@ const alertScope = scope`
     align-items: flex-start;
     gap: 0.75rem;
     padding: 0.9rem 1.05rem;
-    border-radius: var(--aster-radius-md);
-    border: 1px solid var(--aster-outline-variant);
-    background: var(--aster-surface-low);
-    color: var(--aster-on-surface);
-    font-family: var(--aster-font-sans);
-    transition: border-radius var(--aster-dur-fast) var(--aster-ease-motion);
+    border-radius: var(--blokd-radius-md);
+    border: 1px solid var(--blokd-outline-variant);
+    background: var(--blokd-surface-low);
+    color: var(--blokd-on-surface);
+    font-family: var(--blokd-font-sans);
+    transition: border-radius var(--blokd-dur-fast) var(--blokd-ease-motion);
   }
   :scope.tone-info {
-    background: var(--aster-primary-subtle);
-    color: var(--aster-on-primary-subtle);
-    border-color: var(--aster-primary-border);
+    background: var(--blokd-primary-subtle);
+    color: var(--blokd-on-primary-subtle);
+    border-color: var(--blokd-primary-border);
   }
   :scope.tone-success {
-    background: var(--aster-success-subtle);
-    color: var(--aster-on-success-subtle);
-    border-color: var(--aster-success-border);
+    background: var(--blokd-success-subtle);
+    color: var(--blokd-on-success-subtle);
+    border-color: var(--blokd-success-border);
   }
   :scope.tone-warning {
-    background: var(--aster-warning-subtle);
-    color: var(--aster-on-warning-subtle);
-    border-color: var(--aster-warning-border);
+    background: var(--blokd-warning-subtle);
+    color: var(--blokd-on-warning-subtle);
+    border-color: var(--blokd-warning-border);
   }
   :scope.tone-danger {
-    background: var(--aster-danger-subtle);
-    color: var(--aster-on-danger-subtle);
-    border-color: var(--aster-danger-border);
+    background: var(--blokd-danger-subtle);
+    color: var(--blokd-on-danger-subtle);
+    border-color: var(--blokd-danger-border);
   }
   :scope.is-banner {
     border-radius: 0;
@@ -80,7 +80,7 @@ const alertScope = scope`
     opacity: 0.7;
     cursor: pointer;
     padding: 0.25rem;
-    border-radius: var(--aster-radius-xs);
+    border-radius: var(--blokd-radius-xs);
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
