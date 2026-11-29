@@ -1,3 +1,5 @@
+import { CodeBlock, CodeBlockContent } from '../src/ui/code-block';
+import { HighlightedCode, loadHighlighter } from '../src/ui/code-highlighter';
 import { SiteMenu } from '../src/ui/site-menu.tsx';
 import { ExampleViewer } from '../src/ui/example-viewer.tsx';
 import { ArticlePreview } from '../src/ui/article-preview.tsx';
@@ -170,6 +172,12 @@ const fixtures = {
   'context-menu': () => (
     <ContextMenu items={[{ id: 'print', label: 'Print', onSelect: () => window.print() }]} />
   ),
+  'code-block': () => (
+    <CodeBlock>
+      <CodeBlockContent lineNumbers>{'a\n\nb'}</CodeBlockContent>
+    </CodeBlock>
+  ),
+  'code-highlighter': () => <HighlightedCode language="text" code="Hello" />,
   'copy-button': () => <CopyButton text="Copy" />,
   'currency-input': () => <CurrencyInput />,
   'data-table': () => (
@@ -366,4 +374,18 @@ it('renders each Lucide path once and splits a controlled international phone nu
   expect(svg.match(/<path\b/g)).toHaveLength(Check.node.length);
   const phone = renderToString(<PhoneInput value="+4412345" />);
   expect(phone).toContain('value="12345"');
+});
+
+it('keeps streamed highlighting consistent across multiline comments and replacements', async () => {
+  const stream = (await loadHighlighter('ts'))!;
+  const html = (lines: ReturnType<typeof stream>) =>
+    renderToString(<CodeBlockContent>{lines}</CodeBlockContent>, { revive: false });
+  stream('/* opening\nnext');
+  for (const text of ['/* opening\nnext */\nconst x = 1;', 'const fresh = true;']) {
+    const fresh = (await loadHighlighter('typescript'))!;
+    const output = html(stream(text));
+    expect(output).toContain('--shiki-light');
+    expect(output).toEqual(html(fresh(text)));
+  }
+  expect(await loadHighlighter('unknown')).toBeNull();
 });

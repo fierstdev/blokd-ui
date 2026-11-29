@@ -1,0 +1,26 @@
+{
+  "name": "code-highlighter",
+  "type": "ui:component",
+  "title": "Code Highlighter",
+  "description": "Lazy syntax highlighting and incremental streaming for code blocks.",
+  "dependencies": [
+    "shiki@^4.6.0"
+  ],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/ui/code-highlighter.tsx",
+      "target": "src/ui/code-highlighter.tsx",
+      "sha256": "477780c3474c6c975733a77273fc39d8637dfe2e15f1a15920271133d20269c0",
+      "content": "import './theme.css';\nimport './code-highlighter.css';\nimport { createHighlighterCore, type GrammarState } from 'shiki/core';\nimport { createJavaScriptRegexEngine } from 'shiki/engine/javascript';\nimport type { Ctx, View } from '@fierst/blokd';\nimport { CodeBlockLine, CodeBlockContent } from './code-block';\n\nconst languages = {\n  bash: () => import('shiki/langs/shellscript.mjs'),\n  css: () => import('shiki/langs/css.mjs'),\n  diff: () => import('shiki/langs/diff.mjs'),\n  html: () => import('shiki/langs/html.mjs'),\n  javascript: () => import('shiki/langs/javascript.mjs'),\n  json: () => import('shiki/langs/json.mjs'),\n  jsx: () => import('shiki/langs/jsx.mjs'),\n  markdown: () => import('shiki/langs/markdown.mjs'),\n  python: () => import('shiki/langs/python.mjs'),\n  sql: () => import('shiki/langs/sql.mjs'),\n  tsx: () => import('shiki/langs/tsx.mjs'),\n  typescript: () => import('shiki/langs/typescript.mjs'),\n  yaml: () => import('shiki/langs/yaml.mjs'),\n};\ntype Language = keyof typeof languages;\nconst aliases: Record<string, Language> = {\n  js: 'javascript',\n  md: 'markdown',\n  py: 'python',\n  sh: 'bash',\n  shell: 'bash',\n  shellscript: 'bash',\n  ts: 'typescript',\n  yml: 'yaml',\n  zsh: 'bash',\n};\nfunction createEngine() {\n  return createHighlighterCore({\n    themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],\n    langs: [],\n    engine: createJavaScriptRegexEngine({ forgiving: true }),\n  });\n}\nlet engine: ReturnType<typeof createEngine> | undefined;\n\n// Create one session per streaming block. Completed lines retain their grammar context.\nexport async function loadHighlighter(language: string) {\n  const name = language.toLowerCase();\n  const lang =\n    name === 'ansi'\n      ? name\n      : Object.hasOwn(languages, name)\n        ? (name as Language)\n        : Object.hasOwn(aliases, name)\n          ? aliases[name]\n          : null;\n  if (!lang) return null;\n  const shiki = await (engine ??= createEngine().catch((error) => {\n    engine = undefined;\n    throw error;\n  }));\n  if (lang !== 'ansi' && !shiki.getLoadedLanguages().includes(lang))\n    await shiki.loadLanguage(languages[lang]());\n  let prefix = '';\n  let state: GrammarState | undefined;\n  let completed: View[] = [];\n  function line(text: string, commit: boolean) {\n    const tokens = shiki.codeToTokens(text, {\n      lang: lang!,\n      themes: { light: 'github-light', dark: 'github-dark' },\n      defaultColor: false,\n      grammarState: state,\n    }).tokens;\n    if (commit && lang !== 'ansi') state = shiki.getLastGrammarState(tokens);\n    return (\n      <CodeBlockLine>\n        {tokens[0]?.map((token, i) => (\n          <span key={i} class=\"blokd-code-token\" style={token.htmlStyle}>\n            {token.content}\n          </span>\n        ))}\n      </CodeBlockLine>\n    );\n  }\n  return (value: string) => {\n    const code = value.replace(/\\n$/, '');\n    if (!code.startsWith(prefix)) {\n      prefix = '';\n      state = undefined;\n      completed = [];\n    }\n    const lines = code.slice(prefix.length).split('\\n');\n    const tail = lines.pop()!;\n    for (const text of lines) {\n      completed.push(line(text, true));\n      prefix += text + '\\n';\n    }\n    return [...completed, line(tail, false)];\n  };\n}\nexport async function highlightCode(code: string, language: string) {\n  const render = await loadHighlighter(language);\n  return render ? render(code) : null;\n}\n\nexport function* HighlightedCode(\n  props: { code: string; language: string; lineNumbers?: boolean },\n  ctx: Ctx,\n) {\n  let language: string | undefined;\n  let session: Awaited<ReturnType<typeof loadHighlighter>> = null;\n  const display = (code: string) => (session ? session(code) : code);\n  let generation = 0;\n  for (props of ctx) {\n    if (props.language !== language) {\n      language = props.language;\n      session = null;\n      const current = ++generation;\n      void loadHighlighter(language)\n        .then((next) => {\n          if (current === generation && !ctx.signal.aborted && next) {\n            session = next;\n            ctx.refresh();\n          }\n        })\n        .catch(() => {});\n    }\n    yield (\n      <CodeBlockContent lineNumbers={props.lineNumbers}>{display(props.code)}</CodeBlockContent>\n    );\n  }\n}\n"
+    },
+    {
+      "path": "src/ui/code-highlighter.css",
+      "target": "src/ui/code-highlighter.css",
+      "sha256": "990c5b429a81f0e518901a87cc9cabed0eb2f7ce3ecccb969b1be0c77b847b19",
+      "content": ".blokd-code-token {\n  color: var(--shiki-light);\n}\n:root[data-blokd-mode='dark'] .blokd-code-token {\n  color: var(--shiki-dark);\n}\n@media (prefers-color-scheme: dark) {\n  :root:not([data-blokd-mode='light']) .blokd-code-token {\n    color: var(--shiki-dark);\n  }\n}\n"
+    }
+  ]
+}

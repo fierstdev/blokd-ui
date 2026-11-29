@@ -56,6 +56,8 @@ const EXPECTED_ITEMS = [
   'timeline',
   'kbd',
   'copy-button',
+  'code-block',
+  'code-highlighter',
   'carousel',
   'container',
   'page-header',
@@ -114,10 +116,10 @@ const EXPECTED_ITEMS = [
   'site-menu',
 ];
 
-describe('Blokd UI Code-Owned Registry & CLI (107 Items)', () => {
-  it('lists all 107 built registry items with non-empty embedded source manifests', async () => {
+describe('Blokd UI Code-Owned Registry & CLI (109 Items)', () => {
+  it('lists all 109 built registry items with non-empty embedded source manifests', async () => {
     const items = await listRegistryItems();
-    expect(items.length).toBe(107);
+    expect(items.length).toBe(109);
     const names = items.map((i) => i.name);
     for (const expected of EXPECTED_ITEMS) {
       expect(names).toContain(expected);

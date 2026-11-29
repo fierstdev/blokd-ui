@@ -1,0 +1,11 @@
+.blokd-code-token {
+  color: var(--shiki-light);
+}
+:root[data-blokd-mode='dark'] .blokd-code-token {
+  color: var(--shiki-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-blokd-mode='light']) .blokd-code-token {
+    color: var(--shiki-dark);
+  }
+}

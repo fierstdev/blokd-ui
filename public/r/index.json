@@ -745,6 +745,35 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "ui:component",
+      "title": "Code Block",
+      "description": "Composable source, diffs and terminal output with copy controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "copy-button"
+      ],
+      "files": [
+        "src/ui/code-block.tsx"
+      ]
+    },
+    {
+      "name": "code-highlighter",
+      "type": "ui:component",
+      "title": "Code Highlighter",
+      "description": "Lazy syntax highlighting and incremental streaming for code blocks.",
+      "dependencies": [
+        "shiki@^4.6.0"
+      ],
+      "registryDependencies": [
+        "code-block"
+      ],
+      "files": [
+        "src/ui/code-highlighter.tsx",
+        "src/ui/code-highlighter.css"
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "ui:component",
       "title": "CopyButton & CodeBlock",
