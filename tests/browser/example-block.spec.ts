@@ -30,13 +30,18 @@ test('one downloaded module upgrades plain HTML and preserves slotted controls',
 test('example state survives opening and closing its source with the keyboard', async ({
   page,
 }) => {
-  await page.goto('/?section=overview');
+  await page.goto('/?component=example-viewer');
   const field = page.getByPlaceholder('Untitled draft');
   await field.fill('My title');
-  const toggle = page.locator('summary').filter({ hasText: 'View code' }).first();
+  const toggle = page
+    .getByRole('region', { name: 'Working title', exact: true })
+    .locator('..')
+    .locator('summary')
+    .filter({ hasText: 'View code' })
+    .first();
   await toggle.focus();
   await toggle.press('Enter');
-  await expect(page.getByText('draft.tsx', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('example-viewer.tsx', { exact: true }).first()).toBeVisible();
   await toggle.press('Space');
   await expect(field).toHaveValue('My title');
 });

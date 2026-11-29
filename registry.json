@@ -222,7 +222,7 @@
       "name": "accordion",
       "type": "ui:component",
       "title": "Accordion",
-      "description": "Zero-JS native <details> Accordion supporting both type='single' (auto-close inactive panels) and type='multiple' (expand all simultaneously).",
+      "description": "Keyboard-navigable disclosure panels with controlled or local state, single or multiple selection, and horizontal or vertical navigation.",
       "registryDependencies": ["theme", "icon"],
       "files": [
         {

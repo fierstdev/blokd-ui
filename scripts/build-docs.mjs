@@ -3,7 +3,7 @@ import { parseSync } from 'oxc-parser';
 
 const read = (path) => fs.readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trimEnd();
 const registry = JSON.parse(read('registry.json'));
-const repo = 'https://github.com/fierstdev/blokd-ui/blob/v' + registry.version + '/';
+const repo = 'https://github.com/fierstdev/blokd-ui/blob/rework/component-library/';
 const items = registry.items.toSorted((a, b) => a.name.localeCompare(b.name, 'en'));
 
 function declarations(file, source) {
@@ -23,13 +23,11 @@ const examples = new Map(
     fixtures.slice(value.body.start, value.body.end),
   ]),
 );
-const showcase = [
-  'src/showcase.tsx',
-  ...fs
-    .readdirSync('src/showcase')
-    .filter((file) => file.endsWith('.tsx'))
-    .map((file) => 'src/showcase/' + file),
-].map((file) => ({ file, lines: read(file).split('\n') }));
+const showcase = fs
+  .readdirSync('src/catalog/examples')
+  .filter((file) => file.endsWith('.tsx'))
+  .map((file) => 'src/catalog/examples/' + file)
+  .map((file) => ({ file, lines: read(file).split('\n') }));
 
 const sections = [];
 const index = [];

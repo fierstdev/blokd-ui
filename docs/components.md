@@ -115,7 +115,7 @@ The 110 registry items below are sorted by install slug. Each entry includes its
 
 ## accordion
 
-Zero-JS native <details> Accordion supporting both type='single' (auto-close inactive panels) and type='multiple' (expand all simultaneously).
+Keyboard-navigable disclosure panels with controlled or local state, single or multiple selection, and horizontal or vertical navigation.
 
 Install with `npx blokd-ui add accordion`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
@@ -131,7 +131,7 @@ import { Accordion } from './ui/accordion';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/accordion.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L217)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/accordion.tsx) · [accordion.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/accordion.tsx#L7)
 
 API contracts
 
@@ -140,21 +140,11 @@ export interface AccordionItem {
   id: string;
   title: string;
   content: View;
+  disabled?: boolean;
   defaultOpen?: boolean;
 }
 
-export function Accordion({
-  items,
-  type = 'single',
-  exclusive,
-  class: extraClass,
-}: {
-  items: readonly AccordionItem[];
-  type?: 'single' | 'multiple';
-  /** Legacy alias for `type === 'single'`. Takes precedence if explicitly passed. */
-  exclusive?: boolean;
-  class?: string;
-})
+export function* Accordion(props: Options, ctx: Ctx<Options>)
 ```
 
 ## alert
@@ -173,7 +163,7 @@ import { Alert } from './ui/alert';
 <Alert />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/alert.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L121)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/alert.tsx)
 
 API contracts
 
@@ -223,7 +213,7 @@ import { AlertDialog } from './ui/alert-dialog';
 <AlertDialog title="Delete?" description="Confirm" onConfirm={() => {}} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/alert-dialog.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L354)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/alert-dialog.tsx)
 
 API contracts
 
@@ -266,7 +256,7 @@ import { AppShell } from './ui/app-shell';
 <AppShell sidebar="Navigation" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/app-shell.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L529)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/app-shell.tsx)
 
 API contracts
 
@@ -334,7 +324,7 @@ import { ApprovalCard } from './ui/approval-card';
 <ApprovalCard title="Approve?" onApprove={() => {}} onReject={() => {}} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/approval-card.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L162)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/approval-card.tsx)
 
 API contracts
 
@@ -393,7 +383,7 @@ import { ArticlePreview } from './ui/article-preview';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/article-preview.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L419)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/article-preview.tsx)
 
 API contracts
 
@@ -427,7 +417,7 @@ import { AspectRatio } from './ui/aspect-ratio';
 <AspectRatio />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/aspect-ratio.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L291)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/aspect-ratio.tsx)
 
 API contracts
 
@@ -459,7 +449,7 @@ import { Avatar } from './ui/avatar';
 <Avatar name="Ada" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/avatar.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L543) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L219)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/avatar.tsx)
 
 API contracts
 
@@ -509,7 +499,7 @@ import { BackToTop } from './ui/back-to-top';
 <BackToTop />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/back-to-top.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L445)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/back-to-top.tsx)
 
 API contracts
 
@@ -540,7 +530,7 @@ import { Badge } from './ui/badge';
 <Badge />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/badge.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L534) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L178) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L206) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L95) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L103)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/badge.tsx)
 
 API contracts
 
@@ -578,7 +568,7 @@ import { ConsentBanner } from './ui/banner-cookie';
 <ConsentBanner />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/banner-cookie.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L373)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/banner-cookie.tsx)
 
 API contracts
 
@@ -618,7 +608,7 @@ import { BarChart } from './ui/bar-chart';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/bar-chart.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L186)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/bar-chart.tsx)
 
 API contracts
 
@@ -656,7 +646,7 @@ import { Breadcrumb } from './ui/breadcrumb';
 <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Settings' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/breadcrumb.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L92)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/breadcrumb.tsx)
 
 API contracts
 
@@ -694,7 +684,7 @@ import { Button } from './ui/button';
 <Button variant="primary">Continue</Button>
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/button.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L216) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L60) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L210) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L77) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L140) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L55) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L109)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/button.tsx)
 
 API contracts
 
@@ -744,7 +734,7 @@ import { Calendar } from './ui/calendar';
 <Calendar />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/calendar.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L278)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/calendar.tsx)
 
 API contracts
 
@@ -815,7 +805,7 @@ import { CalendarHeatmap } from './ui/calendar-heatmap';
 <CalendarHeatmap values={[{ date: '2026-11-01', count: 4 }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/calendar-heatmap.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L293)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/calendar-heatmap.tsx)
 
 API contracts
 
@@ -848,7 +838,7 @@ import { Card } from './ui/card';
 <Card />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/card.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L67) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L195) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L85) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L212) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L50) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L164)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/card.tsx)
 
 API contracts
 
@@ -899,7 +889,7 @@ import { Carousel } from './ui/carousel';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/carousel.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L314)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/carousel.tsx)
 
 API contracts
 
@@ -930,7 +920,7 @@ import { ChatMessage } from './ui/chat-message';
 <ChatMessage />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/chat-message.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L88)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/chat-message.tsx)
 
 API contracts
 
@@ -970,7 +960,7 @@ import { Checkbox } from './ui/checkbox';
 <Checkbox />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/checkbox.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L174)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/checkbox.tsx)
 
 API contracts
 
@@ -1045,7 +1035,7 @@ import { CitationBadge } from './ui/citation-badge';
 <CitationBadge index={1} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/citation-badge.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L98)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/citation-badge.tsx)
 
 API contracts
 
@@ -1089,7 +1079,7 @@ import { CodeBlock } from './ui/code-block';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/code-block.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L398)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/code-block.tsx) · [code-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/code-block.tsx#L13)
 
 API contracts
 
@@ -1133,7 +1123,7 @@ import { HighlightedCode } from './ui/code-highlighter';
 <HighlightedCode language="text" code="Hello" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/code-highlighter.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/code-highlighter.tsx)
 
 API contracts
 
@@ -1164,7 +1154,7 @@ import { Collapsible } from './ui/collapsible';
 <Collapsible />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/collapsible.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L189)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/collapsible.tsx)
 
 API contracts
 
@@ -1199,7 +1189,7 @@ import { ColorPicker } from './ui/color-picker';
 <ColorPicker />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/color-picker.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L293)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/color-picker.tsx)
 
 API contracts
 
@@ -1233,7 +1223,7 @@ import { Combobox } from './ui/combobox';
 <Combobox options={['Oslo', 'Lima']} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/combobox.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L139)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/combobox.tsx)
 
 API contracts
 
@@ -1271,7 +1261,7 @@ import { CommandPalette } from './ui/command';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/command.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L633)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/command.tsx)
 
 API contracts
 
@@ -1321,7 +1311,7 @@ import { FilterBar } from './ui/command-bar';
 <FilterBar />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/command-bar.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L168)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/command-bar.tsx)
 
 API contracts
 
@@ -1365,7 +1355,7 @@ import { Container } from './ui/container';
 <Container />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/container.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L42)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/container.tsx)
 
 API contracts
 
@@ -1425,7 +1415,7 @@ import { ContextMenu } from './ui/context-menu';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/context-menu.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L362)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/context-menu.tsx)
 
 API contracts
 
@@ -1466,7 +1456,7 @@ import { CopyButton } from './ui/copy-button';
 <CopyButton text="Copy" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/copy-button.tsx) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L209) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L398)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/copy-button.tsx) · [code-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/code-block.tsx#L13)
 
 API contracts
 
@@ -1511,7 +1501,7 @@ import { CurrencyInput } from './ui/currency-input';
 <CurrencyInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/currency-input.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L338)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/currency-input.tsx)
 
 API contracts
 
@@ -1552,7 +1542,7 @@ import { DataTable } from './ui/data-table';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/data-table.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L266)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/data-table.tsx)
 
 API contracts
 
@@ -1594,7 +1584,7 @@ import { DateRangePicker } from './ui/date-range-picker';
 <DateRangePicker />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/date-range-picker.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L283)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/date-range-picker.tsx)
 
 API contracts
 
@@ -1632,7 +1622,7 @@ import { DescriptionList } from './ui/description-list';
 <DescriptionList items={[{ term: 'Owner', detail: 'Ada' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/description-list.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L403)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/description-list.tsx)
 
 API contracts
 
@@ -1670,7 +1660,7 @@ import { Dialog } from './ui/dialog';
 <Dialog />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/dialog.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L327)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/dialog.tsx)
 
 API contracts
 
@@ -1731,7 +1721,7 @@ import { DiffViewer } from './ui/diff-viewer';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/diff-viewer.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L188)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/diff-viewer.tsx)
 
 API contracts
 
@@ -1776,7 +1766,7 @@ import { DonutChart } from './ui/donut-chart';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/donut-chart.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L199)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/donut-chart.tsx)
 
 API contracts
 
@@ -1818,7 +1808,7 @@ import { Drawer } from './ui/drawer';
 <Drawer />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/drawer.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L474)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/drawer.tsx)
 
 API contracts
 
@@ -1873,7 +1863,7 @@ import { EmptyState } from './ui/empty-state';
 <EmptyState title="Empty" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/empty-state.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L245)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/empty-state.tsx)
 
 API contracts
 
@@ -1909,7 +1899,7 @@ import { ExampleBlock } from './ui/example-block';
 <ExampleBlock title="Preview">Example</ExampleBlock>
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/example-block.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/example-block.tsx) · [example-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-block.tsx#L5)
 
 API contracts
 
@@ -1940,7 +1930,7 @@ import { ExampleViewer } from './ui/example-viewer';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/example-viewer.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L430)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/example-viewer.tsx) · [example-viewer.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-viewer.tsx#L7)
 
 API contracts
 
@@ -1970,7 +1960,7 @@ import { FileUpload } from './ui/file-upload';
 <FileUpload />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/file-upload.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L402)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/file-upload.tsx)
 
 API contracts
 
@@ -2005,7 +1995,7 @@ import { Footer } from './ui/footer';
 <Footer brand="Example" columns={[]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/footer.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L380)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/footer.tsx)
 
 API contracts
 
@@ -2048,7 +2038,7 @@ import { Form } from './ui/form';
 <Form />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/form.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L100)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/form.tsx)
 
 API contracts
 
@@ -2096,7 +2086,7 @@ import { Grid } from './ui/grid';
 <Grid />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/grid.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L82) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L193) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L131) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L163)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/grid.tsx)
 
 API contracts
 
@@ -2148,7 +2138,7 @@ import { HoverCard } from './ui/hover-card';
 <HoverCard trigger="Details" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/hover-card.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L216)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/hover-card.tsx)
 
 API contracts
 
@@ -2185,7 +2175,7 @@ import { Icon } from './ui/icon';
 <Icon icon={Check} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/icon.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L217) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L61) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L212) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L78) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L147) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L56) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L110)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/icon.tsx)
 
 API contracts
 
@@ -2260,7 +2250,7 @@ import { InlineEdit } from './ui/inline-edit';
 <InlineEdit />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/inline-edit.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L116)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/inline-edit.tsx)
 
 API contracts
 
@@ -2293,7 +2283,7 @@ import { Input } from './ui/input';
 <Input label="Email address" type="email" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/input.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L367) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L122)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/input.tsx)
 
 API contracts
 
@@ -2351,7 +2341,7 @@ import { InputOTP } from './ui/input-otp';
 <InputOTP />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/input-otp.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L391)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/input-otp.tsx)
 
 API contracts
 
@@ -2389,7 +2379,7 @@ import { JsonViewer } from './ui/json-viewer';
 <JsonViewer data={null} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/json-viewer.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L190)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/json-viewer.tsx)
 
 API contracts
 
@@ -2425,7 +2415,7 @@ import { KanbanBoard } from './ui/kanban';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/kanban.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L315)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/kanban.tsx)
 
 API contracts
 
@@ -2466,7 +2456,7 @@ import { Kbd } from './ui/kbd';
 <Kbd />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/kbd.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L394)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/kbd.tsx)
 
 API contracts
 
@@ -2492,7 +2482,7 @@ import { Label } from './ui/label';
 <Label />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/label.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L112)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/label.tsx)
 
 API contracts
 
@@ -2551,7 +2541,7 @@ import { LineChart } from './ui/line-chart';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/line-chart.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L168)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/line-chart.tsx)
 
 API contracts
 
@@ -2593,7 +2583,7 @@ import { MentionInput } from './ui/mention-input';
 <MentionInput candidates={[{ handle: 'ada', name: 'Ada' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/mention-input.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L204)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/mention-input.tsx)
 
 API contracts
 
@@ -2643,7 +2633,7 @@ import { Menubar } from './ui/menubar';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/menubar.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L193)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/menubar.tsx)
 
 API contracts
 
@@ -2687,7 +2677,7 @@ import { Meter } from './ui/meter';
 <Meter label="Quota" value={1} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/meter.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L243)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/meter.tsx)
 
 API contracts
 
@@ -2727,7 +2717,7 @@ import { MetricList } from './ui/metric-list';
 <MetricList items={[{ label: 'Completed', value: 8 }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/metric-list.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L215)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/metric-list.tsx)
 
 API contracts
 
@@ -2766,7 +2756,7 @@ import { MultiSelect } from './ui/multi-select';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/multi-select.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L153)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/multi-select.tsx)
 
 API contracts
 
@@ -2806,7 +2796,7 @@ import { Navbar } from './ui/navbar';
 <Navbar brand="Brand" links={[]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/navbar.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L173)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/navbar.tsx)
 
 API contracts
 
@@ -2854,7 +2844,7 @@ import { NavigationMenu } from './ui/navigation-menu';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/navigation-menu.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L228)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/navigation-menu.tsx)
 
 API contracts
 
@@ -2890,7 +2880,7 @@ import { NumberInput } from './ui/number-input';
 <NumberInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/number-input.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L330)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/number-input.tsx)
 
 API contracts
 
@@ -2930,7 +2920,7 @@ import { PageHeader } from './ui/page-header';
 <PageHeader title="Title" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/page-header.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L55) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L158) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L59) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L134) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L44) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L87)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/page-header.tsx)
 
 API contracts
 
@@ -2970,7 +2960,7 @@ import { Pagination } from './ui/pagination';
 <Pagination totalPages={5} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/pagination.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L267)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/pagination.tsx)
 
 API contracts
 
@@ -3004,7 +2994,7 @@ import { PasswordInput } from './ui/password-input';
 <PasswordInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/password-input.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L377)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/password-input.tsx)
 
 API contracts
 
@@ -3041,7 +3031,7 @@ import { PhoneInput } from './ui/phone-input';
 <PhoneInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/phone-input.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L386)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/phone-input.tsx)
 
 API contracts
 
@@ -3075,7 +3065,7 @@ import { Popover } from './ui/popover';
 <Popover id="test-popover" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/popover.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L117)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/popover.tsx)
 
 API contracts
 
@@ -3134,7 +3124,7 @@ import { Progress } from './ui/progress';
 <Progress value={64} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/progress.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L48)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/progress.tsx)
 
 API contracts
 
@@ -3198,7 +3188,7 @@ import { PromptInput } from './ui/prompt-input';
 <PromptInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/prompt-input.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L145)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/prompt-input.tsx)
 
 API contracts
 
@@ -3236,7 +3226,7 @@ import { Prose } from './ui/prose';
 <Prose />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/prose.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L94)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/prose.tsx)
 
 API contracts
 
@@ -3274,7 +3264,7 @@ import { RangeSlider } from './ui/range-slider';
 <RangeSlider />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/range-slider.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L319)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/range-slider.tsx)
 
 API contracts
 
@@ -3311,7 +3301,7 @@ import { Rating } from './ui/rating';
 <Rating />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/rating.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L422)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/rating.tsx)
 
 API contracts
 
@@ -3348,7 +3338,7 @@ import { ReasoningBlock } from './ui/reasoning-block';
 <ReasoningBlock />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/reasoning-block.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L111)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/reasoning-block.tsx)
 
 API contracts
 
@@ -3384,7 +3374,7 @@ import { ResizableSplit } from './ui/resizable';
 <ResizableSplit first="Left" second="Right" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/resizable.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L336)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/resizable.tsx)
 
 API contracts
 
@@ -3423,7 +3413,7 @@ import { ScrollArea } from './ui/scroll-area';
 <ScrollArea />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/scroll-area.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L436)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/scroll-area.tsx)
 
 API contracts
 
@@ -3459,7 +3449,7 @@ import { SearchInput } from './ui/search-input';
 <SearchInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/search-input.tsx) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L166) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L343)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/search-input.tsx)
 
 API contracts
 
@@ -3495,7 +3485,7 @@ import { SectionHeader } from './ui/section-header';
 <SectionHeader title="Title" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/section-header.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L287) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L410)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/section-header.tsx)
 
 API contracts
 
@@ -3536,7 +3526,7 @@ import { SegmentedControl } from './ui/segmented-control';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/segmented-control.tsx) · [directory.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/directory.tsx#L175) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L65) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L197)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/segmented-control.tsx)
 
 API contracts
 
@@ -3578,7 +3568,7 @@ import { Select } from './ui/select';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/select.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L132)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/select.tsx)
 
 API contracts
 
@@ -3625,7 +3615,7 @@ import { Separator } from './ui/separator';
 <Separator />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/separator.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L252)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/separator.tsx)
 
 API contracts
 
@@ -3659,7 +3649,7 @@ import { Sheet } from './ui/sheet';
 <Sheet />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/sheet.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L442)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sheet.tsx)
 
 API contracts
 
@@ -3709,7 +3699,7 @@ import { SidebarNav } from './ui/sidebar-nav';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/sidebar-nav.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L262)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sidebar-nav.tsx)
 
 API contracts
 
@@ -3752,7 +3742,7 @@ import { SiteMenu } from './ui/site-menu';
 <SiteMenu id="site-links" links={[{ label: 'Notes', href: '/notes/' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/site-menu.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L411)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/site-menu.tsx)
 
 API contracts
 
@@ -3784,7 +3774,7 @@ import { Slider } from './ui/slider';
 <Slider />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/slider.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L310)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/slider.tsx)
 
 API contracts
 
@@ -3824,7 +3814,7 @@ import { Sparkline } from './ui/sparkline';
 <Sparkline values={[3, 5, 4, 8]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/sparkline.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L226)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sparkline.tsx)
 
 API contracts
 
@@ -3860,7 +3850,7 @@ import { Spinner } from './ui/spinner';
 <Spinner />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/spinner.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L235)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/spinner.tsx)
 
 API contracts
 
@@ -3904,7 +3894,7 @@ import { StatCard } from './ui/stat-card';
 <StatCard label="Count" value={0} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/stat-card.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L128)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/stat-card.tsx)
 
 API contracts
 
@@ -3948,7 +3938,7 @@ import { StatusDot } from './ui/status-dot';
 <StatusDot />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/status-dot.tsx) · [overview.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overview.tsx#L69)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/status-dot.tsx)
 
 API contracts
 
@@ -3994,7 +3984,7 @@ import { Stepper } from './ui/stepper';
 <Stepper steps={[{ id: 'review', title: 'Review' }]} currentStep={0} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/stepper.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L86)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/stepper.tsx)
 
 API contracts
 
@@ -4048,7 +4038,7 @@ import { StickyActionBar } from './ui/sticky-bar';
 <StickyActionBar message="Saved" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/sticky-bar.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L456)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sticky-bar.tsx)
 
 API contracts
 
@@ -4082,7 +4072,7 @@ import { StreamingText } from './ui/streaming-text';
 <StreamingText text="Text" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/streaming-text.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L92)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/streaming-text.tsx)
 
 API contracts
 
@@ -4116,7 +4106,7 @@ import { SuggestionChips } from './ui/suggestion-chips';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/suggestion-chips.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L136)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/suggestion-chips.tsx)
 
 API contracts
 
@@ -4148,7 +4138,7 @@ import { Switch } from './ui/switch';
 <Switch label="Email updates" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/switch.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L222)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/switch.tsx)
 
 API contracts
 
@@ -4183,7 +4173,7 @@ import { Table } from './ui/table';
 <Table />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/table.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L278)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/table.tsx)
 
 API contracts
 
@@ -4219,7 +4209,7 @@ import { Tabs } from './ui/tabs';
 <Tabs items={[{ id: 'summary', label: 'Summary', content: 'Monthly totals' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/tabs.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L254)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tabs.tsx)
 
 API contracts
 
@@ -4260,7 +4250,7 @@ import { TagInput } from './ui/tag-input';
 <TagInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/tag-input.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L160)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tag-input.tsx)
 
 API contracts
 
@@ -4289,7 +4279,7 @@ Install with `npx blokd-ui add theme`. Direct registry dependencies: none. Direc
 
 Exports from `./ui/theme`: `ThemeMode`, `ThemePreset`, `ThemeRadius`, `ThemeDensity`, `ThemeConfig`, `THEME_PRESETS`, `themeState`, `setTheme`, `initTheme`, `positionPopover`, `navigateMenu`.
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/theme.ts)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/theme.ts)
 
 API contracts
 
@@ -4418,7 +4408,7 @@ CSS tokens defined by the shared theme
 - `--blokd-outline`
 - `--blokd-outline-variant`
 
-[Token values by mode, preset and media query](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/theme.css)
+[Token values by mode, preset and media query](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/theme.css)
 
 ## time-picker
 
@@ -4436,7 +4426,7 @@ import { TimePicker } from './ui/time-picker';
 <TimePicker />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/time-picker.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L288)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/time-picker.tsx)
 
 API contracts
 
@@ -4472,7 +4462,7 @@ import { Timeline } from './ui/timeline';
 <Timeline items={[{ id: 'done', title: 'Published', tone: 'success' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/timeline.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L437)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/timeline.tsx)
 
 API contracts
 
@@ -4511,7 +4501,7 @@ import { Toaster } from './ui/toast';
 <Toaster />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/toast.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L647)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/toast.tsx)
 
 API contracts
 
@@ -4561,7 +4551,7 @@ import { Toggle } from './ui/toggle';
 <Toggle />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/toggle.tsx) · [forms.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/forms.tsx#L229)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/toggle.tsx)
 
 API contracts
 
@@ -4619,7 +4609,7 @@ import { TokenUsageBar } from './ui/token-usage';
 <TokenUsageBar inputTokens={0} outputTokens={0} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/token-usage.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L73)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/token-usage.tsx)
 
 API contracts
 
@@ -4655,7 +4645,7 @@ import { ToolCallCard } from './ui/tool-call-card';
 <ToolCallCard toolName="Search" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/tool-call-card.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L118)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tool-call-card.tsx)
 
 API contracts
 
@@ -4695,7 +4685,7 @@ import { Tooltip } from './ui/tooltip';
 <Tooltip content="Details" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/tooltip.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L215) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L139)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tooltip.tsx)
 
 API contracts
 
@@ -4731,7 +4721,7 @@ import { TourCard } from './ui/tour';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/tour.tsx) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L299)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tour.tsx)
 
 API contracts
 
@@ -4783,7 +4773,7 @@ import { TreeView } from './ui/tree-view';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/tree-view.tsx) · [ops.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ops.tsx#L350)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tree-view.tsx)
 
 API contracts
 
@@ -4823,7 +4813,7 @@ import { VisuallyHidden } from './ui/visually-hidden';
 <VisuallyHidden />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/visually-hidden.tsx) · [showcase.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase.tsx#L528) · [overlays.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/overlays.tsx#L295)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/visually-hidden.tsx)
 
 API contracts
 
@@ -4857,7 +4847,7 @@ import { WorkflowGraph } from './ui/workflow-graph';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/ui/workflow-graph.tsx) · [ai.tsx example](https://github.com/fierstdev/blokd-ui/blob/v1.1.0/src/showcase/ai.tsx#L72)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/workflow-graph.tsx)
 
 API contracts
 

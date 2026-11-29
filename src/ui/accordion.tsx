@@ -1,101 +1,156 @@
 import './theme.css';
 import { ChevronDown } from '@lucide/icons';
-import { scope, type View } from '@fierst/blokd';
+import { scope, type Ctx, type View } from '@fierst/blokd';
 import { Icon } from './icon';
 
-const accScope = scope`
-  :scope {
-    display: grid;
-    border: 1px solid var(--blokd-border);
-    border-radius: var(--blokd-radius-lg);
-    background: var(--blokd-surface);
-    overflow: hidden;
-  }
-  details {
-    border-bottom: 1px solid var(--blokd-border);
-  }
-  details:last-child { border-bottom: none; }
-
-  summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.85rem 1.05rem;
-    font-family: var(--blokd-font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--blokd-on-surface);
-    cursor: pointer;
-    user-select: none;
-    transition: background-color var(--blokd-dur-fast) var(--blokd-ease-standard);
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--blokd-surface-muted); }
-  summary:focus-visible { outline: none; box-shadow: inset var(--blokd-focus-ring); }
-
-  .chev {
-    color: var(--blokd-on-surface-muted);
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-    transition: transform var(--blokd-dur-med) var(--blokd-ease-motion);
-  }
-  details[open] .chev { transform: rotate(180deg); }
-
-  .acc-panel {
-    padding: 0 1.05rem 0.95rem;
-    font-size: 0.84rem;
-    color: var(--blokd-on-surface-muted);
-    line-height: 1.55;
-  }
+const styles = scope`
+  [data-slot="accordion-item"] {border-bottom:1px solid var(--blokd-border)}
+  [data-slot="accordion-item"]:last-child {border:0}
+  h3 {display:flex;margin:0}
+  button {display:flex;flex:1;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1rem 0;border:0;border-radius:.375rem;background:transparent;color:var(--blokd-on-surface);font:500 .875rem/1.25rem var(--blokd-font-sans);text-align:start;cursor:pointer}
+  button:hover {text-decoration:underline}
+  button:focus-visible {outline:3px solid var(--blokd-primary-border)}
+  button:disabled {pointer-events:none;opacity:.5}
+  button svg {width:1rem;height:1rem;flex-shrink:0;margin-top:.125rem;color:var(--blokd-on-surface-muted);transition:transform 200ms}
+  button[data-state="open"] svg {transform:rotate(180deg)}
+  .panel {display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 200ms ease-out,visibility 0s linear 200ms}
+  .panel[data-state="open"] {grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+  .clip {overflow:hidden;min-height:0}
+  .body {padding-bottom:1rem;color:var(--blokd-on-surface);font:400 .875rem/1.25rem var(--blokd-font-sans)}
+  @media(prefers-reduced-motion:reduce){.panel,button svg{transition:none}}
 `;
 
 export interface AccordionItem {
   id: string;
   title: string;
   content: View;
+  disabled?: boolean;
   defaultOpen?: boolean;
 }
 
-let accSeq = 0;
-
-/**
- * Native `<details>` Accordion.
- * - `type="single"` (default, or `exclusive={true}`): shares an HTML `name` attribute so
- *   the browser natively auto-closes inactive panels with zero JavaScript state.
- * - `type="multiple"` (or `exclusive={false}`): omits `name` so any or all items can stay
- *   expanded simultaneously.
- */
-export function Accordion({
-  items,
-  type = 'single',
-  exclusive,
-  class: extraClass,
-}: {
+interface Options {
   items: readonly AccordionItem[];
   type?: 'single' | 'multiple';
-  /** Legacy alias for `type === 'single'`. Takes precedence if explicitly passed. */
   exclusive?: boolean;
+  value?: string | readonly string[];
+  defaultValue?: string | readonly string[];
+  collapsible?: boolean;
+  onValueChange?: (value: string | string[]) => void;
+  disabled?: boolean;
+  orientation?: 'vertical' | 'horizontal';
+  dir?: 'ltr' | 'rtl';
   class?: string;
-}) {
-  const isSingle = exclusive !== undefined ? exclusive : type === 'single';
-  const groupName = isSingle ? `blokd-acc-${++accSeq}` : undefined;
+  id?: string;
+}
 
-  return (
-    <div class={[accScope, extraClass].filter(Boolean).join(' ')}>
-      {items.map((item) => (
-        <details key={item.id} name={groupName} open={item.defaultOpen}>
-          <summary>
-            <span>{item.title}</span>
-            <span class="chev" aria-hidden="true">
-              <Icon icon={ChevronDown} size={15} />
-            </span>
-          </summary>
-          <div class="acc-panel">{item.content}</div>
-        </details>
-      ))}
-    </div>
-  );
+let sequence = 0;
+function values(value: Options['value']): readonly string[] {
+  return typeof value === 'string' ? (value ? [value] : []) : (value ?? []);
+}
+
+function navigate(event: KeyboardEvent, horizontal: boolean) {
+  const trigger = event.currentTarget as HTMLButtonElement;
+  const root = trigger.closest('[data-slot="accordion"]')!;
+  const buttons = Array.from(
+    root.querySelectorAll<HTMLButtonElement>('[data-slot="accordion-trigger"]:not(:disabled)'),
+  ).filter((button) => button.closest('[data-slot="accordion"]') === root);
+  const index = buttons.indexOf(trigger);
+  const rtl = getComputedStyle(root).direction === 'rtl';
+  let next;
+  if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = buttons.length - 1;
+  else if (event.key === (horizontal ? (rtl ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown'))
+    next = index + 1;
+  else if (event.key === (horizontal ? (rtl ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp'))
+    next = index - 1;
+  else return;
+  event.preventDefault();
+  buttons[(next + buttons.length) % buttons.length]?.focus();
+}
+
+export function* Accordion(props: Options, ctx: Ctx<Options>) {
+  const prefix = props.id ?? 'blokd-accordion-' + ++sequence;
+  let internal =
+    props.defaultValue === undefined
+      ? props.items.filter((item) => item.defaultOpen).map((item) => item.id)
+      : values(props.defaultValue);
+  for (props of ctx) {
+    const single = props.exclusive ?? props.type !== 'multiple';
+    const orientation = props.orientation ?? 'vertical';
+    const selected = props.value === undefined ? internal : values(props.value);
+    yield (
+      <div
+        class={[styles, props.class].filter(Boolean).join(' ')}
+        id={prefix}
+        dir={props.dir}
+        data-slot="accordion"
+        data-orientation={orientation}
+      >
+        {props.items.map((item) => {
+          const open = single ? selected[0] === item.id : selected.includes(item.id);
+          const locked = single && open && !props.collapsible;
+          const disabled = props.disabled || item.disabled;
+          const state = open ? 'open' : 'closed';
+          const id = prefix + '-' + encodeURIComponent(item.id);
+          function toggle() {
+            if (disabled || locked) return;
+            const next = single
+              ? open
+                ? []
+                : [item.id]
+              : open
+                ? selected.filter((value) => value !== item.id)
+                : [...selected, item.id];
+            if (props.value === undefined) internal = next;
+            props.onValueChange?.(single ? (next[0] ?? '') : next);
+          }
+          return (
+            <div
+              key={item.id}
+              data-slot="accordion-item"
+              data-state={state}
+              data-orientation={orientation}
+              data-disabled={disabled ? '' : undefined}
+            >
+              <h3>
+                <button
+                  type="button"
+                  data-slot="accordion-trigger"
+                  data-state={state}
+                  data-orientation={orientation}
+                  id={id + '-trigger'}
+                  aria-controls={id + '-panel'}
+                  aria-expanded={open}
+                  aria-disabled={locked || undefined}
+                  disabled={disabled}
+                  onClick={toggle}
+                  onKeyDown={(event: KeyboardEvent) =>
+                    navigate(event, orientation === 'horizontal')
+                  }
+                >
+                  {item.title}
+                  <Icon icon={ChevronDown} size={16} />
+                </button>
+              </h3>
+              <div
+                class="panel"
+                data-slot="accordion-content"
+                role="region"
+                data-state={state}
+                data-orientation={orientation}
+                id={id + '-panel'}
+                aria-labelledby={id + '-trigger'}
+                inert={!open}
+                aria-hidden={!open}
+              >
+                <div class="clip">
+                  <div class="body">{item.content}</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
 }

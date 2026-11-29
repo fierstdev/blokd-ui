@@ -1,14 +1,17 @@
 import { defineConfig } from '@playwright/test';
 
+const port = Number(process.env.BLOKD_TEST_PORT ?? 4187);
+const baseURL = 'http://127.0.0.1:' + port;
+
 export default defineConfig({
   testDir: './tests/browser',
-  use: { baseURL: 'http://127.0.0.1:4187', reducedMotion: 'reduce' },
+  use: { baseURL, reducedMotion: 'reduce' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 900 } } },
     { name: 'mobile-dark', use: { viewport: { width: 390, height: 844 }, colorScheme: 'dark' } },
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4187 --strictPort',
-    url: 'http://127.0.0.1:4187',
+    command: 'npm run preview -- --host 127.0.0.1 --port ' + port + ' --strictPort',
+    url: baseURL,
   },
 });

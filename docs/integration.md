@@ -2,15 +2,15 @@
 
 ## Install, inspect and update owned files
 
-| Command or option                          | Behavior                                                                                                                 |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `npx blokd-ui list`             | List component slugs and descriptions.                                                               |
-| `npx blokd-ui init`             | Install the shared theme controller, CSS and Lucide icon helper.                                                         |
-| `npx blokd-ui add dialog toast` | Resolve both items and their transitive registry dependencies once, then copy their files. You can use add without init. |
-| `--dir src/controls`                       | Change the destination from `src/ui`. Use the same directory for related items so sibling imports resolve.               |
-| `--registry ./public/r`                    | Read index.json and item manifests from a local directory. The default registry ships in the npm package.                |
-| `--registry https://ui.blokd.dev/r`        | Read manifests from an HTTP(S) base URL.                                                                                 |
-| `--force`                                  | Replace existing target files, including resolved dependencies. Without this flag existing files are skipped.            |
+| Command or option                   | Behavior                                                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npx blokd-ui list`                 | List component slugs and descriptions.                                                                                   |
+| `npx blokd-ui init`                 | Install the shared theme controller, CSS and Lucide icon helper.                                                         |
+| `npx blokd-ui add dialog toast`     | Resolve both items and their transitive registry dependencies once, then copy their files. You can use add without init. |
+| `--dir src/controls`                | Change the destination from `src/ui`. Use the same directory for related items so sibling imports resolve.               |
+| `--registry ./public/r`             | Read index.json and item manifests from a local directory. The default registry ships in the npm package.                |
+| `--registry https://ui.blokd.dev/r` | Read manifests from an HTTP(S) base URL.                                                                                 |
+| `--force`                           | Replace existing target files, including resolved dependencies. Without this flag existing files are skipped.            |
 
 Run the npm dependency command printed by the installer. Registry dependencies are other source items, while package dependencies such as `@lucide/icons` belong in the consuming project. Use a versioned invocation such as `npx blokd-ui@1.1.0 add dialog` for reproducible installs from the bundled registry. To update edited components, install the new version into a separate directory, compare the files and merge the changes you want. Include theme and icon dependencies in that comparison.
 
