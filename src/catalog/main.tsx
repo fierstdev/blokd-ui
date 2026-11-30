@@ -1,6 +1,8 @@
 import { render, type View } from '@fierst/blokd';
-import { ExampleViewer } from '../ui/example-viewer';
+import { ExampleViewer } from '../ui/component/example-viewer';
 import './catalog.css';
+import { initTheme } from '../ui/theme';
+import { CatalogTheme } from './theme-controls';
 
 const modules = import.meta.glob<{ Demo: () => View }>('./examples/*.tsx', { eager: true });
 const sources = import.meta.glob<string>('./examples/*.tsx', {
@@ -11,11 +13,13 @@ const sources = import.meta.glob<string>('./examples/*.tsx', {
 const components = Object.entries(modules)
   .map(([path, { Demo }]) => {
     const slug = path.split('/').pop()!.replace('.tsx', '');
+    const primitive = slug.endsWith('-primitive');
     const title = slug
+      .replace(/-primitive$/, '')
       .split('-')
       .map((word) => word[0].toUpperCase() + word.slice(1))
       .join(' ');
-    return { slug, title, Demo, source: sources[path] };
+    return { slug, title, primitive, Demo, source: sources[path] };
   })
   .sort((left, right) => left.title.localeCompare(right.title));
 
@@ -30,35 +34,41 @@ render(
     </a>
     <header class="catalog-header">
       <a href="./">Blokd UI</a>
-      <span>Component library</span>
+      <span>Component registry</span>
     </header>
     <div class="catalog-layout">
-      <nav aria-label="Components">
-        <h2>Components</h2>
-        {components.map((component) => (
-          <a
-            key={component.slug}
-            href={'?component=' + component.slug}
-            aria-current={component === selected ? 'page' : undefined}
-          >
-            {component.title}
-          </a>
+      <aside>
+        {['Components', 'Primitives'].map((group) => (
+          <nav aria-label={group}>
+            <h2>{group}</h2>
+            {components
+              .filter((item) => item.primitive === (group === 'Primitives'))
+              .map((component) => (
+                <a
+                  key={component.slug}
+                  href={'?component=' + component.slug}
+                  aria-current={component === selected ? 'page' : undefined}
+                >
+                  {component.title}
+                </a>
+              ))}
+          </nav>
         ))}
-      </nav>
+        <CatalogTheme />
+      </aside>
       <main id="preview">
         <h1>{selected.title}</h1>
-        {selected.slug === 'example-viewer' ? (
-          <Demo />
-        ) : (
-          <ExampleViewer
-            title={selected.title + ' preview'}
-            files={[{ filename: selected.slug + '.tsx', code: selected.source }]}
-          >
-            <div class="specimen">
-              <Demo />
-            </div>
-          </ExampleViewer>
-        )}
+        <p class="install">
+          <code>npx blokd-ui add {selected.slug}</code>
+        </p>
+        <ExampleViewer
+          title={selected.title + ' preview'}
+          files={[{ filename: selected.slug + '.tsx', code: selected.source }]}
+        >
+          <div class="specimen">
+            <Demo />
+          </div>
+        </ExampleViewer>
         {selected.slug === 'example-block' && (
           <p>
             <a href="/downloads/example-block.js" download="example-block.js">
@@ -71,3 +81,8 @@ render(
   </>,
   document.getElementById('app')!,
 );
+const initial = initTheme(
+  { mode: 'light', customHue: 219, customChroma: 0 },
+  document.querySelector<HTMLElement>('#preview .specimen')!,
+);
+document.documentElement.dataset.blokdMode = initial.mode;

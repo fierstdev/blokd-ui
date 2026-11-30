@@ -15,7 +15,7 @@ In `src/main.tsx`, mount a button into the starter page's `#app` element.
 
 ```tsx
 import { render } from '@fierst/blokd';
-import { Button } from './ui/button';
+import { Button } from './ui/component/button';
 import { initTheme, setTheme } from './ui/theme';
 
 initTheme();
@@ -27,12 +27,12 @@ render(
 );
 ```
 
-Run your project's development server (`npm run dev` in the starter). Components import the shared stylesheet automatically. Import `./ui/theme.css` yourself on pages that use only the tokens or controller.
+Run your project's development server (`npm run dev` in the starter). The CLI places styled components in `src/ui/component/` and their required primitives in `src/ui/primitive/`. For example, adding `label` installs both layers. Use `label-primitive` to install the unstyled primitive on its own. Components import the shared stylesheet automatically. Import `./ui/theme.css` yourself on pages that use only the tokens or controller.
 
 ## Documentation
 
 - [Component and API reference](docs/components.md) lists every registry item, companion export, prop type, callback, dependency and source file.
-- [Theme cookbook](docs/themes.md) covers presets, light/dark/system switching, saved preferences, custom palettes and accessible styling.
+- [Theme cookbook](docs/themes.md) covers presets, light/dark/system switching, saved preferences, custom palettes and accessible styling. See the [component color authoring standard](docs/themes.md#component-authoring-standard) when editing registry items.
 - [Integration guide](docs/integration.md) covers CLI flags, code-owned updates, programmatic installation, state, forms, overlays, charts, AI workflows and all eight generator flows.
 - [Design guide](DESIGN.md) describes the visual system.
 - [Single-file reference for language models](llms.txt) combines the guides and API contracts in one text file. The showcase build serves it at `/llms.txt`.

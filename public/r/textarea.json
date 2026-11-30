@@ -1,0 +1,18 @@
+{
+  "name": "textarea",
+  "type": "ui:component",
+  "title": "Textarea",
+  "description": "Native multiline text field with content sizing and focus, invalid and disabled states.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/textarea.tsx",
+      "target": "src/ui/component/textarea.tsx",
+      "sha256": "72ce8ea99f64d9d4e2c1471f5a5c19216023110e7764414319bd8d7f63c52e7f",
+      "content": "import '../theme.css';\nimport { scope } from '@fierst/blokd';\n\nconst field = scope`\n  :scope { box-sizing:border-box; border:1px solid var(--blokd-input-border); border-radius:var(--blokd-radius-control); background:transparent; color:var(--blokd-on-surface); font:inherit; box-shadow:var(--blokd-shadow-xs); display:block; width:100%; min-height:4rem; padding:.5rem .75rem; field-sizing:content; resize:vertical; font-size:1rem; line-height:1.5; }\n  :scope:focus-visible { outline:2px solid var(--blokd-focus-color); outline-offset:1px; }\n  :scope::placeholder { color:var(--blokd-on-surface-muted); }\n  :scope:disabled { opacity:.5; cursor:not-allowed; }\n  :scope[aria-invalid=\"true\"] { border-color:var(--blokd-danger); }\n  @media (min-width:768px) { :scope { font-size:.875rem; } }\n`;\nexport function Textarea({\n  class: extraClass,\n  ...attributes\n}: {\n  class?: string;\n  [key: string]: unknown;\n}) {\n  return (\n    <textarea\n      {...attributes}\n      data-slot=\"textarea\"\n      class={[field, extraClass].filter(Boolean).join(' ')}\n    />\n  );\n}\n"
+    }
+  ]
+}

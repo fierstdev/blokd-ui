@@ -12,6 +12,7 @@ export interface ThemeConfig {
   radius: ThemeRadius;
   density: ThemeDensity;
   customHue?: number;
+  customChroma?: number;
 }
 
 export const THEME_PRESETS: readonly {
@@ -35,30 +36,33 @@ export const themeState = signal<ThemeConfig>({
   density: 'comfortable',
 });
 
-function applyToRoot(cfg: ThemeConfig) {
+function applyTheme(cfg: ThemeConfig, target?: HTMLElement) {
   if (typeof document === 'undefined') return;
-  const el = document.documentElement;
+  const el = target ?? document.documentElement;
+  if (target) el.setAttribute('data-blokd-theme', '');
+  el.toggleAttribute(
+    'data-blokd-custom-seed',
+    cfg.customHue !== undefined || cfg.customChroma !== undefined,
+  );
   el.dataset.blokdMode = cfg.mode;
   el.dataset.blokdPreset = cfg.preset;
   el.dataset.blokdRadius = cfg.radius;
   el.dataset.blokdDensity = cfg.density;
   if (cfg.customHue !== undefined) {
     el.style.setProperty('--blokd-seed-hue', String(cfg.customHue));
-    if (cfg.preset === 'zinc') {
-      el.style.setProperty('--blokd-seed-chroma', '0.20');
-    } else {
-      el.style.removeProperty('--blokd-seed-chroma');
-    }
   } else {
     el.style.removeProperty('--blokd-seed-hue');
-    el.style.removeProperty('--blokd-seed-chroma');
   }
+  const chroma =
+    cfg.customChroma ?? (cfg.customHue !== undefined && cfg.preset === 'zinc' ? 0.2 : undefined);
+  if (chroma === undefined) el.style.removeProperty('--blokd-seed-chroma');
+  else el.style.setProperty('--blokd-seed-chroma', String(chroma));
 }
 
-export function setTheme(patch: Partial<ThemeConfig>, persist = true): void {
+export function setTheme(patch: Partial<ThemeConfig>, persist = true, target?: HTMLElement): void {
   const next: ThemeConfig = { ...themeState.peek(), ...patch };
   themeState.set(next);
-  applyToRoot(next);
+  applyTheme(next, target);
   if (persist && typeof window !== 'undefined') {
     try {
       window.localStorage.setItem('blokd-ui-theme', JSON.stringify(next));
@@ -66,7 +70,7 @@ export function setTheme(patch: Partial<ThemeConfig>, persist = true): void {
   }
 }
 
-export function initTheme(defaults: Partial<ThemeConfig> = {}): ThemeConfig {
+export function initTheme(defaults: Partial<ThemeConfig> = {}, target?: HTMLElement): ThemeConfig {
   let saved: Partial<ThemeConfig> = {};
   if (typeof window !== 'undefined') {
     try {
@@ -76,7 +80,7 @@ export function initTheme(defaults: Partial<ThemeConfig> = {}): ThemeConfig {
   }
   const merged: ThemeConfig = { ...themeState.peek(), ...defaults, ...saved };
   themeState.set(merged);
-  applyToRoot(merged);
+  applyTheme(merged, target);
   return merged;
 }
 

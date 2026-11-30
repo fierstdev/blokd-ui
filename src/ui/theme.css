@@ -15,10 +15,10 @@
  *      16px mobile form inputs, and safe-area insets.
  * ============================================================================= */
 
-@layer blokd.tokens, blokd.base, blokd.components;
+@layer blokd.tokens, blokd.contrast, blokd.base, blokd.components;
 
 @layer blokd.tokens {
-  :root {
+  :is(:root, [data-blokd-theme]) {
     color-scheme: light dark;
 
     /* -------------------------------------------------------------------------
@@ -26,7 +26,9 @@
      * ------------------------------------------------------------------------- */
     --blokd-seed-hue: 255; /* Default: Blue/Indigo (255); switch to `zinc` for monochrome */
     --blokd-seed-chroma: 0.2;
-    --blokd-neutral-tint: 0.004; /* Ultra-subtle tint on neutrals so grays stay clean & calm */
+    --blokd-neutral-tint: clamp(0, calc(var(--blokd-seed-chroma) * 0.05), 0.012);
+    --blokd-ink-tint: calc(var(--blokd-neutral-tint) * 0.4);
+    --blokd-edge-tint: calc(var(--blokd-neutral-tint) * 1.5);
     --blokd-density: 1;
 
     /* Typography — proven modern UI proportions */
@@ -106,6 +108,10 @@
     --blokd-on-danger: #ffffff;
     --blokd-danger-subtle: #fef2f2;
     --blokd-on-danger-subtle: #991b1b;
+    --blokd-danger-text: #e7000b;
+    --blokd-danger-action-surface: #fde6e7;
+    --blokd-on-danger-action-surface: #d7000a;
+    --blokd-menu-surface: var(--blokd-surface);
     --blokd-danger-border: #fecaca;
 
     /* Crisp Layered Shadows (Tailwind-style restrained depth) */
@@ -113,7 +119,21 @@
     --blokd-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
     --blokd-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
     --blokd-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
-    --blokd-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.22);
+
+    --blokd-focus-color: var(--blokd-on-surface-muted);
+    --blokd-focus-ring: 0 0 0 2px var(--blokd-focus-color);
+    @supports (color: color-mix(in oklab, black, white)) {
+      --blokd-focus-color: color-mix(
+        in oklab,
+        var(--blokd-on-surface-muted) 80%,
+        var(--blokd-primary)
+      );
+    }
+
+    --blokd-scrim: rgb(0 0 0 / 50%);
+    --blokd-invalid-focus-ring: 0 0 0 3px color-mix(in srgb, var(--blokd-danger) 24%, transparent);
+    --blokd-on-primary-hover: var(--blokd-on-primary);
+    --blokd-on-danger-hover: var(--blokd-on-danger);
 
     /* Backward-compatible semantic aliases */
     --blokd-primary-container: var(--blokd-primary-subtle);
@@ -127,9 +147,9 @@
 
   /* Progressive OKLCH Seed Engine — Light Mode */
   @supports (color: oklch(0.55 0.2 255)) {
-    :root {
-      --blokd-primary: oklch(0.54 var(--blokd-seed-chroma) var(--blokd-seed-hue));
-      --blokd-primary-hover: oklch(0.48 var(--blokd-seed-chroma) var(--blokd-seed-hue));
+    :is(:root, [data-blokd-theme]) {
+      --blokd-primary: oklch(0.48 var(--blokd-seed-chroma) var(--blokd-seed-hue));
+      --blokd-primary-hover: oklch(0.43 var(--blokd-seed-chroma) var(--blokd-seed-hue));
       --blokd-on-primary: oklch(0.99 0.002 var(--blokd-seed-hue));
       --blokd-primary-subtle: oklch(
         0.96 calc(var(--blokd-seed-chroma) * 0.16) var(--blokd-seed-hue)
@@ -142,21 +162,19 @@
       );
 
       --blokd-bg: oklch(0.985 var(--blokd-neutral-tint) var(--blokd-seed-hue));
-      --blokd-surface: oklch(1 0 0);
+      --blokd-surface: oklch(0.99 var(--blokd-neutral-tint) var(--blokd-seed-hue));
       --blokd-surface-muted: oklch(0.962 var(--blokd-neutral-tint) var(--blokd-seed-hue));
       --blokd-surface-accent: oklch(0.925 var(--blokd-neutral-tint) var(--blokd-seed-hue));
-      --blokd-on-surface: oklch(0.145 0.005 var(--blokd-seed-hue));
-      --blokd-on-surface-muted: oklch(0.44 0.008 var(--blokd-seed-hue));
-      --blokd-on-surface-subtle: oklch(0.55 0.008 var(--blokd-seed-hue));
-      --blokd-border: oklch(0.9 0.005 var(--blokd-seed-hue));
-      --blokd-border-strong: oklch(0.82 0.007 var(--blokd-seed-hue));
-      --blokd-input-border: oklch(0.85 0.006 var(--blokd-seed-hue));
-
-      --blokd-focus-ring: 0 0 0 3px color-mix(in oklch, var(--blokd-primary) 24%, transparent);
+      --blokd-on-surface: oklch(0.145 var(--blokd-ink-tint) var(--blokd-seed-hue));
+      --blokd-on-surface-muted: oklch(0.44 var(--blokd-ink-tint) var(--blokd-seed-hue));
+      --blokd-on-surface-subtle: oklch(0.55 var(--blokd-ink-tint) var(--blokd-seed-hue));
+      --blokd-border: oklch(0.9 var(--blokd-edge-tint) var(--blokd-seed-hue));
+      --blokd-border-strong: oklch(0.82 var(--blokd-edge-tint) var(--blokd-seed-hue));
+      --blokd-input-border: oklch(0.85 var(--blokd-edge-tint) var(--blokd-seed-hue));
     }
 
     /* Monochrome `zinc` seed (classic crisp shadcn neutral contrast) */
-    :root[data-blokd-preset='zinc'] {
+    :is(:root, [data-blokd-theme])[data-blokd-preset='zinc']:not([data-blokd-custom-seed]) {
       --blokd-primary: oklch(0.205 0.006 285);
       --blokd-primary-hover: oklch(0.28 0.006 285);
       --blokd-on-primary: oklch(0.985 0 0);
@@ -167,10 +185,10 @@
   }
 
   /* Dark Mode Semantic Roles */
-  :root[data-blokd-mode='light'] {
+  :is(:root, [data-blokd-theme])[data-blokd-mode='light'] {
     color-scheme: light;
   }
-  :root[data-blokd-mode='dark'] {
+  :is(:root, [data-blokd-theme])[data-blokd-mode='dark'] {
     color-scheme: dark;
     --blokd-primary: #3b82f6;
     --blokd-primary-hover: #60a5fa;
@@ -209,24 +227,27 @@
     --blokd-on-danger: #09090b;
     --blokd-danger-subtle: #2f0d0d;
     --blokd-on-danger-subtle: #fecaca;
+    --blokd-danger-text: #ff6467;
+    --blokd-danger-action-surface: #452627;
+    --blokd-on-danger-action-surface: var(--blokd-danger-text);
+    --blokd-menu-surface: var(--blokd-surface-muted);
     --blokd-danger-border: #7f1d1d;
 
     --blokd-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
     --blokd-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.35);
     --blokd-shadow-md: 0 6px 14px -2px rgba(0, 0, 0, 0.55), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
     --blokd-shadow-lg: 0 20px 44px -8px rgba(0, 0, 0, 0.72), 0 8px 16px -6px rgba(0, 0, 0, 0.5);
-    --blokd-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.32);
   }
 
   @supports (color: oklch(0.65 0.19 255)) {
-    :root[data-blokd-mode='dark'] {
-      --blokd-primary: oklch(0.65 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue));
+    :is(:root, [data-blokd-theme])[data-blokd-mode='dark'] {
+      --blokd-primary: oklch(0.73 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue));
       --blokd-primary-hover: oklch(
-        0.71 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue)
+        0.78 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue)
       );
       --blokd-on-primary: oklch(0.12 0.002 var(--blokd-seed-hue));
       --blokd-primary-subtle: oklch(
-        0.24 calc(var(--blokd-seed-chroma) * 0.38) var(--blokd-seed-hue)
+        0.24 calc(var(--blokd-seed-chroma) * 0.16) var(--blokd-seed-hue)
       );
       --blokd-on-primary-subtle: oklch(
         0.88 calc(var(--blokd-seed-chroma) * 0.34) var(--blokd-seed-hue)
@@ -239,17 +260,17 @@
       --blokd-surface: oklch(0.165 var(--blokd-neutral-tint) var(--blokd-seed-hue));
       --blokd-surface-muted: oklch(0.205 var(--blokd-neutral-tint) var(--blokd-seed-hue));
       --blokd-surface-accent: oklch(0.255 var(--blokd-neutral-tint) var(--blokd-seed-hue));
-      --blokd-on-surface: oklch(0.975 0.003 var(--blokd-seed-hue));
-      --blokd-on-surface-muted: oklch(0.7 0.008 var(--blokd-seed-hue));
-      --blokd-on-surface-subtle: oklch(0.66 0.008 var(--blokd-seed-hue));
-      --blokd-border: oklch(0.265 0.006 var(--blokd-seed-hue));
-      --blokd-border-strong: oklch(0.36 0.008 var(--blokd-seed-hue));
-      --blokd-input-border: oklch(0.3 0.008 var(--blokd-seed-hue));
-
-      --blokd-focus-ring: 0 0 0 3px color-mix(in oklch, var(--blokd-primary) 32%, transparent);
+      --blokd-on-surface: oklch(0.975 var(--blokd-ink-tint) var(--blokd-seed-hue));
+      --blokd-on-surface-muted: oklch(0.7 var(--blokd-ink-tint) var(--blokd-seed-hue));
+      --blokd-on-surface-subtle: oklch(0.66 var(--blokd-ink-tint) var(--blokd-seed-hue));
+      --blokd-border: oklch(0.265 var(--blokd-edge-tint) var(--blokd-seed-hue));
+      --blokd-border-strong: oklch(0.36 var(--blokd-edge-tint) var(--blokd-seed-hue));
+      --blokd-input-border: oklch(0.3 var(--blokd-edge-tint) var(--blokd-seed-hue));
     }
 
-    :root[data-blokd-mode='dark'][data-blokd-preset='zinc'] {
+    :is(:root, [data-blokd-theme])[data-blokd-mode='dark'][data-blokd-preset='zinc']:not(
+        [data-blokd-custom-seed]
+      ) {
       --blokd-primary: oklch(0.97 0.002 285);
       --blokd-primary-hover: oklch(0.89 0.004 285);
       --blokd-on-primary: oklch(0.145 0.005 285);
@@ -260,7 +281,7 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-blokd-mode='light']) {
+    :is(:root, [data-blokd-theme]):not([data-blokd-mode='light']) {
       color-scheme: dark;
       --blokd-primary: #3b82f6;
       --blokd-primary-hover: #60a5fa;
@@ -293,6 +314,10 @@
       --blokd-on-danger: #09090b;
       --blokd-danger-subtle: #2f0d0d;
       --blokd-on-danger-subtle: #fecaca;
+      --blokd-danger-text: #ff6467;
+      --blokd-danger-action-surface: #452627;
+      --blokd-on-danger-action-surface: var(--blokd-danger-text);
+      --blokd-menu-surface: var(--blokd-surface-muted);
       --blokd-danger-border: #7f1d1d;
       --blokd-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
       --blokd-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.35);
@@ -300,14 +325,14 @@
       --blokd-shadow-lg: 0 20px 44px -8px rgba(0, 0, 0, 0.72), 0 8px 16px -6px rgba(0, 0, 0, 0.5);
     }
     @supports (color: oklch(0.65 0.19 255)) {
-      :root:not([data-blokd-mode='light']) {
-        --blokd-primary: oklch(0.65 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue));
+      :is(:root, [data-blokd-theme]):not([data-blokd-mode='light']) {
+        --blokd-primary: oklch(0.73 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue));
         --blokd-primary-hover: oklch(
-          0.71 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue)
+          0.78 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue)
         );
         --blokd-on-primary: oklch(0.12 0.002 var(--blokd-seed-hue));
         --blokd-primary-subtle: oklch(
-          0.24 calc(var(--blokd-seed-chroma) * 0.38) var(--blokd-seed-hue)
+          0.24 calc(var(--blokd-seed-chroma) * 0.16) var(--blokd-seed-hue)
         );
         --blokd-on-primary-subtle: oklch(
           0.88 calc(var(--blokd-seed-chroma) * 0.34) var(--blokd-seed-hue)
@@ -319,15 +344,16 @@
         --blokd-surface: oklch(0.165 var(--blokd-neutral-tint) var(--blokd-seed-hue));
         --blokd-surface-muted: oklch(0.205 var(--blokd-neutral-tint) var(--blokd-seed-hue));
         --blokd-surface-accent: oklch(0.255 var(--blokd-neutral-tint) var(--blokd-seed-hue));
-        --blokd-on-surface: oklch(0.975 0.003 var(--blokd-seed-hue));
-        --blokd-on-surface-muted: oklch(0.7 0.008 var(--blokd-seed-hue));
-        --blokd-on-surface-subtle: oklch(0.66 0.008 var(--blokd-seed-hue));
-        --blokd-border: oklch(0.265 0.006 var(--blokd-seed-hue));
-        --blokd-border-strong: oklch(0.36 0.008 var(--blokd-seed-hue));
-        --blokd-input-border: oklch(0.3 0.008 var(--blokd-seed-hue));
-        --blokd-focus-ring: 0 0 0 3px color-mix(in oklch, var(--blokd-primary) 32%, transparent);
+        --blokd-on-surface: oklch(0.975 var(--blokd-ink-tint) var(--blokd-seed-hue));
+        --blokd-on-surface-muted: oklch(0.7 var(--blokd-ink-tint) var(--blokd-seed-hue));
+        --blokd-on-surface-subtle: oklch(0.66 var(--blokd-ink-tint) var(--blokd-seed-hue));
+        --blokd-border: oklch(0.265 var(--blokd-edge-tint) var(--blokd-seed-hue));
+        --blokd-border-strong: oklch(0.36 var(--blokd-edge-tint) var(--blokd-seed-hue));
+        --blokd-input-border: oklch(0.3 var(--blokd-edge-tint) var(--blokd-seed-hue));
       }
-      :root:not([data-blokd-mode='light'])[data-blokd-preset='zinc'] {
+      :is(:root, [data-blokd-theme]):not([data-blokd-mode='light'])[data-blokd-preset='zinc']:not(
+          [data-blokd-custom-seed]
+        ) {
         --blokd-primary: oklch(0.97 0.002 285);
         --blokd-primary-hover: oklch(0.89 0.004 285);
         --blokd-on-primary: oklch(0.145 0.005 285);
@@ -339,34 +365,33 @@
   }
 
   /* Built-In Curated OKLCH Seed Presets */
-  :root[data-blokd-preset='zinc'] {
+  :is(:root, [data-blokd-theme])[data-blokd-preset='zinc'] {
     --blokd-seed-hue: 285;
     --blokd-seed-chroma: 0.006;
-    --blokd-neutral-tint: 0.002;
   }
-  :root[data-blokd-preset='blue'] {
+  :is(:root, [data-blokd-theme])[data-blokd-preset='blue'] {
     --blokd-seed-hue: 255;
     --blokd-seed-chroma: 0.2;
   }
-  :root[data-blokd-preset='emerald'] {
+  :is(:root, [data-blokd-theme])[data-blokd-preset='emerald'] {
     --blokd-seed-hue: 158;
     --blokd-seed-chroma: 0.16;
   }
-  :root[data-blokd-preset='violet'] {
+  :is(:root, [data-blokd-theme])[data-blokd-preset='violet'] {
     --blokd-seed-hue: 285;
     --blokd-seed-chroma: 0.2;
   }
-  :root[data-blokd-preset='rose'] {
+  :is(:root, [data-blokd-theme])[data-blokd-preset='rose'] {
     --blokd-seed-hue: 16;
     --blokd-seed-chroma: 0.2;
   }
-  :root[data-blokd-preset='amber'] {
+  :is(:root, [data-blokd-theme])[data-blokd-preset='amber'] {
     --blokd-seed-hue: 55;
     --blokd-seed-chroma: 0.18;
   }
 
   /* Sensible Radius Scale Presets (familiar `none` / `sm` / `md` / `lg`) */
-  :root[data-blokd-radius='none'] {
+  :is(:root, [data-blokd-theme])[data-blokd-radius='none'] {
     --blokd-radius-xs: 0px;
     --blokd-radius-sm: 0px;
     --blokd-radius-md: 0px;
@@ -375,7 +400,7 @@
     --blokd-radius-control: 0px;
     --blokd-radius-badge: 2px;
   }
-  :root[data-blokd-radius='sm'] {
+  :is(:root, [data-blokd-theme])[data-blokd-radius='sm'] {
     --blokd-radius-xs: 3px;
     --blokd-radius-sm: 4px;
     --blokd-radius-md: 6px;
@@ -384,7 +409,7 @@
     --blokd-radius-control: 6px;
     --blokd-radius-badge: 6px;
   }
-  :root[data-blokd-radius='md'] {
+  :is(:root, [data-blokd-theme])[data-blokd-radius='md'] {
     --blokd-radius-xs: 4px;
     --blokd-radius-sm: 6px;
     --blokd-radius-md: 8px;
@@ -393,7 +418,7 @@
     --blokd-radius-control: 8px;
     --blokd-radius-badge: 9999px;
   }
-  :root[data-blokd-radius='lg'] {
+  :is(:root, [data-blokd-theme])[data-blokd-radius='lg'] {
     --blokd-radius-xs: 6px;
     --blokd-radius-sm: 8px;
     --blokd-radius-md: 12px;
@@ -404,16 +429,16 @@
   }
 
   /* Density Presets */
-  :root[data-blokd-density='compact'] {
+  :is(:root, [data-blokd-theme])[data-blokd-density='compact'] {
     --blokd-density: 0.9;
   }
-  :root[data-blokd-density='comfortable'] {
+  :is(:root, [data-blokd-theme])[data-blokd-density='comfortable'] {
     --blokd-density: 1;
   }
 
   /* Mobile Touch Ergonomics: enforce >= 44px comfortable tap targets on coarse pointers */
   @media (pointer: coarse) {
-    :root {
+    :is(:root, [data-blokd-theme]) {
       --blokd-control-sm: 38px;
       --blokd-control-md: 44px;
       --blokd-control-lg: 48px;
@@ -422,17 +447,28 @@
 
   /* Automatic Accessibility Adaptation */
   @media (prefers-contrast: more) {
-    :root {
+    :is(:root, [data-blokd-theme]) {
       --blokd-border: var(--blokd-border-strong);
       --blokd-input-border: var(--blokd-on-surface-muted);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :root {
+    :is(:root, [data-blokd-theme]) {
       --blokd-dur-fast: 1ms;
       --blokd-dur-med: 1ms;
       --blokd-dur-slow: 1ms;
+    }
+  }
+}
+
+@layer blokd.contrast {
+  @supports (color: contrast-color(white)) {
+    :is(:root, [data-blokd-theme]) {
+      --blokd-on-primary: contrast-color(var(--blokd-primary));
+      --blokd-on-primary-hover: contrast-color(var(--blokd-primary-hover));
+      --blokd-on-danger: contrast-color(var(--blokd-danger));
+      --blokd-on-danger-hover: contrast-color(var(--blokd-danger-hover));
     }
   }
 }

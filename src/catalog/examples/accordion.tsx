@@ -1,4 +1,4 @@
-import { Accordion } from '../../ui/accordion';
+import { Accordion } from '../../ui/component/accordion';
 
 export function Demo() {
   return (

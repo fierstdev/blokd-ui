@@ -22,4 +22,4 @@
 
 - Beyond complete SaaS layout, form, overlay, and chart coverage, Blokd UI ships 10 dedicated AI & Human-in-the-Loop primitives (`ChatMessage`, `PromptInput`, `StreamingText`, `ReasoningBlock`, `ToolCallCard`, `ApprovalCard`, `CitationBadge`, `SuggestionChips`, `TokenUsageBar`, `WorkflowGraph`) plus `DiffViewer` and `Timeline`—making `@fierst/flow` apps feel native out of the box.
 
-See [the theme cookbook](docs/themes.md) for working examples and [the API reference](docs/components.md#theme) for the exact tokens and controller contracts.
+See [the theme cookbook](docs/themes.md) for working examples and [the API reference](docs/components.md#theme) for the exact tokens and controller contracts. See the [component color authoring standard](docs/themes.md#component-authoring-standard) when editing registry items.

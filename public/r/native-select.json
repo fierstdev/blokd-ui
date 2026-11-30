@@ -1,0 +1,21 @@
+{
+  "name": "native-select",
+  "type": "ui:component",
+  "title": "Native Select",
+  "description": "Native form select with option groups and a decorative Lucide chevron.",
+  "dependencies": [
+    "@lucide/icons"
+  ],
+  "registryDependencies": [
+    "theme",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/native-select.tsx",
+      "target": "src/ui/component/native-select.tsx",
+      "sha256": "7706a2fa50ff79192e56bc0443895ac994566877119451082a0da9c50ff24640",
+      "content": "import '../theme.css';\nimport { scope, type View } from '@fierst/blokd';\nimport { ChevronDown } from '@lucide/icons';\nimport { Icon } from './icon';\n\nconst picker = scope`\n  :scope { position:relative; display:inline-flex; width:fit-content; max-width:100%; }\n  select { box-sizing:border-box; border:1px solid var(--blokd-input-border); border-radius:var(--blokd-radius-control); background:transparent; color:var(--blokd-on-surface); font:inherit; box-shadow:var(--blokd-shadow-xs); appearance:none; width:100%; min-width:0; height:2.25rem; padding:0 2.25rem 0 .75rem; font-size:.875rem; }\n  select[data-size=\"sm\"] {height:2rem;}\n  select:focus-visible { outline:2px solid var(--blokd-focus-color); outline-offset:1px; }\n  :scope:has(select:disabled) { opacity:.5; }\n  select:disabled { cursor:not-allowed; }\n  svg { position:absolute; right:.75rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--blokd-on-surface-muted); }\n  option, optgroup { background:Canvas; color:CanvasText; }\n`;\ninterface SelectAttributes {\n  children?: View;\n  class?: string;\n  [key: string]: unknown;\n}\nexport function NativeSelect({\n  size = 'default',\n  children,\n  ...attributes\n}: SelectAttributes & { size?: 'sm' | 'default' }) {\n  return (\n    <div class={picker} data-slot=\"native-select-wrapper\">\n      <select {...attributes} data-slot=\"native-select\" data-size={size}>\n        {children}\n      </select>\n      <Icon icon={ChevronDown} size={16} />\n    </div>\n  );\n}\nexport function NativeSelectOption({ children, ...attributes }: SelectAttributes) {\n  return (\n    <option {...attributes} data-slot=\"native-select-option\">\n      {children}\n    </option>\n  );\n}\nexport function NativeSelectOptGroup({ children, ...attributes }: SelectAttributes) {\n  return (\n    <optgroup {...attributes} data-slot=\"native-select-optgroup\">\n      {children}\n    </optgroup>\n  );\n}\n"
+    }
+  ]
+}

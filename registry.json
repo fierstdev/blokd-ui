@@ -31,8 +31,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/icon.tsx",
-          "target": "src/ui/icon.tsx"
+          "path": "src/ui/component/icon.tsx",
+          "target": "src/ui/component/icon.tsx"
         }
       ]
     },
@@ -44,11 +44,25 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/button.tsx",
-          "target": "src/ui/button.tsx"
+          "path": "src/ui/component/button.tsx",
+          "target": "src/ui/component/button.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
+    },
+    {
+      "name": "button-group",
+      "type": "ui:component",
+      "title": "Button Group",
+      "description": "Join related controls horizontally or vertically with optional separators and text.",
+      "registryDependencies": ["button", "separator"],
+      "files": [
+        {
+          "path": "src/ui/component/button-group.tsx",
+          "target": "src/ui/component/button-group.tsx"
+        }
+      ],
+      "dependencies": []
     },
     {
       "name": "badge",
@@ -58,8 +72,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/badge.tsx",
-          "target": "src/ui/badge.tsx"
+          "path": "src/ui/component/badge.tsx",
+          "target": "src/ui/component/badge.tsx"
         }
       ],
       "dependencies": []
@@ -72,8 +86,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/card.tsx",
-          "target": "src/ui/card.tsx"
+          "path": "src/ui/component/card.tsx",
+          "target": "src/ui/component/card.tsx"
         }
       ],
       "dependencies": []
@@ -83,11 +97,11 @@
       "type": "ui:component",
       "title": "Input & Textarea",
       "description": "Accessible form inputs with bind:value, label, hint, aria-invalid error announcements, and adornments.",
-      "registryDependencies": ["theme"],
+      "registryDependencies": ["theme", "field"],
       "files": [
         {
-          "path": "src/ui/input.tsx",
-          "target": "src/ui/input.tsx"
+          "path": "src/ui/component/input.tsx",
+          "target": "src/ui/component/input.tsx"
         }
       ],
       "dependencies": []
@@ -100,8 +114,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/switch.tsx",
-          "target": "src/ui/switch.tsx"
+          "path": "src/ui/component/switch.tsx",
+          "target": "src/ui/component/switch.tsx"
         }
       ],
       "dependencies": []
@@ -114,8 +128,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/tabs.tsx",
-          "target": "src/ui/tabs.tsx"
+          "path": "src/ui/component/tabs.tsx",
+          "target": "src/ui/component/tabs.tsx"
         }
       ],
       "dependencies": []
@@ -128,8 +142,8 @@
       "registryDependencies": ["theme", "button", "icon"],
       "files": [
         {
-          "path": "src/ui/dialog.tsx",
-          "target": "src/ui/dialog.tsx"
+          "path": "src/ui/component/dialog.tsx",
+          "target": "src/ui/component/dialog.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -142,8 +156,8 @@
       "registryDependencies": ["theme", "button", "icon"],
       "files": [
         {
-          "path": "src/ui/popover.tsx",
-          "target": "src/ui/popover.tsx"
+          "path": "src/ui/component/popover.tsx",
+          "target": "src/ui/component/popover.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -156,8 +170,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/toast.tsx",
-          "target": "src/ui/toast.tsx"
+          "path": "src/ui/component/toast.tsx",
+          "target": "src/ui/component/toast.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -170,8 +184,8 @@
       "registryDependencies": ["theme", "input", "icon"],
       "files": [
         {
-          "path": "src/ui/data-table.tsx",
-          "target": "src/ui/data-table.tsx"
+          "path": "src/ui/component/data-table.tsx",
+          "target": "src/ui/component/data-table.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -184,8 +198,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/sheet.tsx",
-          "target": "src/ui/sheet.tsx"
+          "path": "src/ui/component/sheet.tsx",
+          "target": "src/ui/component/sheet.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -194,12 +208,12 @@
       "name": "command",
       "type": "ui:component",
       "title": "CommandPalette & yield* pickCommand()",
-      "description": "Opaque \u2318K command palette with grouped search, auto-focus, keyboard nav, ctx.signal cleanup, and yield* pickCommand().",
+      "description": "Opaque ⌘K command palette with grouped search, auto-focus, keyboard nav, ctx.signal cleanup, and yield* pickCommand().",
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/command.tsx",
-          "target": "src/ui/command.tsx"
+          "path": "src/ui/component/command.tsx",
+          "target": "src/ui/component/command.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -212,8 +226,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/select.tsx",
-          "target": "src/ui/select.tsx"
+          "path": "src/ui/component/select.tsx",
+          "target": "src/ui/component/select.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -226,8 +240,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/accordion.tsx",
-          "target": "src/ui/accordion.tsx"
+          "path": "src/ui/component/accordion.tsx",
+          "target": "src/ui/component/accordion.tsx"
         }
       ],
       "dependencies": ["@lucide/icons"]
@@ -240,8 +254,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/tooltip.tsx",
-          "target": "src/ui/tooltip.tsx"
+          "path": "src/ui/component/tooltip.tsx",
+          "target": "src/ui/component/tooltip.tsx"
         }
       ],
       "dependencies": []
@@ -250,12 +264,12 @@
       "name": "progress",
       "type": "ui:component",
       "title": "Progress, ProgressRing & Skeleton",
-      "description": "Determinate/indeterminate linear Progress bar, native SVG ProgressRing, and shimmer Skeleton placeholders for async function*.",
-      "registryDependencies": ["theme"],
+      "description": "Determinate/indeterminate linear Progress bar, native SVG ProgressRing, and pulse Skeleton placeholders for async function*.",
+      "registryDependencies": ["theme", "skeleton"],
       "files": [
         {
-          "path": "src/ui/progress.tsx",
-          "target": "src/ui/progress.tsx"
+          "path": "src/ui/component/progress.tsx",
+          "target": "src/ui/component/progress.tsx"
         }
       ],
       "dependencies": []
@@ -269,8 +283,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/checkbox.tsx",
-          "target": "src/ui/checkbox.tsx"
+          "path": "src/ui/component/checkbox.tsx",
+          "target": "src/ui/component/checkbox.tsx"
         }
       ]
     },
@@ -283,8 +297,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/avatar.tsx",
-          "target": "src/ui/avatar.tsx"
+          "path": "src/ui/component/avatar.tsx",
+          "target": "src/ui/component/avatar.tsx"
         }
       ]
     },
@@ -292,13 +306,13 @@
       "name": "alert",
       "type": "ui:component",
       "title": "Alert & Banner",
-      "description": "Semantic status callouts and full-bleed banners with Lucide status icons, action slots, and optional dismissal.",
+      "description": "Composable default and destructive alerts with title, description and action slots, plus dismissible status callouts and banners.",
       "dependencies": ["@lucide/icons"],
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/alert.tsx",
-          "target": "src/ui/alert.tsx"
+          "path": "src/ui/component/alert.tsx",
+          "target": "src/ui/component/alert.tsx"
         }
       ]
     },
@@ -311,8 +325,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/breadcrumb.tsx",
-          "target": "src/ui/breadcrumb.tsx"
+          "path": "src/ui/component/breadcrumb.tsx",
+          "target": "src/ui/component/breadcrumb.tsx"
         }
       ]
     },
@@ -325,8 +339,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/pagination.tsx",
-          "target": "src/ui/pagination.tsx"
+          "path": "src/ui/component/pagination.tsx",
+          "target": "src/ui/component/pagination.tsx"
         }
       ]
     },
@@ -339,8 +353,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/slider.tsx",
-          "target": "src/ui/slider.tsx"
+          "path": "src/ui/component/slider.tsx",
+          "target": "src/ui/component/slider.tsx"
         }
       ]
     },
@@ -348,13 +362,13 @@
       "name": "calendar",
       "type": "ui:component",
       "title": "Calendar, DatePicker & yield* pickDate()",
-      "description": "Zero-dependency Intl Calendar with Month & Year dropdowns (1900\u20132046) + direct date input, Popover DatePicker, and yield* pickDate().",
+      "description": "Zero-dependency Intl Calendar with Month & Year dropdowns (1900–2046) + direct date input, Popover DatePicker, and yield* pickDate().",
       "dependencies": ["@lucide/icons"],
       "registryDependencies": ["theme", "icon", "button", "dialog"],
       "files": [
         {
-          "path": "src/ui/calendar.tsx",
-          "target": "src/ui/calendar.tsx"
+          "path": "src/ui/component/calendar.tsx",
+          "target": "src/ui/component/calendar.tsx"
         }
       ]
     },
@@ -367,8 +381,8 @@
       "registryDependencies": ["theme", "icon", "sheet"],
       "files": [
         {
-          "path": "src/ui/app-shell.tsx",
-          "target": "src/ui/app-shell.tsx"
+          "path": "src/ui/component/app-shell.tsx",
+          "target": "src/ui/component/app-shell.tsx"
         }
       ]
     },
@@ -378,11 +392,11 @@
       "title": "Separator",
       "description": "Horizontal or vertical 1px hairline divider with optional centered text label.",
       "dependencies": [],
-      "registryDependencies": ["theme"],
+      "registryDependencies": ["theme", "separator-primitive"],
       "files": [
         {
-          "path": "src/ui/separator.tsx",
-          "target": "src/ui/separator.tsx"
+          "path": "src/ui/component/separator.tsx",
+          "target": "src/ui/component/separator.tsx"
         }
       ]
     },
@@ -395,8 +409,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/aspect-ratio.tsx",
-          "target": "src/ui/aspect-ratio.tsx"
+          "path": "src/ui/component/aspect-ratio.tsx",
+          "target": "src/ui/component/aspect-ratio.tsx"
         }
       ]
     },
@@ -409,8 +423,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/scroll-area.tsx",
-          "target": "src/ui/scroll-area.tsx"
+          "path": "src/ui/component/scroll-area.tsx",
+          "target": "src/ui/component/scroll-area.tsx"
         }
       ]
     },
@@ -423,8 +437,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/collapsible.tsx",
-          "target": "src/ui/collapsible.tsx"
+          "path": "src/ui/component/collapsible.tsx",
+          "target": "src/ui/component/collapsible.tsx"
         }
       ]
     },
@@ -437,8 +451,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/resizable.tsx",
-          "target": "src/ui/resizable.tsx"
+          "path": "src/ui/component/resizable.tsx",
+          "target": "src/ui/component/resizable.tsx"
         }
       ]
     },
@@ -448,11 +462,11 @@
       "title": "Label & Field",
       "description": "Accessible form Label (with required marker) and Field wrapper for composing custom inputs.",
       "dependencies": [],
-      "registryDependencies": ["theme"],
+      "registryDependencies": ["theme", "label-primitive"],
       "files": [
         {
-          "path": "src/ui/label.tsx",
-          "target": "src/ui/label.tsx"
+          "path": "src/ui/component/label.tsx",
+          "target": "src/ui/component/label.tsx"
         }
       ]
     },
@@ -462,11 +476,11 @@
       "title": "Toggle & ToggleGroup",
       "description": "Toolbar pressed-state Toggle button and single/multiple selection ToggleGroup.",
       "dependencies": [],
-      "registryDependencies": ["theme"],
+      "registryDependencies": ["theme", "toggle-primitive"],
       "files": [
         {
-          "path": "src/ui/toggle.tsx",
-          "target": "src/ui/toggle.tsx"
+          "path": "src/ui/component/toggle.tsx",
+          "target": "src/ui/component/toggle.tsx"
         }
       ]
     },
@@ -479,8 +493,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/input-otp.tsx",
-          "target": "src/ui/input-otp.tsx"
+          "path": "src/ui/component/input-otp.tsx",
+          "target": "src/ui/component/input-otp.tsx"
         }
       ]
     },
@@ -493,8 +507,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/number-input.tsx",
-          "target": "src/ui/number-input.tsx"
+          "path": "src/ui/component/number-input.tsx",
+          "target": "src/ui/component/number-input.tsx"
         }
       ]
     },
@@ -507,8 +521,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/tag-input.tsx",
-          "target": "src/ui/tag-input.tsx"
+          "path": "src/ui/component/tag-input.tsx",
+          "target": "src/ui/component/tag-input.tsx"
         }
       ]
     },
@@ -521,8 +535,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/multi-select.tsx",
-          "target": "src/ui/multi-select.tsx"
+          "path": "src/ui/component/multi-select.tsx",
+          "target": "src/ui/component/multi-select.tsx"
         }
       ]
     },
@@ -535,8 +549,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/file-upload.tsx",
-          "target": "src/ui/file-upload.tsx"
+          "path": "src/ui/component/file-upload.tsx",
+          "target": "src/ui/component/file-upload.tsx"
         }
       ]
     },
@@ -549,8 +563,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/combobox.tsx",
-          "target": "src/ui/combobox.tsx"
+          "path": "src/ui/component/combobox.tsx",
+          "target": "src/ui/component/combobox.tsx"
         }
       ]
     },
@@ -563,8 +577,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/rating.tsx",
-          "target": "src/ui/rating.tsx"
+          "path": "src/ui/component/rating.tsx",
+          "target": "src/ui/component/rating.tsx"
         }
       ]
     },
@@ -577,8 +591,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/context-menu.tsx",
-          "target": "src/ui/context-menu.tsx"
+          "path": "src/ui/component/context-menu.tsx",
+          "target": "src/ui/component/context-menu.tsx"
         }
       ]
     },
@@ -591,8 +605,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/hover-card.tsx",
-          "target": "src/ui/hover-card.tsx"
+          "path": "src/ui/component/hover-card.tsx",
+          "target": "src/ui/component/hover-card.tsx"
         }
       ]
     },
@@ -605,8 +619,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/menubar.tsx",
-          "target": "src/ui/menubar.tsx"
+          "path": "src/ui/component/menubar.tsx",
+          "target": "src/ui/component/menubar.tsx"
         }
       ]
     },
@@ -619,8 +633,8 @@
       "registryDependencies": ["theme", "icon", "button"],
       "files": [
         {
-          "path": "src/ui/stepper.tsx",
-          "target": "src/ui/stepper.tsx"
+          "path": "src/ui/component/stepper.tsx",
+          "target": "src/ui/component/stepper.tsx"
         }
       ]
     },
@@ -633,8 +647,8 @@
       "registryDependencies": ["theme", "sheet", "button"],
       "files": [
         {
-          "path": "src/ui/drawer.tsx",
-          "target": "src/ui/drawer.tsx"
+          "path": "src/ui/component/drawer.tsx",
+          "target": "src/ui/component/drawer.tsx"
         }
       ]
     },
@@ -647,8 +661,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/stat-card.tsx",
-          "target": "src/ui/stat-card.tsx"
+          "path": "src/ui/component/stat-card.tsx",
+          "target": "src/ui/component/stat-card.tsx"
         }
       ]
     },
@@ -661,8 +675,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/description-list.tsx",
-          "target": "src/ui/description-list.tsx"
+          "path": "src/ui/component/description-list.tsx",
+          "target": "src/ui/component/description-list.tsx"
         }
       ]
     },
@@ -675,8 +689,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/empty-state.tsx",
-          "target": "src/ui/empty-state.tsx"
+          "path": "src/ui/component/empty-state.tsx",
+          "target": "src/ui/component/empty-state.tsx"
         }
       ]
     },
@@ -689,8 +703,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/timeline.tsx",
-          "target": "src/ui/timeline.tsx"
+          "path": "src/ui/component/timeline.tsx",
+          "target": "src/ui/component/timeline.tsx"
         }
       ]
     },
@@ -703,8 +717,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/kbd.tsx",
-          "target": "src/ui/kbd.tsx"
+          "path": "src/ui/component/kbd.tsx",
+          "target": "src/ui/component/kbd.tsx"
         }
       ]
     },
@@ -714,11 +728,11 @@
       "title": "Code Block",
       "description": "Composable source, diffs and terminal output with copy controls.",
       "dependencies": [],
-      "registryDependencies": ["copy-button"],
+      "registryDependencies": ["copy-button", "code-highlighter"],
       "files": [
         {
-          "path": "src/ui/code-block.tsx",
-          "target": "src/ui/code-block.tsx"
+          "path": "src/ui/component/code-block.tsx",
+          "target": "src/ui/component/code-block.tsx"
         }
       ]
     },
@@ -728,15 +742,19 @@
       "title": "Code Highlighter",
       "description": "Lazy syntax highlighting and incremental streaming for code blocks.",
       "dependencies": ["shiki@^4.6.0"],
-      "registryDependencies": ["code-block"],
+      "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/code-highlighter.tsx",
-          "target": "src/ui/code-highlighter.tsx"
+          "path": "src/ui/component/code-highlighter.tsx",
+          "target": "src/ui/component/code-highlighter.tsx"
         },
         {
-          "path": "src/ui/code-highlighter.css",
-          "target": "src/ui/code-highlighter.css"
+          "path": "src/ui/component/code-highlighter.css",
+          "target": "src/ui/component/code-highlighter.css"
+        },
+        {
+          "path": "src/ui/component/code-block-content.tsx",
+          "target": "src/ui/component/code-block-content.tsx"
         }
       ]
     },
@@ -749,8 +767,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/copy-button.tsx",
-          "target": "src/ui/copy-button.tsx"
+          "path": "src/ui/component/copy-button.tsx",
+          "target": "src/ui/component/copy-button.tsx"
         }
       ]
     },
@@ -763,8 +781,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/carousel.tsx",
-          "target": "src/ui/carousel.tsx"
+          "path": "src/ui/component/carousel.tsx",
+          "target": "src/ui/component/carousel.tsx"
         }
       ]
     },
@@ -777,8 +795,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/container.tsx",
-          "target": "src/ui/container.tsx"
+          "path": "src/ui/component/container.tsx",
+          "target": "src/ui/component/container.tsx"
         }
       ]
     },
@@ -791,8 +809,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/page-header.tsx",
-          "target": "src/ui/page-header.tsx"
+          "path": "src/ui/component/page-header.tsx",
+          "target": "src/ui/component/page-header.tsx"
         }
       ]
     },
@@ -805,8 +823,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/section-header.tsx",
-          "target": "src/ui/section-header.tsx"
+          "path": "src/ui/component/section-header.tsx",
+          "target": "src/ui/component/section-header.tsx"
         }
       ]
     },
@@ -819,8 +837,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/prose.tsx",
-          "target": "src/ui/prose.tsx"
+          "path": "src/ui/component/prose.tsx",
+          "target": "src/ui/component/prose.tsx"
         }
       ]
     },
@@ -833,8 +851,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/grid.tsx",
-          "target": "src/ui/grid.tsx"
+          "path": "src/ui/component/grid.tsx",
+          "target": "src/ui/component/grid.tsx"
         }
       ]
     },
@@ -847,8 +865,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/sticky-bar.tsx",
-          "target": "src/ui/sticky-bar.tsx"
+          "path": "src/ui/component/sticky-bar.tsx",
+          "target": "src/ui/component/sticky-bar.tsx"
         }
       ]
     },
@@ -861,8 +879,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/footer.tsx",
-          "target": "src/ui/footer.tsx"
+          "path": "src/ui/component/footer.tsx",
+          "target": "src/ui/component/footer.tsx"
         }
       ]
     },
@@ -875,8 +893,8 @@
       "registryDependencies": ["theme", "icon", "sheet"],
       "files": [
         {
-          "path": "src/ui/navbar.tsx",
-          "target": "src/ui/navbar.tsx"
+          "path": "src/ui/component/navbar.tsx",
+          "target": "src/ui/component/navbar.tsx"
         }
       ]
     },
@@ -889,8 +907,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/sidebar-nav.tsx",
-          "target": "src/ui/sidebar-nav.tsx"
+          "path": "src/ui/component/sidebar-nav.tsx",
+          "target": "src/ui/component/sidebar-nav.tsx"
         }
       ]
     },
@@ -903,8 +921,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/visually-hidden.tsx",
-          "target": "src/ui/visually-hidden.tsx"
+          "path": "src/ui/component/visually-hidden.tsx",
+          "target": "src/ui/component/visually-hidden.tsx"
         }
       ]
     },
@@ -917,8 +935,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/password-input.tsx",
-          "target": "src/ui/password-input.tsx"
+          "path": "src/ui/component/password-input.tsx",
+          "target": "src/ui/component/password-input.tsx"
         }
       ]
     },
@@ -931,8 +949,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/search-input.tsx",
-          "target": "src/ui/search-input.tsx"
+          "path": "src/ui/component/search-input.tsx",
+          "target": "src/ui/component/search-input.tsx"
         }
       ]
     },
@@ -945,8 +963,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/color-picker.tsx",
-          "target": "src/ui/color-picker.tsx"
+          "path": "src/ui/component/color-picker.tsx",
+          "target": "src/ui/component/color-picker.tsx"
         }
       ]
     },
@@ -959,8 +977,8 @@
       "registryDependencies": ["theme", "icon", "calendar"],
       "files": [
         {
-          "path": "src/ui/date-range-picker.tsx",
-          "target": "src/ui/date-range-picker.tsx"
+          "path": "src/ui/component/date-range-picker.tsx",
+          "target": "src/ui/component/date-range-picker.tsx"
         }
       ]
     },
@@ -973,8 +991,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/time-picker.tsx",
-          "target": "src/ui/time-picker.tsx"
+          "path": "src/ui/component/time-picker.tsx",
+          "target": "src/ui/component/time-picker.tsx"
         }
       ]
     },
@@ -987,8 +1005,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/range-slider.tsx",
-          "target": "src/ui/range-slider.tsx"
+          "path": "src/ui/component/range-slider.tsx",
+          "target": "src/ui/component/range-slider.tsx"
         }
       ]
     },
@@ -1001,8 +1019,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/segmented-control.tsx",
-          "target": "src/ui/segmented-control.tsx"
+          "path": "src/ui/component/segmented-control.tsx",
+          "target": "src/ui/component/segmented-control.tsx"
         }
       ]
     },
@@ -1015,8 +1033,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/phone-input.tsx",
-          "target": "src/ui/phone-input.tsx"
+          "path": "src/ui/component/phone-input.tsx",
+          "target": "src/ui/component/phone-input.tsx"
         }
       ]
     },
@@ -1029,8 +1047,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/currency-input.tsx",
-          "target": "src/ui/currency-input.tsx"
+          "path": "src/ui/component/currency-input.tsx",
+          "target": "src/ui/component/currency-input.tsx"
         }
       ]
     },
@@ -1043,8 +1061,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/mention-input.tsx",
-          "target": "src/ui/mention-input.tsx"
+          "path": "src/ui/component/mention-input.tsx",
+          "target": "src/ui/component/mention-input.tsx"
         }
       ]
     },
@@ -1057,8 +1075,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/form.tsx",
-          "target": "src/ui/form.tsx"
+          "path": "src/ui/component/form.tsx",
+          "target": "src/ui/component/form.tsx"
         }
       ]
     },
@@ -1071,8 +1089,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/inline-edit.tsx",
-          "target": "src/ui/inline-edit.tsx"
+          "path": "src/ui/component/inline-edit.tsx",
+          "target": "src/ui/component/inline-edit.tsx"
         }
       ]
     },
@@ -1085,8 +1103,8 @@
       "registryDependencies": ["theme", "icon", "dialog", "button", "input"],
       "files": [
         {
-          "path": "src/ui/alert-dialog.tsx",
-          "target": "src/ui/alert-dialog.tsx"
+          "path": "src/ui/component/alert-dialog.tsx",
+          "target": "src/ui/component/alert-dialog.tsx"
         }
       ]
     },
@@ -1099,8 +1117,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/spinner.tsx",
-          "target": "src/ui/spinner.tsx"
+          "path": "src/ui/component/spinner.tsx",
+          "target": "src/ui/component/spinner.tsx"
         }
       ]
     },
@@ -1113,8 +1131,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/meter.tsx",
-          "target": "src/ui/meter.tsx"
+          "path": "src/ui/component/meter.tsx",
+          "target": "src/ui/component/meter.tsx"
         }
       ]
     },
@@ -1127,8 +1145,8 @@
       "registryDependencies": ["theme", "button"],
       "files": [
         {
-          "path": "src/ui/banner-cookie.tsx",
-          "target": "src/ui/banner-cookie.tsx"
+          "path": "src/ui/component/banner-cookie.tsx",
+          "target": "src/ui/component/banner-cookie.tsx"
         }
       ]
     },
@@ -1141,8 +1159,8 @@
       "registryDependencies": ["theme", "icon", "button"],
       "files": [
         {
-          "path": "src/ui/tour.tsx",
-          "target": "src/ui/tour.tsx"
+          "path": "src/ui/component/tour.tsx",
+          "target": "src/ui/component/tour.tsx"
         }
       ]
     },
@@ -1155,8 +1173,8 @@
       "registryDependencies": ["theme", "icon", "search-input"],
       "files": [
         {
-          "path": "src/ui/command-bar.tsx",
-          "target": "src/ui/command-bar.tsx"
+          "path": "src/ui/component/command-bar.tsx",
+          "target": "src/ui/component/command-bar.tsx"
         }
       ]
     },
@@ -1169,8 +1187,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/navigation-menu.tsx",
-          "target": "src/ui/navigation-menu.tsx"
+          "path": "src/ui/component/navigation-menu.tsx",
+          "target": "src/ui/component/navigation-menu.tsx"
         }
       ]
     },
@@ -1183,8 +1201,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/back-to-top.tsx",
-          "target": "src/ui/back-to-top.tsx"
+          "path": "src/ui/component/back-to-top.tsx",
+          "target": "src/ui/component/back-to-top.tsx"
         }
       ]
     },
@@ -1192,13 +1210,13 @@
       "name": "table",
       "type": "ui:component",
       "title": "Table",
-      "description": "Lightweight composable semantic Table primitives (TableHeader, TableBody, TableRow, TableHead, TableCell).",
+      "description": "Responsive native table with caption, header, body, footer, rows and numeric cells.",
       "dependencies": [],
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/table.tsx",
-          "target": "src/ui/table.tsx"
+          "path": "src/ui/component/table.tsx",
+          "target": "src/ui/component/table.tsx"
         }
       ]
     },
@@ -1211,8 +1229,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/tree-view.tsx",
-          "target": "src/ui/tree-view.tsx"
+          "path": "src/ui/component/tree-view.tsx",
+          "target": "src/ui/component/tree-view.tsx"
         }
       ]
     },
@@ -1225,8 +1243,8 @@
       "registryDependencies": ["theme", "icon", "badge"],
       "files": [
         {
-          "path": "src/ui/kanban.tsx",
-          "target": "src/ui/kanban.tsx"
+          "path": "src/ui/component/kanban.tsx",
+          "target": "src/ui/component/kanban.tsx"
         }
       ]
     },
@@ -1239,8 +1257,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/bar-chart.tsx",
-          "target": "src/ui/bar-chart.tsx"
+          "path": "src/ui/component/bar-chart.tsx",
+          "target": "src/ui/component/bar-chart.tsx"
         }
       ]
     },
@@ -1253,8 +1271,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/line-chart.tsx",
-          "target": "src/ui/line-chart.tsx"
+          "path": "src/ui/component/line-chart.tsx",
+          "target": "src/ui/component/line-chart.tsx"
         }
       ]
     },
@@ -1267,8 +1285,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/donut-chart.tsx",
-          "target": "src/ui/donut-chart.tsx"
+          "path": "src/ui/component/donut-chart.tsx",
+          "target": "src/ui/component/donut-chart.tsx"
         }
       ]
     },
@@ -1281,8 +1299,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/sparkline.tsx",
-          "target": "src/ui/sparkline.tsx"
+          "path": "src/ui/component/sparkline.tsx",
+          "target": "src/ui/component/sparkline.tsx"
         }
       ]
     },
@@ -1295,8 +1313,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/calendar-heatmap.tsx",
-          "target": "src/ui/calendar-heatmap.tsx"
+          "path": "src/ui/component/calendar-heatmap.tsx",
+          "target": "src/ui/component/calendar-heatmap.tsx"
         }
       ]
     },
@@ -1309,8 +1327,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/diff-viewer.tsx",
-          "target": "src/ui/diff-viewer.tsx"
+          "path": "src/ui/component/diff-viewer.tsx",
+          "target": "src/ui/component/diff-viewer.tsx"
         }
       ]
     },
@@ -1323,8 +1341,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/json-viewer.tsx",
-          "target": "src/ui/json-viewer.tsx"
+          "path": "src/ui/component/json-viewer.tsx",
+          "target": "src/ui/component/json-viewer.tsx"
         }
       ]
     },
@@ -1337,8 +1355,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/status-dot.tsx",
-          "target": "src/ui/status-dot.tsx"
+          "path": "src/ui/component/status-dot.tsx",
+          "target": "src/ui/component/status-dot.tsx"
         }
       ]
     },
@@ -1351,8 +1369,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/metric-list.tsx",
-          "target": "src/ui/metric-list.tsx"
+          "path": "src/ui/component/metric-list.tsx",
+          "target": "src/ui/component/metric-list.tsx"
         }
       ]
     },
@@ -1365,8 +1383,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/chat-message.tsx",
-          "target": "src/ui/chat-message.tsx"
+          "path": "src/ui/component/chat-message.tsx",
+          "target": "src/ui/component/chat-message.tsx"
         }
       ]
     },
@@ -1379,8 +1397,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/prompt-input.tsx",
-          "target": "src/ui/prompt-input.tsx"
+          "path": "src/ui/component/prompt-input.tsx",
+          "target": "src/ui/component/prompt-input.tsx"
         }
       ]
     },
@@ -1393,8 +1411,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/streaming-text.tsx",
-          "target": "src/ui/streaming-text.tsx"
+          "path": "src/ui/component/streaming-text.tsx",
+          "target": "src/ui/component/streaming-text.tsx"
         }
       ]
     },
@@ -1407,8 +1425,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/reasoning-block.tsx",
-          "target": "src/ui/reasoning-block.tsx"
+          "path": "src/ui/component/reasoning-block.tsx",
+          "target": "src/ui/component/reasoning-block.tsx"
         }
       ]
     },
@@ -1421,8 +1439,8 @@
       "registryDependencies": ["theme", "icon", "badge"],
       "files": [
         {
-          "path": "src/ui/tool-call-card.tsx",
-          "target": "src/ui/tool-call-card.tsx"
+          "path": "src/ui/component/tool-call-card.tsx",
+          "target": "src/ui/component/tool-call-card.tsx"
         }
       ]
     },
@@ -1435,8 +1453,8 @@
       "registryDependencies": ["theme", "icon", "badge", "button"],
       "files": [
         {
-          "path": "src/ui/approval-card.tsx",
-          "target": "src/ui/approval-card.tsx"
+          "path": "src/ui/component/approval-card.tsx",
+          "target": "src/ui/component/approval-card.tsx"
         }
       ]
     },
@@ -1449,8 +1467,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/citation-badge.tsx",
-          "target": "src/ui/citation-badge.tsx"
+          "path": "src/ui/component/citation-badge.tsx",
+          "target": "src/ui/component/citation-badge.tsx"
         }
       ]
     },
@@ -1463,8 +1481,8 @@
       "registryDependencies": ["theme", "icon"],
       "files": [
         {
-          "path": "src/ui/suggestion-chips.tsx",
-          "target": "src/ui/suggestion-chips.tsx"
+          "path": "src/ui/component/suggestion-chips.tsx",
+          "target": "src/ui/component/suggestion-chips.tsx"
         }
       ]
     },
@@ -1477,8 +1495,8 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/token-usage.tsx",
-          "target": "src/ui/token-usage.tsx"
+          "path": "src/ui/component/token-usage.tsx",
+          "target": "src/ui/component/token-usage.tsx"
         }
       ]
     },
@@ -1491,8 +1509,8 @@
       "registryDependencies": ["theme", "icon", "badge"],
       "files": [
         {
-          "path": "src/ui/workflow-graph.tsx",
-          "target": "src/ui/workflow-graph.tsx"
+          "path": "src/ui/component/workflow-graph.tsx",
+          "target": "src/ui/component/workflow-graph.tsx"
         }
       ]
     },
@@ -1505,8 +1523,8 @@
       "registryDependencies": ["theme", "icon", "popover"],
       "files": [
         {
-          "path": "src/ui/site-menu.tsx",
-          "target": "src/ui/site-menu.tsx"
+          "path": "src/ui/component/site-menu.tsx",
+          "target": "src/ui/component/site-menu.tsx"
         }
       ]
     },
@@ -1517,8 +1535,14 @@
       "description": "A labeled preview surface for a live component.",
       "registryDependencies": ["theme"],
       "files": [
-        { "path": "src/ui/example-block.tsx", "target": "src/ui/example-block.tsx" },
-        { "path": "src/ui/example-block.css", "target": "src/ui/example-block.css" }
+        {
+          "path": "src/ui/component/example-block.tsx",
+          "target": "src/ui/component/example-block.tsx"
+        },
+        {
+          "path": "src/ui/component/example-block.css",
+          "target": "src/ui/component/example-block.css"
+        }
       ]
     },
     {
@@ -1527,11 +1551,11 @@
       "title": "Example Viewer",
       "description": "Inspect copyable source beneath a live example in an inline disclosure.",
       "dependencies": [],
-      "registryDependencies": ["example-block", "code-block"],
+      "registryDependencies": ["example-block", "code-block", "code-highlighter"],
       "files": [
         {
-          "path": "src/ui/example-viewer.tsx",
-          "target": "src/ui/example-viewer.tsx"
+          "path": "src/ui/component/example-viewer.tsx",
+          "target": "src/ui/component/example-viewer.tsx"
         }
       ]
     },
@@ -1544,8 +1568,148 @@
       "registryDependencies": ["theme"],
       "files": [
         {
-          "path": "src/ui/article-preview.tsx",
-          "target": "src/ui/article-preview.tsx"
+          "path": "src/ui/component/article-preview.tsx",
+          "target": "src/ui/component/article-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label-primitive",
+      "type": "ui:component",
+      "title": "Label primitive",
+      "description": "Unstyled label with native accessibility semantics.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/label.tsx",
+          "target": "src/ui/primitive/label.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "separator-primitive",
+      "type": "ui:component",
+      "title": "Separator primitive",
+      "description": "Unstyled separator with native accessibility semantics.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/separator.tsx",
+          "target": "src/ui/primitive/separator.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "toggle-primitive",
+      "type": "ui:component",
+      "title": "Separator primitive",
+      "description": "Unstyled toggle with native accessibility semantics.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/toggle.tsx",
+          "target": "src/ui/primitive/toggle.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "item",
+      "type": "ui:component",
+      "title": "Item",
+      "description": "Composable rows with media, content, links and actions.",
+      "dependencies": [],
+      "registryDependencies": ["theme", "separator"],
+      "files": [
+        {
+          "path": "src/ui/component/item.tsx",
+          "target": "src/ui/component/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "type": "ui:component",
+      "description": "Animated loading placeholder that respects reduced motion.",
+      "registryDependencies": ["theme"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/skeleton.tsx",
+          "target": "src/ui/component/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "type": "ui:component",
+      "description": "Composable empty state with media, title, description and actions.",
+      "registryDependencies": ["theme"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/empty.tsx",
+          "target": "src/ui/component/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Native multiline text field with content sizing and focus, invalid and disabled states.",
+      "type": "ui:component",
+      "dependencies": [],
+      "registryDependencies": ["theme"],
+      "files": [
+        {
+          "path": "src/ui/component/textarea.tsx",
+          "target": "src/ui/component/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select",
+      "description": "Native form select with option groups and a decorative Lucide chevron.",
+      "type": "ui:component",
+      "dependencies": ["@lucide/icons"],
+      "registryDependencies": ["theme", "icon"],
+      "files": [
+        {
+          "path": "src/ui/component/native-select.tsx",
+          "target": "src/ui/component/native-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "ui:component",
+      "title": "Field",
+      "description": "Composable labeled controls, descriptions, validation messages and native fieldsets.",
+      "registryDependencies": ["theme", "label", "separator"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/field.tsx",
+          "target": "src/ui/component/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "ui:component",
+      "title": "Dropdown Menu",
+      "description": "Composable action menus with keyboard navigation, nested submenus, shortcuts and radio choices.",
+      "registryDependencies": ["button", "icon", "theme"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/dropdown-menu.tsx",
+          "target": "src/ui/component/dropdown-menu.tsx"
         }
       ]
     }

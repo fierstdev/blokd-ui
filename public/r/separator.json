@@ -5,14 +5,15 @@
   "description": "Horizontal or vertical 1px hairline divider with optional centered text label.",
   "dependencies": [],
   "registryDependencies": [
-    "theme"
+    "theme",
+    "separator-primitive"
   ],
   "files": [
     {
-      "path": "src/ui/separator.tsx",
-      "target": "src/ui/separator.tsx",
-      "sha256": "aa3d99f31d5abdc57f1bd33bfea7078c8dd18988a1ce16d897114fae59813dfc",
-      "content": "import './theme.css';\nimport { scope } from '@fierst/blokd';\n\nconst sepScope = scope`\n  :scope {\n    flex-shrink: 0;\n    background: var(--blokd-border);\n  }\n  :scope.dir-horizontal {\n    height: 1px;\n    width: 100%;\n  }\n  :scope.dir-vertical {\n    width: 1px;\n    align-self: stretch;\n    min-height: 1rem;\n  }\n  :scope.has-label {\n    background: transparent;\n    display: flex;\n    align-items: center;\n    gap: 0.75rem;\n    font-family: var(--blokd-font-sans);\n    font-size: 0.75rem;\n    font-weight: 500;\n    color: var(--blokd-on-surface-subtle);\n  }\n  :scope.has-label::before,\n  :scope.has-label::after {\n    content: '';\n    flex: 1;\n    height: 1px;\n    background: var(--blokd-border);\n  }\n`;\n\nexport function Separator({\n  orientation = 'horizontal',\n  label,\n  decorative = true,\n  class: extraClass,\n}: {\n  orientation?: 'horizontal' | 'vertical';\n  label?: string;\n  decorative?: boolean;\n  class?: string;\n}) {\n  if (label && orientation === 'horizontal') {\n    return (\n      <div\n        role={decorative ? 'none' : 'separator'}\n        aria-orientation={decorative ? undefined : 'horizontal'}\n        class={[sepScope, 'dir-horizontal', 'has-label', extraClass].filter(Boolean).join(' ')}\n      >\n        <span>{label}</span>\n      </div>\n    );\n  }\n  return (\n    <div\n      role={decorative ? 'none' : 'separator'}\n      aria-orientation={decorative ? undefined : orientation}\n      class={[sepScope, `dir-${orientation}`, extraClass].filter(Boolean).join(' ')}\n    />\n  );\n}\n"
+      "path": "src/ui/component/separator.tsx",
+      "target": "src/ui/component/separator.tsx",
+      "sha256": "a7a4101c401ff77a234679483c721f4d06a8179d170bc33773d70c67fe4b61a1",
+      "content": "import '../theme.css';\nimport { SeparatorPrimitive } from '../primitive/separator';\nimport { scope } from '@fierst/blokd';\n\nconst sepScope = scope`\n  :scope {\n    flex-shrink: 0;\n    background: var(--blokd-border);\n  }\n  :scope.dir-horizontal {\n    height: 1px;\n    width: 100%;\n  }\n  :scope.dir-vertical {\n    width: 1px;\n    align-self: stretch;\n    height: 100%;\n  }\n  :scope.has-label {\n    background: transparent;\n    display: flex;\n    align-items: center;\n    gap: 0.75rem;\n    font-family: var(--blokd-font-sans);\n    font-size: 0.75rem;\n    font-weight: 500;\n    color: var(--blokd-on-surface-subtle);\n  }\n  :scope.has-label::before,\n  :scope.has-label::after {\n    content: '';\n    flex: 1;\n    height: 1px;\n    background: var(--blokd-border);\n  }\n`;\n\nexport function Separator({\n  orientation = 'horizontal',\n  label,\n  decorative = true,\n  class: extraClass,\n}: {\n  orientation?: 'horizontal' | 'vertical';\n  label?: string;\n  decorative?: boolean;\n  class?: string;\n}) {\n  const labeled = Boolean(label && orientation === 'horizontal');\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      decorative={decorative}\n      class={[sepScope, 'dir-' + orientation, labeled && 'has-label', extraClass]\n        .filter(Boolean)\n        .join(' ')}\n    >\n      {labeled ? <span>{label}</span> : null}\n    </SeparatorPrimitive>\n  );\n}\n"
     }
   ]
 }

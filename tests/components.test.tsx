@@ -1,119 +1,132 @@
-import { CodeBlock, CodeBlockContent } from '../src/ui/code-block';
-import { HighlightedCode, loadHighlighter } from '../src/ui/code-highlighter';
-import { SiteMenu } from '../src/ui/site-menu.tsx';
-import { ExampleBlock } from '../src/ui/example-block';
-import { ExampleViewer } from '../src/ui/example-viewer.tsx';
-import { ArticlePreview } from '../src/ui/article-preview.tsx';
+import { DropdownMenu } from '../src/ui/component/dropdown-menu';
+import { ButtonGroup } from '../src/ui/component/button-group';
+import { CodeBlock, CodeBlockContent } from '../src/ui/component/code-block';
+import { HighlightedCode, loadHighlighter } from '../src/ui/component/code-highlighter';
+import { SiteMenu } from '../src/ui/component/site-menu.tsx';
+import { ExampleBlock } from '../src/ui/component/example-block';
+import { ExampleViewer } from '../src/ui/component/example-viewer.tsx';
+import { ArticlePreview } from '../src/ui/component/article-preview.tsx';
 import { describe, expect, it } from 'vite-plus/test';
 import { renderToString } from '@fierst/blokd/ssr';
 import { Check } from '@lucide/icons';
 import { initTheme } from '../src/ui/theme.ts';
 import registry from '../registry.json';
-import { Accordion } from '../src/ui/accordion.tsx';
-import { AlertDialog } from '../src/ui/alert-dialog.tsx';
-import { Alert } from '../src/ui/alert.tsx';
-import { AppShell } from '../src/ui/app-shell.tsx';
-import { ApprovalCard } from '../src/ui/approval-card.tsx';
-import { AspectRatio } from '../src/ui/aspect-ratio.tsx';
-import { Avatar } from '../src/ui/avatar.tsx';
-import { BackToTop } from '../src/ui/back-to-top.tsx';
-import { Badge } from '../src/ui/badge.tsx';
-import { ConsentBanner } from '../src/ui/banner-cookie.tsx';
-import { BarChart } from '../src/ui/bar-chart.tsx';
-import { Breadcrumb } from '../src/ui/breadcrumb.tsx';
-import { Button } from '../src/ui/button.tsx';
-import { CalendarHeatmap } from '../src/ui/calendar-heatmap.tsx';
-import { Calendar } from '../src/ui/calendar.tsx';
-import { Card } from '../src/ui/card.tsx';
-import { Carousel } from '../src/ui/carousel.tsx';
-import { ChatMessage } from '../src/ui/chat-message.tsx';
-import { Checkbox } from '../src/ui/checkbox.tsx';
-import { CitationBadge } from '../src/ui/citation-badge.tsx';
-import { Collapsible } from '../src/ui/collapsible.tsx';
-import { ColorPicker } from '../src/ui/color-picker.tsx';
-import { Combobox } from '../src/ui/combobox.tsx';
-import { FilterBar } from '../src/ui/command-bar.tsx';
-import { CommandPalette } from '../src/ui/command.tsx';
-import { Container } from '../src/ui/container.tsx';
-import { ContextMenu } from '../src/ui/context-menu.tsx';
-import { CopyButton } from '../src/ui/copy-button.tsx';
-import { CurrencyInput } from '../src/ui/currency-input.tsx';
-import { DataTable } from '../src/ui/data-table.tsx';
-import { DateRangePicker } from '../src/ui/date-range-picker.tsx';
-import { DescriptionList } from '../src/ui/description-list.tsx';
-import { Dialog } from '../src/ui/dialog.tsx';
-import { DiffViewer } from '../src/ui/diff-viewer.tsx';
-import { DonutChart } from '../src/ui/donut-chart.tsx';
-import { Drawer } from '../src/ui/drawer.tsx';
-import { EmptyState } from '../src/ui/empty-state.tsx';
-import { FileUpload } from '../src/ui/file-upload.tsx';
-import { Footer } from '../src/ui/footer.tsx';
-import { Form } from '../src/ui/form.tsx';
-import { Grid } from '../src/ui/grid.tsx';
-import { HoverCard } from '../src/ui/hover-card.tsx';
-import { Icon } from '../src/ui/icon.tsx';
-import { InlineEdit } from '../src/ui/inline-edit.tsx';
-import { InputOTP } from '../src/ui/input-otp.tsx';
-import { Input } from '../src/ui/input.tsx';
-import { JsonViewer } from '../src/ui/json-viewer.tsx';
-import { KanbanBoard } from '../src/ui/kanban.tsx';
-import { Kbd } from '../src/ui/kbd.tsx';
-import { Label } from '../src/ui/label.tsx';
-import { LineChart } from '../src/ui/line-chart.tsx';
-import { MentionInput } from '../src/ui/mention-input.tsx';
-import { Menubar } from '../src/ui/menubar.tsx';
-import { Meter } from '../src/ui/meter.tsx';
-import { MetricList } from '../src/ui/metric-list.tsx';
-import { MultiSelect } from '../src/ui/multi-select.tsx';
-import { Navbar } from '../src/ui/navbar.tsx';
-import { NavigationMenu } from '../src/ui/navigation-menu.tsx';
-import { NumberInput } from '../src/ui/number-input.tsx';
-import { PageHeader } from '../src/ui/page-header.tsx';
-import { Pagination } from '../src/ui/pagination.tsx';
-import { PasswordInput } from '../src/ui/password-input.tsx';
-import { PhoneInput } from '../src/ui/phone-input.tsx';
-import { Popover } from '../src/ui/popover.tsx';
-import { Progress } from '../src/ui/progress.tsx';
-import { PromptInput } from '../src/ui/prompt-input.tsx';
-import { Prose } from '../src/ui/prose.tsx';
-import { RangeSlider } from '../src/ui/range-slider.tsx';
-import { Rating } from '../src/ui/rating.tsx';
-import { ReasoningBlock } from '../src/ui/reasoning-block.tsx';
-import { ResizableSplit } from '../src/ui/resizable.tsx';
-import { ScrollArea } from '../src/ui/scroll-area.tsx';
-import { SearchInput } from '../src/ui/search-input.tsx';
-import { SectionHeader } from '../src/ui/section-header.tsx';
-import { SegmentedControl } from '../src/ui/segmented-control.tsx';
-import { Select } from '../src/ui/select.tsx';
-import { Separator } from '../src/ui/separator.tsx';
-import { Sheet } from '../src/ui/sheet.tsx';
-import { SidebarNav } from '../src/ui/sidebar-nav.tsx';
-import { Slider } from '../src/ui/slider.tsx';
-import { Sparkline } from '../src/ui/sparkline.tsx';
-import { Spinner } from '../src/ui/spinner.tsx';
-import { StatCard } from '../src/ui/stat-card.tsx';
-import { StatusDot } from '../src/ui/status-dot.tsx';
-import { Stepper } from '../src/ui/stepper.tsx';
-import { StickyActionBar } from '../src/ui/sticky-bar.tsx';
-import { StreamingText } from '../src/ui/streaming-text.tsx';
-import { SuggestionChips } from '../src/ui/suggestion-chips.tsx';
-import { Switch } from '../src/ui/switch.tsx';
-import { Table } from '../src/ui/table.tsx';
-import { Tabs } from '../src/ui/tabs.tsx';
-import { TagInput } from '../src/ui/tag-input.tsx';
-import { TimePicker } from '../src/ui/time-picker.tsx';
-import { Timeline } from '../src/ui/timeline.tsx';
-import { Toaster } from '../src/ui/toast.tsx';
-import { Toggle } from '../src/ui/toggle.tsx';
-import { TokenUsageBar } from '../src/ui/token-usage.tsx';
-import { ToolCallCard } from '../src/ui/tool-call-card.tsx';
-import { Tooltip } from '../src/ui/tooltip.tsx';
-import { TourCard } from '../src/ui/tour.tsx';
-import { TreeView } from '../src/ui/tree-view.tsx';
-import { VisuallyHidden } from '../src/ui/visually-hidden.tsx';
-import { WorkflowGraph } from '../src/ui/workflow-graph.tsx';
+import { Accordion } from '../src/ui/component/accordion.tsx';
+import { AlertDialog } from '../src/ui/component/alert-dialog.tsx';
+import { Alert } from '../src/ui/component/alert.tsx';
+import { AppShell } from '../src/ui/component/app-shell.tsx';
+import { ApprovalCard } from '../src/ui/component/approval-card.tsx';
+import { AspectRatio } from '../src/ui/component/aspect-ratio.tsx';
+import { Avatar } from '../src/ui/component/avatar.tsx';
+import { BackToTop } from '../src/ui/component/back-to-top.tsx';
+import { Badge } from '../src/ui/component/badge.tsx';
+import { ConsentBanner } from '../src/ui/component/banner-cookie.tsx';
+import { BarChart } from '../src/ui/component/bar-chart.tsx';
+import { Breadcrumb } from '../src/ui/component/breadcrumb.tsx';
+import { Button } from '../src/ui/component/button.tsx';
+import { CalendarHeatmap } from '../src/ui/component/calendar-heatmap.tsx';
+import { Calendar } from '../src/ui/component/calendar.tsx';
+import { Card } from '../src/ui/component/card.tsx';
+import { Carousel } from '../src/ui/component/carousel.tsx';
+import { ChatMessage } from '../src/ui/component/chat-message.tsx';
+import { Checkbox } from '../src/ui/component/checkbox.tsx';
+import { CitationBadge } from '../src/ui/component/citation-badge.tsx';
+import { Collapsible } from '../src/ui/component/collapsible.tsx';
+import { ColorPicker } from '../src/ui/component/color-picker.tsx';
+import { Combobox } from '../src/ui/component/combobox.tsx';
+import { FilterBar } from '../src/ui/component/command-bar.tsx';
+import { CommandPalette } from '../src/ui/component/command.tsx';
+import { Container } from '../src/ui/component/container.tsx';
+import { ContextMenu } from '../src/ui/component/context-menu.tsx';
+import { CopyButton } from '../src/ui/component/copy-button.tsx';
+import { CurrencyInput } from '../src/ui/component/currency-input.tsx';
+import { DataTable } from '../src/ui/component/data-table.tsx';
+import { DateRangePicker } from '../src/ui/component/date-range-picker.tsx';
+import { DescriptionList } from '../src/ui/component/description-list.tsx';
+import { Dialog } from '../src/ui/component/dialog.tsx';
+import { DiffViewer } from '../src/ui/component/diff-viewer.tsx';
+import { DonutChart } from '../src/ui/component/donut-chart.tsx';
+import { Drawer } from '../src/ui/component/drawer.tsx';
+import { EmptyState } from '../src/ui/component/empty-state.tsx';
+import { FileUpload } from '../src/ui/component/file-upload.tsx';
+import { Footer } from '../src/ui/component/footer.tsx';
+import { Form } from '../src/ui/component/form.tsx';
+import { Grid } from '../src/ui/component/grid.tsx';
+import { HoverCard } from '../src/ui/component/hover-card.tsx';
+import { Icon } from '../src/ui/component/icon.tsx';
+import { InlineEdit } from '../src/ui/component/inline-edit.tsx';
+import { InputOTP } from '../src/ui/component/input-otp.tsx';
+import { Input } from '../src/ui/component/input.tsx';
+import { JsonViewer } from '../src/ui/component/json-viewer.tsx';
+import { KanbanBoard } from '../src/ui/component/kanban.tsx';
+import { Kbd } from '../src/ui/component/kbd.tsx';
+import { Label } from '../src/ui/component/label.tsx';
+import { LineChart } from '../src/ui/component/line-chart.tsx';
+import { MentionInput } from '../src/ui/component/mention-input.tsx';
+import { Menubar } from '../src/ui/component/menubar.tsx';
+import { Meter } from '../src/ui/component/meter.tsx';
+import { MetricList } from '../src/ui/component/metric-list.tsx';
+import { MultiSelect } from '../src/ui/component/multi-select.tsx';
+import { Navbar } from '../src/ui/component/navbar.tsx';
+import { NavigationMenu } from '../src/ui/component/navigation-menu.tsx';
+import { NumberInput } from '../src/ui/component/number-input.tsx';
+import { PageHeader } from '../src/ui/component/page-header.tsx';
+import { Pagination } from '../src/ui/component/pagination.tsx';
+import { PasswordInput } from '../src/ui/component/password-input.tsx';
+import { PhoneInput } from '../src/ui/component/phone-input.tsx';
+import { Popover } from '../src/ui/component/popover.tsx';
+import { Progress } from '../src/ui/component/progress.tsx';
+import { PromptInput } from '../src/ui/component/prompt-input.tsx';
+import { Prose } from '../src/ui/component/prose.tsx';
+import { RangeSlider } from '../src/ui/component/range-slider.tsx';
+import { Rating } from '../src/ui/component/rating.tsx';
+import { ReasoningBlock } from '../src/ui/component/reasoning-block.tsx';
+import { ResizableSplit } from '../src/ui/component/resizable.tsx';
+import { ScrollArea } from '../src/ui/component/scroll-area.tsx';
+import { SearchInput } from '../src/ui/component/search-input.tsx';
+import { SectionHeader } from '../src/ui/component/section-header.tsx';
+import { SegmentedControl } from '../src/ui/component/segmented-control.tsx';
+import { Select } from '../src/ui/component/select.tsx';
+import { Separator } from '../src/ui/component/separator.tsx';
+import { Sheet } from '../src/ui/component/sheet.tsx';
+import { SidebarNav } from '../src/ui/component/sidebar-nav.tsx';
+import { Slider } from '../src/ui/component/slider.tsx';
+import { Sparkline } from '../src/ui/component/sparkline.tsx';
+import { Spinner } from '../src/ui/component/spinner.tsx';
+import { StatCard } from '../src/ui/component/stat-card.tsx';
+import { StatusDot } from '../src/ui/component/status-dot.tsx';
+import { Stepper } from '../src/ui/component/stepper.tsx';
+import { StickyActionBar } from '../src/ui/component/sticky-bar.tsx';
+import { StreamingText } from '../src/ui/component/streaming-text.tsx';
+import { SuggestionChips } from '../src/ui/component/suggestion-chips.tsx';
+import { Switch } from '../src/ui/component/switch.tsx';
+import { Table } from '../src/ui/component/table.tsx';
+import { Tabs } from '../src/ui/component/tabs.tsx';
+import { TagInput } from '../src/ui/component/tag-input.tsx';
+import { TimePicker } from '../src/ui/component/time-picker.tsx';
+import { Timeline } from '../src/ui/component/timeline.tsx';
+import { Toaster } from '../src/ui/component/toast.tsx';
+import { Skeleton } from '../src/ui/component/skeleton.tsx';
+import { NativeSelect } from '../src/ui/component/native-select.tsx';
+import { Textarea } from '../src/ui/component/textarea.tsx';
+import { Empty } from '../src/ui/component/empty.tsx';
+import { FieldSet } from '../src/ui/component/field.tsx';
+import { Item } from '../src/ui/component/item.tsx';
+import { TogglePrimitive } from '../src/ui/primitive/toggle.tsx';
+import { Toggle } from '../src/ui/component/toggle.tsx';
+import { TokenUsageBar } from '../src/ui/component/token-usage.tsx';
+import { ToolCallCard } from '../src/ui/component/tool-call-card.tsx';
+import { Tooltip } from '../src/ui/component/tooltip.tsx';
+import { TourCard } from '../src/ui/component/tour.tsx';
+import { TreeView } from '../src/ui/component/tree-view.tsx';
+import { VisuallyHidden } from '../src/ui/component/visually-hidden.tsx';
+import { WorkflowGraph } from '../src/ui/component/workflow-graph.tsx';
 
+import { LabelPrimitive } from '../src/ui/primitive/label';
+import { SeparatorPrimitive } from '../src/ui/primitive/separator';
 const fixtures = {
+  'label-primitive': () => <LabelPrimitive>Title</LabelPrimitive>,
+  'separator-primitive': () => <SeparatorPrimitive />,
   'article-preview': () => (
     <ArticlePreview title="Publishing revisions" href="/notes/revisions/" author="Editorial team" />
   ),
@@ -137,6 +150,8 @@ const fixtures = {
   'aspect-ratio': () => <AspectRatio />,
   avatar: () => <Avatar name="Ada" />,
   'back-to-top': () => <BackToTop />,
+  'dropdown-menu': () => <DropdownMenu id="account" />,
+  'button-group': () => <ButtonGroup label="Zoom" />,
   badge: () => <Badge />,
   'banner-cookie': () => <ConsentBanner />,
   'bar-chart': () => (
@@ -327,6 +342,13 @@ const fixtures = {
   'time-picker': () => <TimePicker />,
   timeline: () => <Timeline items={[{ id: 'done', title: 'Published', tone: 'success' }]} />,
   toast: () => <Toaster />,
+  'toggle-primitive': () => <TogglePrimitive />,
+  field: () => <FieldSet />,
+  textarea: () => <Textarea />,
+  'native-select': () => <NativeSelect />,
+  empty: () => <Empty />,
+  skeleton: () => <Skeleton />,
+  item: () => <Item />,
   toggle: () => <Toggle />,
   'token-usage': () => <TokenUsageBar inputTokens={0} outputTokens={0} />,
   'tool-call-card': () => <ToolCallCard toolName="Search" />,
@@ -390,4 +412,11 @@ it('keeps streamed highlighting consistent across multiline comments and replace
     expect(output).toEqual(html(fresh(text)));
   }
   expect(await loadHighlighter('unknown')).toBeNull();
+});
+
+it('exposes a Lucide icon named by external text as an image', () => {
+  const svg = renderToString(<Icon icon={Check} aria-labelledby="status" />, { revive: false });
+  expect(svg).toContain('role="img"');
+  expect(svg).toContain('aria-labelledby="status"');
+  expect(svg).not.toContain('aria-hidden');
 });

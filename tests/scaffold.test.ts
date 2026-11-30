@@ -23,10 +23,10 @@ it('ships UI tokens in the initial CSS of a production Blokd starter', async () 
     fs.writeFileSync(
       path.join(app, 'src/main.tsx'),
       `import { render } from '@fierst/blokd';
-import { Button } from './controls/button';
-import { SiteMenu } from './controls/site-menu';
-import { ArticlePreview } from './controls/article-preview';
-import { ExampleViewer } from './controls/example-viewer';
+import { Button } from './controls/component/button';
+import { SiteMenu } from './controls/component/site-menu';
+import { ArticlePreview } from './controls/component/article-preview';
+import { ExampleViewer } from './controls/component/example-viewer';
 render(<main><SiteMenu id="nav" links={[]} /><ArticlePreview href="/post/" title="Post" /><ExampleViewer title="Button" files={[]}><Button>Continue</Button></ExampleViewer></main>, document.getElementById('app')!);
 `,
     );

@@ -37,7 +37,7 @@ For a controlled switch, keep the value in the parent. For a standalone switch, 
 
 ```tsx
 import { signal } from '@fierst/blokd';
-import { Switch } from './ui/switch';
+import { Switch } from './ui/component/switch';
 
 export function* Preferences() {
   const enabled = signal(true);
@@ -52,9 +52,9 @@ export function* Preferences() {
 For a form, install `form input button`, give the input a name, and handle the submit event. `Form` prevents the browser's default navigation. `Input` associates its label, hint and error with the field. Give icon-only buttons an accessible name. Use a title on dialogs and meaningful row keys for dynamic data.
 
 ```tsx
-import { Form, FormActions } from './ui/form';
-import { Input } from './ui/input';
-import { Button } from './ui/button';
+import { Form, FormActions } from './ui/component/form';
+import { Input } from './ui/component/input';
+import { Button } from './ui/component/button';
 
 export function ContactForm({ save }: { save: (email: string) => void }) {
   return (
@@ -79,8 +79,8 @@ Render a controlled overlay when the parent owns its open state. For a multi-ste
 
 ```tsx
 import { signal } from '@fierst/blokd';
-import { confirmDialog } from './ui/dialog';
-import { Toaster, toast } from './ui/toast';
+import { confirmDialog } from './ui/component/dialog';
+import { Toaster, toast } from './ui/component/toast';
 
 export function* Review() {
   const reviewing = signal(false);
@@ -118,8 +118,8 @@ Mount one `Toaster` for application notifications. `showToast` returns an id for
 Install `data-table line-chart` for a sortable table and SVG chart. Column keys identify row fields. Supply a custom column render function for formatted cells. Line and area charts accept ordered label/value points.
 
 ```tsx
-import { DataTable } from './ui/data-table';
-import { AreaChart } from './ui/line-chart';
+import { DataTable } from './ui/component/data-table';
+import { AreaChart } from './ui/component/line-chart';
 
 const rows = [
   { day: 'Monday', requests: 12 },

@@ -60,7 +60,9 @@ export async function addComponents(names, projectRoot = process.cwd(), options 
       throw new Error('Invalid manifest: ' + name);
     for (const file of item.files) {
       if (
-        !/^src\/ui\/[a-z0-9][a-z0-9.-]*\.(?:tsx?|css)$/.test(file.target) ||
+        !/^src\/ui\/(?:(?:component|primitive)\/)?[a-z0-9][a-z0-9.-]*\.(?:tsx?|css)$/.test(
+          file.target,
+        ) ||
         typeof file.content !== 'string'
       ) {
         throw new Error('Invalid registry file in ' + name);

@@ -8,6 +8,8 @@ const EXPECTED_ITEMS = [
   'theme',
   'icon',
   'button',
+  'button-group',
+  'dropdown-menu',
   'badge',
   'card',
   'input',
@@ -32,6 +34,15 @@ const EXPECTED_ITEMS = [
   'calendar',
   'app-shell',
   'separator',
+  'separator-primitive',
+  'toggle-primitive',
+  'item',
+  'empty',
+  'native-select',
+  'textarea',
+  'field',
+  'skeleton',
+  'label-primitive',
   'aspect-ratio',
   'scroll-area',
   'collapsible',
@@ -117,10 +128,10 @@ const EXPECTED_ITEMS = [
   'site-menu',
 ];
 
-describe('Blokd UI Code-Owned Registry & CLI (109 Items)', () => {
-  it('lists all 109 built registry items with non-empty embedded source manifests', async () => {
+describe('Blokd UI Code-Owned Registry & CLI ', () => {
+  it('lists all built registry items with non-empty embedded source manifests', async () => {
     const items = await listRegistryItems();
-    expect(items.length).toBe(110);
+    expect(items.length).toBe(EXPECTED_ITEMS.length);
     const names = items.map((i) => i.name);
     for (const expected of EXPECTED_ITEMS) {
       expect(names).toContain(expected);
@@ -152,23 +163,23 @@ describe('Blokd UI Code-Owned Registry & CLI (109 Items)', () => {
         expect(first.resolved).toContain(req);
       }
       expect(first.dependencies).toEqual(['@lucide/icons']);
-      expect(first.copied).toContain('src/ui/approval-card.tsx');
-      expect(first.copied).toContain('src/ui/workflow-graph.tsx');
+      expect(first.copied).toContain('src/ui/component/approval-card.tsx');
+      expect(first.copied).toContain('src/ui/component/workflow-graph.tsx');
       expect(first.skipped).toEqual([]);
 
       // Simulate user customizing owned button.tsx
-      const btnPath = path.join(tmp, 'src/ui/button.tsx');
+      const btnPath = path.join(tmp, 'src/ui/component/button.tsx');
       fs.writeFileSync(btnPath, '// user customization\n', 'utf-8');
 
       const second = await addComponents(['bar-chart', 'diff-viewer', 'prompt-input', 'tour'], tmp);
-      expect(second.skipped).toContain('src/ui/button.tsx');
-      expect(second.copied).toContain('src/ui/bar-chart.tsx');
-      expect(second.copied).toContain('src/ui/diff-viewer.tsx');
-      expect(second.copied).toContain('src/ui/prompt-input.tsx');
+      expect(second.skipped).toContain('src/ui/component/button.tsx');
+      expect(second.copied).toContain('src/ui/component/bar-chart.tsx');
+      expect(second.copied).toContain('src/ui/component/diff-viewer.tsx');
+      expect(second.copied).toContain('src/ui/component/prompt-input.tsx');
       expect(fs.readFileSync(btnPath, 'utf-8')).toBe('// user customization\n');
 
       const third = await addComponents(['button'], tmp, { force: true });
-      expect(third.copied).toContain('src/ui/button.tsx');
+      expect(third.copied).toContain('src/ui/component/button.tsx');
       expect(fs.readFileSync(btnPath, 'utf-8')).not.toBe('// user customization\n');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
@@ -200,7 +211,8 @@ describe('standalone registry installs', () => {
         const file = path.join(tmp, target);
         const source = fs.readFileSync(file, 'utf8');
         expect(source).toBe(fs.readFileSync(target, 'utf8').replaceAll('\r\n', '\n'));
-        if (target.endsWith('.tsx')) expect(source).toContain("import './theme.css';");
+        if (target.startsWith('src/ui/primitive/')) expect(source).not.toContain('./theme.css');
+        else if (target.endsWith('.tsx')) expect(source).toContain("import '../theme.css';");
         for (const match of source.matchAll(/(?:from|import) ['"](\.\/[^'"]+)['"]/g)) {
           const imported = path.resolve(path.dirname(file), match[1]);
           expect(['', '.ts', '.tsx'].some((ext) => fs.existsSync(imported + ext))).toBe(true);
@@ -213,4 +225,19 @@ describe('standalone registry installs', () => {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
   });
+});
+
+it('installs a component and its primitive together in a custom UI directory', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blokd-ui-layout-'));
+  try {
+    const options = { uiDir: 'src/design' };
+    const result = await addComponents(['label'], tmp, options);
+    expect(result.copied).toContain('src/design/component/label.tsx');
+    expect(result.copied).toContain('src/design/primitive/label.tsx');
+    const second = await addComponents(['label', 'label-primitive'], tmp, options);
+    expect(second.copied).toEqual([]);
+    expect(second.skipped).toContain('src/design/primitive/label.tsx');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

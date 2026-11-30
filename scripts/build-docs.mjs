@@ -41,6 +41,11 @@ for (const item of items) {
   const names = [];
   for (const node of exported) {
     const decl = node.declaration;
+    if (!decl) {
+      names.push(...node.specifiers.map((specifier) => specifier.exported.name));
+      contracts.push(source.slice(node.start, node.end));
+      continue;
+    }
     const name = decl.id?.name ?? decl.declarations[0].id.name;
     names.push(name);
     const end = decl.type === 'FunctionDeclaration' ? decl.body.start : decl.end;
@@ -48,6 +53,7 @@ for (const item of items) {
   }
 
   const slug = item.name;
+  const modulePath = './' + file.replace(/^src\//, '').replace(/\.tsx?$/, '');
   index.push('- [' + slug + '](#' + slug + ') — ' + item.title);
   const block = [
     '## ' + slug,
@@ -60,7 +66,7 @@ for (const item of items) {
       '. Direct npm dependencies: ' +
       (item.dependencies?.join(', ') || 'none') +
       '.',
-    'Exports from `./ui/' + slug + '`: ' + names.map((name) => '`' + name + '`').join(', ') + '.',
+    'Exports from `' + modulePath + '`: ' + names.map((name) => '`' + name + '`').join(', ') + '.',
   ];
   if (slug !== 'theme') {
     const example = examples.get(slug);
@@ -72,8 +78,8 @@ for (const item of items) {
         (slug === 'icon' ? "import { Check } from '@lucide/icons';\n" : '') +
         'import { ' +
         component +
-        " } from './ui/" +
-        slug +
+        " } from '" +
+        modulePath +
         "';\n\n" +
         example +
         '\n```',

@@ -1,0 +1,16 @@
+{
+  "name": "label-primitive",
+  "type": "ui:component",
+  "title": "Label primitive",
+  "description": "Unstyled label with native accessibility semantics.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/ui/primitive/label.tsx",
+      "target": "src/ui/primitive/label.tsx",
+      "sha256": "9d68b0a3cfbd73ffb52a99d4acead764fe1d1fa6327377690b63880b75aa6e5d",
+      "content": "import type { View } from '@fierst/blokd';\n\nexport function LabelPrimitive({\n  htmlFor,\n  for: id,\n  children,\n  onMouseDown,\n  ...attributes\n}: {\n  htmlFor?: string;\n  for?: string;\n  children?: View;\n  class?: string;\n  onMouseDown?: (event: MouseEvent) => void;\n}) {\n  function mouseDown(event: MouseEvent) {\n    if ((event.target as Element).closest('button,input,select,textarea')) return;\n    onMouseDown?.(event);\n    if (!event.defaultPrevented && event.detail > 1) event.preventDefault();\n  }\n  return (\n    <label {...attributes} for={htmlFor ?? id} onMouseDown={mouseDown}>\n      {children}\n    </label>\n  );\n}\n"
+    }
+  ]
+}

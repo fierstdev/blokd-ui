@@ -1,0 +1,18 @@
+{
+  "name": "empty",
+  "type": "ui:component",
+  "title": "Empty",
+  "description": "Composable empty state with media, title, description and actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/empty.tsx",
+      "target": "src/ui/component/empty.tsx",
+      "sha256": "496546cdb56ca43369ef4e279417e5e2d376dcde32befbe02c29fede24dc1e5c",
+      "content": "import '../theme.css';\nimport { scope, type View } from '@fierst/blokd';\n\ninterface PartProps {\n  class?: string;\n  children?: View;\n  [attribute: string]: unknown;\n}\nconst layout = scope`\n  :scope { display:flex; min-width:0; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; padding:1.5rem; border-radius:.5rem; text-align:center; text-wrap:balance; }\n  @media (min-width:48rem) { :scope { padding:3rem; } }\n  [data-slot=\"empty-header\"], [data-slot=\"empty-content\"] { display:flex; flex-direction:column; align-items:center; max-width:24rem; gap:.5rem; }\n  [data-slot=\"empty-content\"] { gap:1rem; width:100%; min-width:0; font-size:.875rem; }\n  [data-slot=\"empty-icon\"] { margin-bottom:.5rem; display:flex; align-items:center; justify-content:center; flex:none; }\n  [data-slot=\"empty-icon\"][data-variant=\"icon\"] { width:2.5rem; height:2.5rem; border-radius:.5rem; background:var(--blokd-surface-muted); color:var(--blokd-on-surface); }\n  [data-variant=\"icon\"] svg { height:1.5rem; width:1.5rem; pointer-events:none; }\n  [data-slot=\"empty-title\"] { font-size:1.125rem; line-height:1.55; font-weight:500; letter-spacing:-.025em; }\n  [data-slot=\"empty-description\"] { font-size:.875rem; line-height:1.625; color:var(--blokd-on-surface-muted); }\n  [data-slot=\"empty-description\"] a { text-decoration:underline; text-underline-offset:.25rem; }\n`;\nexport function Empty({ class: extraClass, children, ...attributes }: PartProps) {\n  return (\n    <div {...attributes} data-slot=\"empty\" class={[layout, extraClass].filter(Boolean).join(' ')}>\n      {children}\n    </div>\n  );\n}\nexport function EmptyMedia({\n  variant = 'default',\n  children,\n  ...attributes\n}: PartProps & { variant?: 'default' | 'icon' }) {\n  return (\n    <div {...attributes} data-slot=\"empty-icon\" data-variant={variant}>\n      {children}\n    </div>\n  );\n}\nexport function EmptyHeader({ children, ...attributes }: PartProps) {\n  return (\n    <div {...attributes} data-slot=\"empty-header\">\n      {children}\n    </div>\n  );\n}\nexport function EmptyTitle({ children, ...attributes }: PartProps) {\n  return (\n    <div {...attributes} data-slot=\"empty-title\">\n      {children}\n    </div>\n  );\n}\nexport function EmptyDescription({ children, ...attributes }: PartProps) {\n  return (\n    <div {...attributes} data-slot=\"empty-description\">\n      {children}\n    </div>\n  );\n}\nexport function EmptyContent({ children, ...attributes }: PartProps) {\n  return (\n    <div {...attributes} data-slot=\"empty-content\">\n      {children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

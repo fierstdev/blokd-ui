@@ -1,11 +1,10 @@
-import { ExampleBlock } from '../../ui/example-block';
+import { Input } from '../../ui/component/input';
+import { ExampleBlock } from '../../ui/component/example-block';
 
 export function Demo() {
   return (
     <ExampleBlock title="Email field">
-      <label>
-        Email <input type="email" placeholder="you@example.com" />
-      </label>
+      <Input label="Email" type="email" placeholder="you@example.com" />
     </ExampleBlock>
   );
 }

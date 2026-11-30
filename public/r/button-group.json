@@ -1,0 +1,19 @@
+{
+  "name": "button-group",
+  "type": "ui:component",
+  "title": "Button Group",
+  "description": "Join related controls horizontally or vertically with optional separators and text.",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/button-group.tsx",
+      "target": "src/ui/component/button-group.tsx",
+      "sha256": "44d214147c7682beac0616f0ec017a7e36f4b8e428ccb4853fa56c56bf6cf384",
+      "content": "import '../theme.css';\nimport { scope, type View } from '@fierst/blokd';\nimport { Separator } from './separator';\nexport { ButtonGroup } from './button';\n\nconst textStyle = scope`\n  :scope { display:inline-flex; align-items:center; gap:.5rem; padding-inline: .75rem; font-size:.875rem; font-weight:500; border:1px solid var(--blokd-input-border); border-radius:var(--blokd-radius-control); background:var(--blokd-surface-muted); color:var(--blokd-on-surface); }\n`;\nconst divider = scope`\n  :scope[data-orientation=\"vertical\"] { height:auto; align-self:stretch; }\n`;\n\nexport function ButtonGroupText({\n  class: extraClass,\n  children,\n  ...attrs\n}: {\n  class?: string;\n  children?: View;\n  [key: string]: unknown;\n}) {\n  return (\n    <div\n      {...attrs}\n      data-slot=\"button-group-text\"\n      class={[textStyle, extraClass].filter(Boolean).join(' ')}\n    >\n      {children}\n    </div>\n  );\n}\nexport function ButtonGroupSeparator({\n  orientation = 'vertical',\n  class: extraClass,\n  ...attrs\n}: Parameters<typeof Separator>[0]) {\n  return (\n    <Separator\n      {...attrs}\n      orientation={orientation}\n      class={[divider, extraClass].filter(Boolean).join(' ')}\n    />\n  );\n}\n"
+    }
+  ]
+}

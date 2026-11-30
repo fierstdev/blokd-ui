@@ -1,6 +1,6 @@
 # Component and API reference
 
-The 110 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
+The 121 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
 
 - [accordion](#accordion) — Accordion
 - [alert](#alert) — Alert & Banner
@@ -16,6 +16,7 @@ The 110 registry items below are sorted by install slug. Each entry includes its
 - [bar-chart](#bar-chart) — BarChart
 - [breadcrumb](#breadcrumb) — Breadcrumb
 - [button](#button) — Button & ButtonGroup
+- [button-group](#button-group) — Button Group
 - [calendar](#calendar) — Calendar, DatePicker & yield* pickDate()
 - [calendar-heatmap](#calendar-heatmap) — CalendarHeatmap
 - [card](#card) — Card
@@ -41,9 +42,12 @@ The 110 registry items below are sorted by install slug. Each entry includes its
 - [diff-viewer](#diff-viewer) — DiffViewer
 - [donut-chart](#donut-chart) — DonutChart
 - [drawer](#drawer) — Drawer & yield* promptDrawer()
+- [dropdown-menu](#dropdown-menu) — Dropdown Menu
+- [empty](#empty) — Empty
 - [empty-state](#empty-state) — EmptyState
 - [example-block](#example-block) — Example Block
 - [example-viewer](#example-viewer) — Example Viewer
+- [field](#field) — Field
 - [file-upload](#file-upload) — FileUpload
 - [footer](#footer) — Footer
 - [form](#form) — Form, FormSection & FormActions
@@ -53,16 +57,19 @@ The 110 registry items below are sorted by install slug. Each entry includes its
 - [inline-edit](#inline-edit) — InlineEdit
 - [input](#input) — Input & Textarea
 - [input-otp](#input-otp) — InputOTP
+- [item](#item) — Item
 - [json-viewer](#json-viewer) — JsonViewer
 - [kanban](#kanban) — KanbanBoard
 - [kbd](#kbd) — Kbd & KbdGroup
 - [label](#label) — Label & Field
+- [label-primitive](#label-primitive) — Label primitive
 - [line-chart](#line-chart) — LineChart & AreaChart
 - [mention-input](#mention-input) — MentionInput
 - [menubar](#menubar) — Menubar
 - [meter](#meter) — Meter
 - [metric-list](#metric-list) — MetricList
 - [multi-select](#multi-select) — MultiSelect
+- [native-select](#native-select) — Native Select
 - [navbar](#navbar) — Navbar
 - [navigation-menu](#navigation-menu) — NavigationMenu
 - [number-input](#number-input) — NumberInput
@@ -84,9 +91,11 @@ The 110 registry items below are sorted by install slug. Each entry includes its
 - [segmented-control](#segmented-control) — SegmentedControl
 - [select](#select) — Select (Searchable Combobox)
 - [separator](#separator) — Separator
+- [separator-primitive](#separator-primitive) — Separator primitive
 - [sheet](#sheet) — Sheet (Drawer)
 - [sidebar-nav](#sidebar-nav) — SidebarNav
 - [site-menu](#site-menu) — Site Menu
+- [skeleton](#skeleton) — Skeleton
 - [slider](#slider) — Slider
 - [sparkline](#sparkline) — Sparkline
 - [spinner](#spinner) — Spinner & LoadingOverlay
@@ -100,11 +109,13 @@ The 110 registry items below are sorted by install slug. Each entry includes its
 - [table](#table) — Table
 - [tabs](#tabs) — Tabs
 - [tag-input](#tag-input) — TagInput
+- [textarea](#textarea) — Textarea
 - [theme](#theme) — Theme & Design Tokens
 - [time-picker](#time-picker) — TimePicker
 - [timeline](#timeline) — Timeline
 - [toast](#toast) — Toast & Toaster
 - [toggle](#toggle) — Toggle & ToggleGroup
+- [toggle-primitive](#toggle-primitive) — Separator primitive
 - [token-usage](#token-usage) — TokenUsageBar
 - [tool-call-card](#tool-call-card) — ToolCallCard
 - [tooltip](#tooltip) — Tooltip
@@ -119,19 +130,19 @@ Keyboard-navigable disclosure panels with controlled or local state, single or m
 
 Install with `npx blokd-ui add accordion`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/accordion`: `AccordionItem`, `Accordion`.
+Exports from `./ui/component/accordion`: `AccordionItem`, `Accordion`.
 
 Minimal TSX usage
 
 ```tsx
-import { Accordion } from './ui/accordion';
+import { Accordion } from './ui/component/accordion';
 
 (
     <Accordion items={[{ id: 'hours', title: 'Hours', content: 'Weekdays, 9–5' }]} />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/accordion.tsx) · [accordion.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/accordion.tsx#L7)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/accordion.tsx) · [accordion.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/accordion.tsx#L7)
 
 API contracts
 
@@ -149,29 +160,36 @@ export function* Accordion(props: Options, ctx: Ctx<Options>)
 
 ## alert
 
-Semantic status callouts and full-bleed banners with Lucide status icons, action slots, and optional dismissal.
+Composable default and destructive alerts with title, description and action slots, plus dismissible status callouts and banners.
 
 Install with `npx blokd-ui add alert`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/alert`: `AlertTone`, `Alert`, `Banner`.
+Exports from `./ui/component/alert`: `AlertTitle`, `AlertDescription`, `AlertAction`, `AlertTone`, `Alert`, `Banner`.
 
 Minimal TSX usage
 
 ```tsx
-import { Alert } from './ui/alert';
+import { Alert } from './ui/component/alert';
 
 <Alert />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/alert.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/alert.tsx) · [alert.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/alert.tsx#L9)
 
 API contracts
 
 ```ts
+export function AlertTitle({ children, ...props }: Part)
+
+export function AlertDescription({ children, ...props }: Part)
+
+export function AlertAction({ children, ...props }: Part)
+
 export type AlertTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
 export function* Alert(
-  props: {
+  props: Part & {
+    variant?: 'default' | 'destructive';
     tone?: AlertTone;
     title?: string;
     description?: string;
@@ -203,17 +221,17 @@ High-friction destructive confirmation dialog with optional phrase-typing guard 
 
 Install with `npx blokd-ui add alert-dialog`. Direct registry dependencies: theme, icon, dialog, button, input. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/alert-dialog`: `AlertDialog`, `confirmDestructive`.
+Exports from `./ui/component/alert-dialog`: `AlertDialog`, `confirmDestructive`.
 
 Minimal TSX usage
 
 ```tsx
-import { AlertDialog } from './ui/alert-dialog';
+import { AlertDialog } from './ui/component/alert-dialog';
 
 <AlertDialog title="Delete?" description="Confirm" onConfirm={() => {}} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/alert-dialog.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/alert-dialog.tsx)
 
 API contracts
 
@@ -246,17 +264,17 @@ Mobile-first application layout with icon-only collapsible desktop sidebar, auto
 
 Install with `npx blokd-ui add app-shell`. Direct registry dependencies: theme, icon, sheet. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/app-shell`: `NavItem`, `Sidebar`, `AppShell`.
+Exports from `./ui/component/app-shell`: `NavItem`, `Sidebar`, `AppShell`.
 
 Minimal TSX usage
 
 ```tsx
-import { AppShell } from './ui/app-shell';
+import { AppShell } from './ui/component/app-shell';
 
 <AppShell sidebar="Navigation" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/app-shell.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/app-shell.tsx)
 
 API contracts
 
@@ -314,17 +332,17 @@ export function* AppShell(
 
 Install with `npx blokd-ui add approval-card`. Direct registry dependencies: theme, icon, badge, button. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/approval-card`: `ApprovalCard`, `requestApproval`.
+Exports from `./ui/component/approval-card`: `ApprovalCard`, `requestApproval`.
 
 Minimal TSX usage
 
 ```tsx
-import { ApprovalCard } from './ui/approval-card';
+import { ApprovalCard } from './ui/component/approval-card';
 
 <ApprovalCard title="Approve?" onApprove={() => {}} onReject={() => {}} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/approval-card.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/approval-card.tsx)
 
 API contracts
 
@@ -371,19 +389,19 @@ Linked editorial card with featured styling, a semantic publication date, byline
 
 Install with `npx blokd-ui add article-preview`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/article-preview`: `ArticlePreview`.
+Exports from `./ui/component/article-preview`: `ArticlePreview`.
 
 Minimal TSX usage
 
 ```tsx
-import { ArticlePreview } from './ui/article-preview';
+import { ArticlePreview } from './ui/component/article-preview';
 
 (
     <ArticlePreview title="Publishing revisions" href="/notes/revisions/" author="Editorial team" />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/article-preview.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/article-preview.tsx)
 
 API contracts
 
@@ -407,17 +425,17 @@ Native CSS aspect-ratio media wrapper for images, videos, and embeds.
 
 Install with `npx blokd-ui add aspect-ratio`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/aspect-ratio`: `AspectRatio`.
+Exports from `./ui/component/aspect-ratio`: `AspectRatio`.
 
 Minimal TSX usage
 
 ```tsx
-import { AspectRatio } from './ui/aspect-ratio';
+import { AspectRatio } from './ui/component/aspect-ratio';
 
 <AspectRatio />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/aspect-ratio.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/aspect-ratio.tsx)
 
 API contracts
 
@@ -439,17 +457,17 @@ Responsive user avatar with automatic initials fallback, status indicator dots, 
 
 Install with `npx blokd-ui add avatar`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/avatar`: `AvatarSize`, `AvatarStatus`, `Avatar`, `AvatarGroup`.
+Exports from `./ui/component/avatar`: `AvatarSize`, `AvatarStatus`, `Avatar`, `AvatarGroup`.
 
 Minimal TSX usage
 
 ```tsx
-import { Avatar } from './ui/avatar';
+import { Avatar } from './ui/component/avatar';
 
 <Avatar name="Ada" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/avatar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/avatar.tsx)
 
 API contracts
 
@@ -489,17 +507,17 @@ Scroll-aware floating pill button that appears smoothly past a scroll threshold.
 
 Install with `npx blokd-ui add back-to-top`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/back-to-top`: `BackToTop`.
+Exports from `./ui/component/back-to-top`: `BackToTop`.
 
 Minimal TSX usage
 
 ```tsx
-import { BackToTop } from './ui/back-to-top';
+import { BackToTop } from './ui/component/back-to-top';
 
 <BackToTop />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/back-to-top.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/back-to-top.tsx)
 
 API contracts
 
@@ -520,17 +538,17 @@ High-contrast semantic status pills with optional indicator dot.
 
 Install with `npx blokd-ui add badge`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/badge`: `BadgeTone`, `Badge`.
+Exports from `./ui/component/badge`: `BadgeTone`, `Badge`.
 
 Minimal TSX usage
 
 ```tsx
-import { Badge } from './ui/badge';
+import { Badge } from './ui/component/badge';
 
 <Badge />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/badge.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/badge.tsx) · [badge.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/badge.tsx#L8)
 
 API contracts
 
@@ -538,13 +556,17 @@ API contracts
 export type BadgeTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
 
 export function Badge({
-  tone = 'neutral',
+  tone,
+  variant = 'default',
+  href,
   dot = false,
   class: extraClass,
   children,
   ...rest
 }: {
   tone?: BadgeTone;
+  variant?: 'default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link';
+  href?: string;
   dot?: boolean;
   class?: string;
   children?: View;
@@ -558,17 +580,17 @@ Non-intrusive bottom privacy consent banner with Accept All and Essential Only a
 
 Install with `npx blokd-ui add banner-cookie`. Direct registry dependencies: theme, button. Direct npm dependencies: none.
 
-Exports from `./ui/banner-cookie`: `ConsentBanner`.
+Exports from `./ui/component/banner-cookie`: `ConsentBanner`.
 
 Minimal TSX usage
 
 ```tsx
-import { ConsentBanner } from './ui/banner-cookie';
+import { ConsentBanner } from './ui/component/banner-cookie';
 
 <ConsentBanner />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/banner-cookie.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/banner-cookie.tsx)
 
 API contracts
 
@@ -591,12 +613,12 @@ Zero-dependency responsive SVG bar chart with hover callouts and gridlines.
 
 Install with `npx blokd-ui add bar-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/bar-chart`: `ChartDatum`, `BarChart`.
+Exports from `./ui/component/bar-chart`: `ChartDatum`, `BarChart`.
 
 Minimal TSX usage
 
 ```tsx
-import { BarChart } from './ui/bar-chart';
+import { BarChart } from './ui/component/bar-chart';
 
 (
     <BarChart
@@ -608,7 +630,7 @@ import { BarChart } from './ui/bar-chart';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/bar-chart.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/bar-chart.tsx)
 
 API contracts
 
@@ -636,17 +658,17 @@ Horizontally scrollable semantic breadcrumb trail with Lucide chevrons and plain
 
 Install with `npx blokd-ui add breadcrumb`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/breadcrumb`: `BreadcrumbItem`, `Breadcrumb`.
+Exports from `./ui/component/breadcrumb`: `BreadcrumbItem`, `Breadcrumb`.
 
 Minimal TSX usage
 
 ```tsx
-import { Breadcrumb } from './ui/breadcrumb';
+import { Breadcrumb } from './ui/component/breadcrumb';
 
 <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Settings' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/breadcrumb.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/breadcrumb.tsx)
 
 API contracts
 
@@ -674,24 +696,40 @@ Proven primary/secondary/outline/ghost/destructive/link buttons with subtle pres
 
 Install with `npx blokd-ui add button`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/button`: `ButtonVariant`, `ButtonSize`, `ButtonProps`, `Button`, `ButtonGroup`.
+Exports from `./ui/component/button`: `ButtonVariant`, `ButtonSize`, `ButtonProps`, `Button`, `ButtonGroup`.
 
 Minimal TSX usage
 
 ```tsx
-import { Button } from './ui/button';
+import { Button } from './ui/component/button';
 
 <Button variant="primary">Continue</Button>
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/button.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/button.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L40) · [button.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button.tsx#L15) · [empty.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/empty.tsx#L34) · [item.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/item.tsx#L35)
 
 API contracts
 
 ```ts
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link';
+export type ButtonVariant =
+  | 'default'
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'destructive'
+  | 'link';
 
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+export type ButtonSize =
+  | 'xs'
+  | 'sm'
+  | 'default'
+  | 'md'
+  | 'lg'
+  | 'icon'
+  | 'icon-xs'
+  | 'icon-sm'
+  | 'icon-lg';
 
 export interface ButtonProps {
   variant?: ButtonVariant;
@@ -705,8 +743,8 @@ export interface ButtonProps {
 }
 
 export function Button({
-  variant = 'outline',
-  size = 'md',
+  variant = 'default',
+  size = 'default',
   loading = false,
   disabled = false,
   type = 'button',
@@ -715,7 +753,59 @@ export function Button({
   ...rest
 }: ButtonProps)
 
-export function ButtonGroup(props: { class?: string; children?: View; label?: string })
+export function ButtonGroup({
+  label,
+  children,
+  orientation = 'horizontal',
+  class: extraClass,
+  ...attributes
+}: {
+  label?: string;
+  children?: View;
+  orientation?: 'horizontal' | 'vertical';
+  class?: string;
+  [attribute: string]: unknown;
+})
+```
+
+## button-group
+
+Join related controls horizontally or vertically with optional separators and text.
+
+Install with `npx blokd-ui add button-group`. Direct registry dependencies: button, separator. Direct npm dependencies: none.
+
+Exports from `./ui/component/button-group`: `ButtonGroup`, `ButtonGroupText`, `ButtonGroupSeparator`.
+
+Minimal TSX usage
+
+```tsx
+import { ButtonGroup } from './ui/component/button-group';
+
+<ButtonGroup label="Zoom" />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/button-group.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L40)
+
+API contracts
+
+```ts
+export { ButtonGroup } from './button';
+
+export function ButtonGroupText({
+  class: extraClass,
+  children,
+  ...attrs
+}: {
+  class?: string;
+  children?: View;
+  [key: string]: unknown;
+})
+
+export function ButtonGroupSeparator({
+  orientation = 'vertical',
+  class: extraClass,
+  ...attrs
+}: Parameters<typeof Separator>[0])
 ```
 
 ## calendar
@@ -724,17 +814,17 @@ Zero-dependency Intl Calendar with Month & Year dropdowns (1900–2046) + direct
 
 Install with `npx blokd-ui add calendar`. Direct registry dependencies: theme, icon, button, dialog. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/calendar`: `toIsoDate`, `Calendar`, `DatePicker`, `pickDate`.
+Exports from `./ui/component/calendar`: `toIsoDate`, `Calendar`, `DatePicker`, `pickDate`.
 
 Minimal TSX usage
 
 ```tsx
-import { Calendar } from './ui/calendar';
+import { Calendar } from './ui/component/calendar';
 
 <Calendar />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/calendar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/calendar.tsx)
 
 API contracts
 
@@ -795,17 +885,17 @@ Activity and contribution density heatmap grid using OKLCH primary intensity sto
 
 Install with `npx blokd-ui add calendar-heatmap`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/calendar-heatmap`: `CalendarHeatmap`.
+Exports from `./ui/component/calendar-heatmap`: `CalendarHeatmap`.
 
 Minimal TSX usage
 
 ```tsx
-import { CalendarHeatmap } from './ui/calendar-heatmap';
+import { CalendarHeatmap } from './ui/component/calendar-heatmap';
 
 <CalendarHeatmap values={[{ date: '2026-11-01', count: 4 }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/calendar-heatmap.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/calendar-heatmap.tsx)
 
 API contracts
 
@@ -828,17 +918,17 @@ Crisp opaque cards (default, elevated, muted) with 1px hairline borders, shadow-
 
 Install with `npx blokd-ui add card`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/card`: `CardVariant`, `Card`.
+Exports from `./ui/component/card`: `CardVariant`, `Card`.
 
 Minimal TSX usage
 
 ```tsx
-import { Card } from './ui/card';
+import { Card } from './ui/component/card';
 
 <Card />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/card.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/card.tsx)
 
 API contracts
 
@@ -872,12 +962,12 @@ Zero-dependency CSS Scroll-Snap carousel with touch swiping, dot indicators, and
 
 Install with `npx blokd-ui add carousel`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/carousel`: `Carousel`.
+Exports from `./ui/component/carousel`: `Carousel`.
 
 Minimal TSX usage
 
 ```tsx
-import { Carousel } from './ui/carousel';
+import { Carousel } from './ui/component/carousel';
 
 (
     <Carousel
@@ -889,7 +979,7 @@ import { Carousel } from './ui/carousel';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/carousel.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/carousel.tsx)
 
 API contracts
 
@@ -910,17 +1000,17 @@ Clean user, assistant, and system chat bubbles with avatar, timestamp, and actio
 
 Install with `npx blokd-ui add chat-message`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/chat-message`: `ChatMessage`, `ChatList`.
+Exports from `./ui/component/chat-message`: `ChatMessage`, `ChatList`.
 
 Minimal TSX usage
 
 ```tsx
-import { ChatMessage } from './ui/chat-message';
+import { ChatMessage } from './ui/component/chat-message';
 
 <ChatMessage />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/chat-message.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/chat-message.tsx)
 
 API contracts
 
@@ -950,23 +1040,24 @@ Accessible checkboxes (with indeterminate state), checkbox groups, and radio gro
 
 Install with `npx blokd-ui add checkbox`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/checkbox`: `Checkbox`, `ChoiceOption`, `CheckboxGroup`, `RadioGroup`.
+Exports from `./ui/component/checkbox`: `Checkbox`, `ChoiceOption`, `CheckboxGroup`, `RadioGroup`.
 
 Minimal TSX usage
 
 ```tsx
-import { Checkbox } from './ui/checkbox';
+import { Checkbox } from './ui/component/checkbox';
 
 <Checkbox />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/checkbox.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/checkbox.tsx) · [checkbox.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/checkbox.tsx#L18) · [label.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/label.tsx#L10)
 
 API contracts
 
 ```ts
 export function* Checkbox(
   props: {
+    'aria-describedby'?: string;
     checked?: boolean;
     defaultChecked?: boolean;
     indeterminate?: boolean;
@@ -974,6 +1065,7 @@ export function* Checkbox(
     description?: string;
     disabled?: boolean;
     card?: boolean;
+    id?: string;
     name?: string;
     value?: string;
     onChange?: (checked: boolean) => void;
@@ -1025,17 +1117,17 @@ Inline superscript [1] citation chip and footer source link cards.
 
 Install with `npx blokd-ui add citation-badge`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/citation-badge`: `CitationBadge`, `SourceList`.
+Exports from `./ui/component/citation-badge`: `CitationBadge`, `SourceList`.
 
 Minimal TSX usage
 
 ```tsx
-import { CitationBadge } from './ui/citation-badge';
+import { CitationBadge } from './ui/component/citation-badge';
 
 <CitationBadge index={1} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/citation-badge.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/citation-badge.tsx)
 
 API contracts
 
@@ -1063,14 +1155,14 @@ export function SourceList({
 
 Composable source, diffs and terminal output with copy controls.
 
-Install with `npx blokd-ui add code-block`. Direct registry dependencies: copy-button. Direct npm dependencies: none.
+Install with `npx blokd-ui add code-block`. Direct registry dependencies: copy-button, code-highlighter. Direct npm dependencies: none.
 
-Exports from `./ui/code-block`: `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter`, `CodeBlockCopyButton`, `CodeBlockLine`, `CodeBlockContent`.
+Exports from `./ui/component/code-block`: `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter`, `CodeBlockCopyButton`, `CodeBlockContent`, `CodeBlockLine`, `CodeBlockSource`.
 
 Minimal TSX usage
 
 ```tsx
-import { CodeBlock } from './ui/code-block';
+import { CodeBlock } from './ui/component/code-block';
 
 (
     <CodeBlock>
@@ -1079,7 +1171,7 @@ import { CodeBlock } from './ui/code-block';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/code-block.tsx) · [code-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/code-block.tsx#L13)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/code-block.tsx) · [code-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/code-block.tsx#L13)
 
 API contracts
 
@@ -1098,32 +1190,28 @@ export function CodeBlockFooter(p: Part)
 
 export function CodeBlockCopyButton(p: { value: string; class?: string })
 
-export function CodeBlockLine(
-  p: Part & { variant?: 'added' | 'removed' | 'highlighted' | 'default' },
-)
+export { CodeBlockContent, CodeBlockLine } from './code-block-content';
 
-export function CodeBlockContent(
-  p: Part & { wrap?: boolean; lineNumbers?: boolean; startLine?: number },
-)
+export { HighlightedCode as CodeBlockSource } from './code-highlighter';
 ```
 
 ## code-highlighter
 
 Lazy syntax highlighting and incremental streaming for code blocks.
 
-Install with `npx blokd-ui add code-highlighter`. Direct registry dependencies: code-block. Direct npm dependencies: shiki@^4.6.0.
+Install with `npx blokd-ui add code-highlighter`. Direct registry dependencies: theme. Direct npm dependencies: shiki@^4.6.0.
 
-Exports from `./ui/code-highlighter`: `loadHighlighter`, `highlightCode`, `HighlightedCode`.
+Exports from `./ui/component/code-highlighter`: `loadHighlighter`, `highlightCode`, `HighlightedCode`.
 
 Minimal TSX usage
 
 ```tsx
-import { HighlightedCode } from './ui/code-highlighter';
+import { HighlightedCode } from './ui/component/code-highlighter';
 
 <HighlightedCode language="text" code="Hello" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/code-highlighter.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/code-highlighter.tsx)
 
 API contracts
 
@@ -1144,17 +1232,17 @@ Accessible single disclosure section with preview slot and Lucide toggle control
 
 Install with `npx blokd-ui add collapsible`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/collapsible`: `Collapsible`.
+Exports from `./ui/component/collapsible`: `Collapsible`.
 
 Minimal TSX usage
 
 ```tsx
-import { Collapsible } from './ui/collapsible';
+import { Collapsible } from './ui/component/collapsible';
 
 <Collapsible />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/collapsible.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/collapsible.tsx)
 
 API contracts
 
@@ -1179,17 +1267,17 @@ Swatch palette + native color picker + hex text input inside a viewport-clamped 
 
 Install with `npx blokd-ui add color-picker`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/color-picker`: `ColorPicker`.
+Exports from `./ui/component/color-picker`: `ColorPicker`.
 
 Minimal TSX usage
 
 ```tsx
-import { ColorPicker } from './ui/color-picker';
+import { ColorPicker } from './ui/component/color-picker';
 
 <ColorPicker />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/color-picker.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/color-picker.tsx)
 
 API contracts
 
@@ -1213,17 +1301,17 @@ Autocomplete text input with filterable listbox, keyboard nav, and optional crea
 
 Install with `npx blokd-ui add combobox`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/combobox`: `Combobox`.
+Exports from `./ui/component/combobox`: `Combobox`.
 
 Minimal TSX usage
 
 ```tsx
-import { Combobox } from './ui/combobox';
+import { Combobox } from './ui/component/combobox';
 
 <Combobox options={['Oslo', 'Lima']} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/combobox.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/combobox.tsx)
 
 API contracts
 
@@ -1249,19 +1337,19 @@ Opaque ⌘K command palette with grouped search, auto-focus, keyboard nav, ctx.s
 
 Install with `npx blokd-ui add command`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/command`: `CommandItem`, `CommandPalette`, `pickCommand`.
+Exports from `./ui/component/command`: `CommandItem`, `CommandPalette`, `pickCommand`.
 
 Minimal TSX usage
 
 ```tsx
-import { CommandPalette } from './ui/command';
+import { CommandPalette } from './ui/component/command';
 
 (
     <CommandPalette items={[{ id: 'home', label: 'Home', onSelect: () => location.assign('/') }]} />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/command.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/command.tsx)
 
 API contracts
 
@@ -1301,17 +1389,17 @@ Interactive dashboard and table filter toolbar with search, toggleable filter ch
 
 Install with `npx blokd-ui add command-bar`. Direct registry dependencies: theme, icon, search-input. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/command-bar`: `FilterBar`.
+Exports from `./ui/component/command-bar`: `FilterBar`.
 
 Minimal TSX usage
 
 ```tsx
-import { FilterBar } from './ui/command-bar';
+import { FilterBar } from './ui/component/command-bar';
 
 <FilterBar />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/command-bar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/command-bar.tsx)
 
 API contracts
 
@@ -1345,17 +1433,17 @@ Responsive page Container (sm/md/lg/xl/full) plus vertical Stack and wrapping Cl
 
 Install with `npx blokd-ui add container`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/container`: `Container`, `Stack`, `Cluster`.
+Exports from `./ui/component/container`: `Container`, `Stack`, `Cluster`.
 
 Minimal TSX usage
 
 ```tsx
-import { Container } from './ui/container';
+import { Container } from './ui/component/container';
 
 <Container />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/container.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/container.tsx)
 
 API contracts
 
@@ -1403,19 +1491,19 @@ Right-click viewport-clamped floating menu with shortcuts, separators, destructi
 
 Install with `npx blokd-ui add context-menu`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/context-menu`: `ContextMenuItem`, `ContextMenu`.
+Exports from `./ui/component/context-menu`: `ContextMenuItem`, `ContextMenu`.
 
 Minimal TSX usage
 
 ```tsx
-import { ContextMenu } from './ui/context-menu';
+import { ContextMenu } from './ui/component/context-menu';
 
 (
     <ContextMenu items={[{ id: 'print', label: 'Print', onSelect: () => window.print() }]} />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/context-menu.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/context-menu.tsx)
 
 API contracts
 
@@ -1446,17 +1534,17 @@ Clipboard copy button with animated Check feedback and clean CodeBlock with file
 
 Install with `npx blokd-ui add copy-button`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/copy-button`: `CopyButton`, `CodeBlock`.
+Exports from `./ui/component/copy-button`: `CopyButton`, `CodeBlock`.
 
 Minimal TSX usage
 
 ```tsx
-import { CopyButton } from './ui/copy-button';
+import { CopyButton } from './ui/component/copy-button';
 
 <CopyButton text="Copy" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/copy-button.tsx) · [code-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/code-block.tsx#L13)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/copy-button.tsx) · [code-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/code-block.tsx#L13)
 
 API contracts
 
@@ -1491,17 +1579,17 @@ Tabular-numeral monetary input with currency symbol, ISO badge, and blur precisi
 
 Install with `npx blokd-ui add currency-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/currency-input`: `CurrencyInput`.
+Exports from `./ui/component/currency-input`: `CurrencyInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { CurrencyInput } from './ui/currency-input';
+import { CurrencyInput } from './ui/component/currency-input';
 
 <CurrencyInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/currency-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/currency-input.tsx)
 
 API contracts
 
@@ -1526,12 +1614,12 @@ Mobile-first sortable, searchable, O(n log n) LIS-keyed table that stacks into l
 
 Install with `npx blokd-ui add data-table`. Direct registry dependencies: theme, input, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/data-table`: `ColumnDef`, `DataTable`.
+Exports from `./ui/component/data-table`: `ColumnDef`, `DataTable`.
 
 Minimal TSX usage
 
 ```tsx
-import { DataTable } from './ui/data-table';
+import { DataTable } from './ui/component/data-table';
 
 (
     <DataTable
@@ -1542,7 +1630,7 @@ import { DataTable } from './ui/data-table';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/data-table.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/data-table.tsx)
 
 API contracts
 
@@ -1574,17 +1662,17 @@ Start/End date range selector with quick range presets (7/30/90 days) and automa
 
 Install with `npx blokd-ui add date-range-picker`. Direct registry dependencies: theme, icon, calendar. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/date-range-picker`: `DateRange`, `DateRangePicker`.
+Exports from `./ui/component/date-range-picker`: `DateRange`, `DateRangePicker`.
 
 Minimal TSX usage
 
 ```tsx
-import { DateRangePicker } from './ui/date-range-picker';
+import { DateRangePicker } from './ui/component/date-range-picker';
 
 <DateRangePicker />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/date-range-picker.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/date-range-picker.tsx)
 
 API contracts
 
@@ -1612,17 +1700,17 @@ Structured semantic <dl> key-value detail list with responsive stacked mobile la
 
 Install with `npx blokd-ui add description-list`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/description-list`: `DescriptionItem`, `DescriptionList`.
+Exports from `./ui/component/description-list`: `DescriptionItem`, `DescriptionList`.
 
 Minimal TSX usage
 
 ```tsx
-import { DescriptionList } from './ui/description-list';
+import { DescriptionList } from './ui/component/description-list';
 
 <DescriptionList items={[{ term: 'Owner', detail: 'Ada' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/description-list.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/description-list.tsx)
 
 API contracts
 
@@ -1650,17 +1738,17 @@ Opaque elevated native <dialog> with Safari-safe scrollable body, backdrop light
 
 Install with `npx blokd-ui add dialog`. Direct registry dependencies: theme, button, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/dialog`: `Dialog`, `ConfirmDialogOptions`, `confirmDialog`.
+Exports from `./ui/component/dialog`: `Dialog`, `ConfirmDialogOptions`, `confirmDialog`.
 
 Minimal TSX usage
 
 ```tsx
-import { Dialog } from './ui/dialog';
+import { Dialog } from './ui/component/dialog';
 
 <Dialog />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/dialog.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/dialog.tsx)
 
 API contracts
 
@@ -1704,12 +1792,12 @@ Unified code and SQL diff viewer with line numbers and semantic add/delete highl
 
 Install with `npx blokd-ui add diff-viewer`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/diff-viewer`: `DiffLine`, `DiffViewer`.
+Exports from `./ui/component/diff-viewer`: `DiffLine`, `DiffViewer`.
 
 Minimal TSX usage
 
 ```tsx
-import { DiffViewer } from './ui/diff-viewer';
+import { DiffViewer } from './ui/component/diff-viewer';
 
 (
     <DiffViewer
@@ -1721,7 +1809,7 @@ import { DiffViewer } from './ui/diff-viewer';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/diff-viewer.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/diff-viewer.tsx)
 
 API contracts
 
@@ -1749,12 +1837,12 @@ Zero-dependency SVG donut chart with center KPI total and percentage legend.
 
 Install with `npx blokd-ui add donut-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/donut-chart`: `DonutSlice`, `DonutChart`.
+Exports from `./ui/component/donut-chart`: `DonutSlice`, `DonutChart`.
 
 Minimal TSX usage
 
 ```tsx
-import { DonutChart } from './ui/donut-chart';
+import { DonutChart } from './ui/component/donut-chart';
 
 (
     <DonutChart
@@ -1766,7 +1854,7 @@ import { DonutChart } from './ui/donut-chart';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/donut-chart.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/donut-chart.tsx)
 
 API contracts
 
@@ -1798,17 +1886,17 @@ Mobile-first bottom action drawer built on Sheet plus Blokd-native yield* prompt
 
 Install with `npx blokd-ui add drawer`. Direct registry dependencies: theme, sheet, button. Direct npm dependencies: none.
 
-Exports from `./ui/drawer`: `Drawer`, `DrawerAction`, `promptDrawer`.
+Exports from `./ui/component/drawer`: `Drawer`, `DrawerAction`, `promptDrawer`.
 
 Minimal TSX usage
 
 ```tsx
-import { Drawer } from './ui/drawer';
+import { Drawer } from './ui/component/drawer';
 
 <Drawer />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/drawer.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/drawer.tsx)
 
 API contracts
 
@@ -1847,23 +1935,122 @@ export function* promptDrawer(opts: {
 }): Generator<View, string | null, any>
 ```
 
+## dropdown-menu
+
+Composable action menus with keyboard navigation, nested submenus, shortcuts and radio choices.
+
+Install with `npx blokd-ui add dropdown-menu`. Direct registry dependencies: button, icon, theme. Direct npm dependencies: none.
+
+Exports from `./ui/component/dropdown-menu`: `DropdownMenu`, `DropdownMenuSub`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger`, `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`.
+
+Minimal TSX usage
+
+```tsx
+import { DropdownMenu } from './ui/component/dropdown-menu';
+
+<DropdownMenu id="account" />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/dropdown-menu.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L58) · [dropdown-menu.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dropdown-menu.tsx#L20)
+
+API contracts
+
+```ts
+export function DropdownMenu({ id, children }: Part & { id: string })
+
+export const DropdownMenuSub = DropdownMenu;
+
+export function DropdownMenuTrigger(props: ButtonProps)
+
+export function DropdownMenuContent({
+  children,
+  align = 'start',
+  class: extraClass,
+}: Part & { align?: 'start' | 'end' })
+
+export const DropdownMenuSubContent = DropdownMenuContent;
+
+export function DropdownMenuSubTrigger({ children }: Part)
+
+export function DropdownMenuGroup({ children }: Part)
+
+export function DropdownMenuLabel({ children }: Part)
+
+export function DropdownMenuSeparator()
+
+export function DropdownMenuShortcut({ children }: Part)
+
+export function DropdownMenuItem({
+  children,
+  disabled,
+  variant = 'default',
+  onSelect,
+}: Part & { disabled?: boolean; variant?: 'default' | 'destructive'; onSelect?: () => void })
+
+export function DropdownMenuRadioGroup({
+  children,
+  value,
+  onValueChange,
+}: Part & { value: string; onValueChange: (value: string) => void })
+
+export function DropdownMenuRadioItem({ children, value }: Part & { value: string })
+```
+
+## empty
+
+Composable empty state with media, title, description and actions.
+
+Install with `npx blokd-ui add empty`. Direct registry dependencies: theme. Direct npm dependencies: none.
+
+Exports from `./ui/component/empty`: `Empty`, `EmptyMedia`, `EmptyHeader`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`.
+
+Minimal TSX usage
+
+```tsx
+import { Empty } from './ui/component/empty';
+
+<Empty />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/empty.tsx) · [empty.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/empty.tsx#L40)
+
+API contracts
+
+```ts
+export function Empty({ class: extraClass, children, ...attributes }: PartProps)
+
+export function EmptyMedia({
+  variant = 'default',
+  children,
+  ...attributes
+}: PartProps & { variant?: 'default' | 'icon' })
+
+export function EmptyHeader({ children, ...attributes }: PartProps)
+
+export function EmptyTitle({ children, ...attributes }: PartProps)
+
+export function EmptyDescription({ children, ...attributes }: PartProps)
+
+export function EmptyContent({ children, ...attributes }: PartProps)
+```
+
 ## empty-state
 
 Dashed-border empty state placeholder with centered Lucide icon, copy, and call-to-action slot.
 
 Install with `npx blokd-ui add empty-state`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/empty-state`: `EmptyState`.
+Exports from `./ui/component/empty-state`: `EmptyState`.
 
 Minimal TSX usage
 
 ```tsx
-import { EmptyState } from './ui/empty-state';
+import { EmptyState } from './ui/component/empty-state';
 
 <EmptyState title="Empty" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/empty-state.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/empty-state.tsx)
 
 API contracts
 
@@ -1889,17 +2076,17 @@ A labeled preview surface for a live component.
 
 Install with `npx blokd-ui add example-block`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/example-block`: `ExampleBlock`.
+Exports from `./ui/component/example-block`: `ExampleBlock`.
 
 Minimal TSX usage
 
 ```tsx
-import { ExampleBlock } from './ui/example-block';
+import { ExampleBlock } from './ui/component/example-block';
 
 <ExampleBlock title="Preview">Example</ExampleBlock>
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/example-block.tsx) · [example-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-block.tsx#L5)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/example-block.tsx) · [example-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-block.tsx#L6)
 
 API contracts
 
@@ -1911,14 +2098,14 @@ export function ExampleBlock(props: { title: string; children: View })
 
 Inspect copyable source beneath a live example in an inline disclosure.
 
-Install with `npx blokd-ui add example-viewer`. Direct registry dependencies: example-block, code-block. Direct npm dependencies: none.
+Install with `npx blokd-ui add example-viewer`. Direct registry dependencies: example-block, code-block, code-highlighter. Direct npm dependencies: none.
 
-Exports from `./ui/example-viewer`: `ExampleViewer`.
+Exports from `./ui/component/example-viewer`: `ExampleViewer`.
 
 Minimal TSX usage
 
 ```tsx
-import { ExampleViewer } from './ui/example-viewer';
+import { ExampleViewer } from './ui/component/example-viewer';
 
 (
     <ExampleViewer
@@ -1930,7 +2117,7 @@ import { ExampleViewer } from './ui/example-viewer';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/example-viewer.tsx) · [example-viewer.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-viewer.tsx#L7)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/example-viewer.tsx) · [example-viewer.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-viewer.tsx#L7)
 
 API contracts
 
@@ -1938,10 +2125,67 @@ API contracts
 export function ExampleViewer(props: {
   title: string;
   children: View;
-  files: readonly { filename: string; code: string }[];
+  files: readonly { filename: string; code: string; language?: string }[];
   sourcePanel?: View;
   onSource?: () => void;
 })
+```
+
+## field
+
+Composable labeled controls, descriptions, validation messages and native fieldsets.
+
+Install with `npx blokd-ui add field`. Direct registry dependencies: theme, label, separator. Direct npm dependencies: none.
+
+Exports from `./ui/component/field`: `FieldSet`, `FieldGroup`, `FieldContent`, `FieldTitle`, `FieldDescription`, `Field`, `FieldLabel`, `FieldLegend`, `FieldSeparator`, `FieldError`.
+
+Minimal TSX usage
+
+```tsx
+import { FieldSet } from './ui/component/field';
+
+<FieldSet />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/field.tsx) · [checkbox.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/checkbox.tsx#L25) · [field.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/field.tsx#L13)
+
+API contracts
+
+```ts
+export function FieldSet({ class: extraClass, children, ...attributes }: FieldPartProps)
+
+export function FieldGroup({ class: extraClass, children, ...attributes }: FieldPartProps)
+
+export function FieldContent({ class: extraClass, children, ...attributes }: FieldPartProps)
+
+export function FieldTitle({ class: extraClass, children, ...attributes }: FieldPartProps)
+
+export function FieldDescription({ class: extraClass, children, ...attributes }: FieldPartProps)
+
+export function Field({
+  orientation = 'vertical',
+  class: extraClass,
+  children,
+  ...attributes
+}: FieldPartProps & { orientation?: 'vertical' | 'horizontal' | 'responsive' })
+
+export function FieldLabel({ children, ...props }: Parameters<typeof Label>[0])
+
+export function FieldLegend({
+  variant = 'legend',
+  class: extraClass,
+  children,
+  ...attributes
+}: FieldPartProps & { variant?: 'legend' | 'label' })
+
+export function FieldSeparator({ class: extraClass, children, ...attributes }: FieldPartProps)
+
+export function FieldError({
+  errors = [],
+  class: extraClass,
+  children,
+  ...attributes
+}: FieldPartProps & { errors?: ReadonlyArray<{ message?: string } | undefined> })
 ```
 
 ## file-upload
@@ -1950,17 +2194,17 @@ Drag-and-drop & click file upload dropzone with max-size validation and removabl
 
 Install with `npx blokd-ui add file-upload`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/file-upload`: `FileUpload`.
+Exports from `./ui/component/file-upload`: `FileUpload`.
 
 Minimal TSX usage
 
 ```tsx
-import { FileUpload } from './ui/file-upload';
+import { FileUpload } from './ui/component/file-upload';
 
 <FileUpload />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/file-upload.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/file-upload.tsx)
 
 API contracts
 
@@ -1985,17 +2229,17 @@ Multi-column SaaS and documentation footer with brand block, link columns, and l
 
 Install with `npx blokd-ui add footer`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/footer`: `FooterColumn`, `Footer`.
+Exports from `./ui/component/footer`: `FooterColumn`, `Footer`.
 
 Minimal TSX usage
 
 ```tsx
-import { Footer } from './ui/footer';
+import { Footer } from './ui/component/footer';
 
 <Footer brand="Example" columns={[]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/footer.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/footer.tsx)
 
 API contracts
 
@@ -2028,17 +2272,17 @@ Structured two-column split or stacked Tailwind UI settings form layout.
 
 Install with `npx blokd-ui add form`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/form`: `Form`, `FormSection`, `FormActions`.
+Exports from `./ui/component/form`: `Form`, `FormSection`, `FormActions`.
 
 Minimal TSX usage
 
 ```tsx
-import { Form } from './ui/form';
+import { Form } from './ui/component/form';
 
 <Form />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/form.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/form.tsx)
 
 API contracts
 
@@ -2076,17 +2320,17 @@ Responsive 1/2/3/4-column Grid and multi-span BentoGrid / BentoCard feature show
 
 Install with `npx blokd-ui add grid`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/grid`: `Grid`, `BentoGrid`, `BentoCard`.
+Exports from `./ui/component/grid`: `Grid`, `BentoGrid`, `BentoCard`.
 
 Minimal TSX usage
 
 ```tsx
-import { Grid } from './ui/grid';
+import { Grid } from './ui/component/grid';
 
 <Grid />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/grid.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/grid.tsx)
 
 API contracts
 
@@ -2128,17 +2372,17 @@ Rich hover/focus preview card with open/close delays, Escape dismiss, and try/fi
 
 Install with `npx blokd-ui add hover-card`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/hover-card`: `HoverCard`.
+Exports from `./ui/component/hover-card`: `HoverCard`.
 
 Minimal TSX usage
 
 ```tsx
-import { HoverCard } from './ui/hover-card';
+import { HoverCard } from './ui/component/hover-card';
 
 <HoverCard trigger="Details" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/hover-card.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/hover-card.tsx)
 
 API contracts
 
@@ -2164,18 +2408,18 @@ Zero-overhead Slot-Compiled SVG renderer for tree-shakeable `@lucide/icons` (and
 
 Install with `npx blokd-ui add icon`. Direct registry dependencies: theme. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/icon`: `LucideIconNode`, `LucideIconData`, `LucideIconInput`, `IconProps`, `Icon`, `createIcon`.
+Exports from `./ui/component/icon`: `LucideIconNode`, `LucideIconData`, `LucideIconInput`, `IconProps`, `Icon`, `createIcon`.
 
 Minimal TSX usage
 
 ```tsx
 import { Check } from '@lucide/icons';
-import { Icon } from './ui/icon';
+import { Icon } from './ui/component/icon';
 
 <Icon icon={Check} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/icon.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/icon.tsx) · [alert.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/alert.tsx#L10) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L43) · [button.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button.tsx#L17) · [empty.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/empty.tsx#L43) · [icon.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/icon.tsx#L12) · [item.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/item.tsx#L42) · [toggle-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/toggle-primitive.tsx#L16) · [toggle.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/toggle.tsx#L14)
 
 API contracts
 
@@ -2240,17 +2484,17 @@ Click-to-edit text control with Enter-to-save, Escape-to-cancel, and pencil affo
 
 Install with `npx blokd-ui add inline-edit`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/inline-edit`: `InlineEdit`.
+Exports from `./ui/component/inline-edit`: `InlineEdit`.
 
 Minimal TSX usage
 
 ```tsx
-import { InlineEdit } from './ui/inline-edit';
+import { InlineEdit } from './ui/component/inline-edit';
 
 <InlineEdit />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/inline-edit.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/inline-edit.tsx)
 
 API contracts
 
@@ -2271,19 +2515,19 @@ export function* InlineEdit(
 
 Accessible form inputs with bind:value, label, hint, aria-invalid error announcements, and adornments.
 
-Install with `npx blokd-ui add input`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add input`. Direct registry dependencies: theme, field. Direct npm dependencies: none.
 
-Exports from `./ui/input`: `Input`, `Textarea`.
+Exports from `./ui/component/input`: `Input`, `Textarea`.
 
 Minimal TSX usage
 
 ```tsx
-import { Input } from './ui/input';
+import { Input } from './ui/component/input';
 
 <Input label="Email address" type="email" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/input.tsx) · [example-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-block.tsx#L7) · [field.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/field.tsx#L18) · [input.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/input.tsx#L12) · [label-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/label-primitive.tsx#L13) · [textarea.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/textarea.tsx#L4)
 
 API contracts
 
@@ -2331,17 +2575,17 @@ Verification code input with auto-advance, Backspace rewind, paste support, and 
 
 Install with `npx blokd-ui add input-otp`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/input-otp`: `InputOTP`.
+Exports from `./ui/component/input-otp`: `InputOTP`.
 
 Minimal TSX usage
 
 ```tsx
-import { InputOTP } from './ui/input-otp';
+import { InputOTP } from './ui/component/input-otp';
 
 <InputOTP />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/input-otp.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/input-otp.tsx)
 
 API contracts
 
@@ -2363,23 +2607,80 @@ export function* InputOTP(
 )
 ```
 
+## item
+
+Composable rows with media, content, links and actions.
+
+Install with `npx blokd-ui add item`. Direct registry dependencies: theme, separator. Direct npm dependencies: none.
+
+Exports from `./ui/component/item`: `Item`, `ItemGroup`, `ItemSeparator`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemHeader`, `ItemFooter`.
+
+Minimal TSX usage
+
+```tsx
+import { Item } from './ui/component/item';
+
+<Item />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/item.tsx) · [empty.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/empty.tsx#L29) · [item.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/item.tsx#L27) · [spinner.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/spinner.tsx#L12)
+
+API contracts
+
+```ts
+export function Item({
+  href,
+  variant = 'default',
+  size = 'default',
+  class: extraClass,
+  children,
+  ...attributes
+}: PartProps & {
+  href?: string;
+  variant?: 'default' | 'outline' | 'muted';
+  size?: 'default' | 'sm';
+})
+
+export function ItemGroup({ class: extraClass, children, ...attributes }: PartProps)
+
+export function ItemSeparator(props: Parameters<typeof Separator>[0])
+
+export function ItemMedia({
+  variant = 'default',
+  children,
+  ...attributes
+}: PartProps & { variant?: 'default' | 'icon' | 'image' })
+
+export function ItemContent({ children, ...attributes }: PartProps)
+
+export function ItemTitle({ children, ...attributes }: PartProps)
+
+export function ItemDescription({ children, ...attributes }: PartProps)
+
+export function ItemActions({ children, ...attributes }: PartProps)
+
+export function ItemHeader({ children, ...attributes }: PartProps)
+
+export function ItemFooter({ children, ...attributes }: PartProps)
+```
+
 ## json-viewer
 
 Collapsible syntax-colored JSON tree inspector with configurable initial depth.
 
 Install with `npx blokd-ui add json-viewer`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/json-viewer`: `JsonViewer`.
+Exports from `./ui/component/json-viewer`: `JsonViewer`.
 
 Minimal TSX usage
 
 ```tsx
-import { JsonViewer } from './ui/json-viewer';
+import { JsonViewer } from './ui/component/json-viewer';
 
 <JsonViewer data={null} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/json-viewer.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/json-viewer.tsx)
 
 API contracts
 
@@ -2400,12 +2701,12 @@ Multi-column status board with card counters, status badges, and accessible move
 
 Install with `npx blokd-ui add kanban`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/kanban`: `KanbanCardItem`, `KanbanBoard`.
+Exports from `./ui/component/kanban`: `KanbanCardItem`, `KanbanBoard`.
 
 Minimal TSX usage
 
 ```tsx
-import { KanbanBoard } from './ui/kanban';
+import { KanbanBoard } from './ui/component/kanban';
 
 (
     <KanbanBoard
@@ -2415,7 +2716,7 @@ import { KanbanBoard } from './ui/kanban';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/kanban.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/kanban.tsx)
 
 API contracts
 
@@ -2446,54 +2747,58 @@ Monospace keyboard shortcut keycap primitive with crisp border bevel.
 
 Install with `npx blokd-ui add kbd`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/kbd`: `Kbd`, `KbdGroup`.
+Exports from `./ui/component/kbd`: `Kbd`, `KbdGroup`.
 
 Minimal TSX usage
 
 ```tsx
-import { Kbd } from './ui/kbd';
+import { Kbd } from './ui/component/kbd';
 
 <Kbd />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/kbd.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/kbd.tsx) · [kbd.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/kbd.tsx#L9)
 
 API contracts
 
 ```ts
 export function Kbd(props: { class?: string; children?: View })
 
-export function KbdGroup(props: { keys: readonly string[]; class?: string })
+export function KbdGroup(props: { keys?: readonly string[]; children?: View; class?: string })
 ```
 
 ## label
 
 Accessible form Label (with required marker) and Field wrapper for composing custom inputs.
 
-Install with `npx blokd-ui add label`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add label`. Direct registry dependencies: theme, label-primitive. Direct npm dependencies: none.
 
-Exports from `./ui/label`: `Label`, `Field`.
+Exports from `./ui/component/label`: `Label`, `Field`.
 
 Minimal TSX usage
 
 ```tsx
-import { Label } from './ui/label';
+import { Label } from './ui/component/label';
 
 <Label />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/label.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/label.tsx) · [checkbox.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/checkbox.tsx#L19) · [field.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/field.tsx#L16) · [label.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/label.tsx#L11)
 
 API contracts
 
 ```ts
 export function Label({
-  for: htmlFor,
+  for: targetId,
+  htmlFor,
   required = false,
   class: extraClass,
   children,
+  ...attributes
 }: {
   for?: string;
+  htmlFor?: string;
+  [attribute: string]: unknown;
   required?: boolean;
   class?: string;
   children?: View;
@@ -2518,18 +2823,54 @@ export function Field({
 })
 ```
 
+## label-primitive
+
+Unstyled label with native accessibility semantics.
+
+Install with `npx blokd-ui add label-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/label`: `LabelPrimitive`.
+
+Minimal TSX usage
+
+```tsx
+import { LabelPrimitive } from './ui/primitive/label';
+
+<LabelPrimitive>Title</LabelPrimitive>
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/label.tsx) · [label-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/label-primitive.tsx#L12)
+
+API contracts
+
+```ts
+export function LabelPrimitive({
+  htmlFor,
+  for: id,
+  children,
+  onMouseDown,
+  ...attributes
+}: {
+  htmlFor?: string;
+  for?: string;
+  children?: View;
+  class?: string;
+  onMouseDown?: (event: MouseEvent) => void;
+})
+```
+
 ## line-chart
 
 Zero-dependency responsive SVG line and area charts with interactive data points.
 
 Install with `npx blokd-ui add line-chart`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/line-chart`: `LineChart`, `AreaChart`.
+Exports from `./ui/component/line-chart`: `LineChart`, `AreaChart`.
 
 Minimal TSX usage
 
 ```tsx
-import { LineChart } from './ui/line-chart';
+import { LineChart } from './ui/component/line-chart';
 
 (
     <LineChart
@@ -2541,7 +2882,7 @@ import { LineChart } from './ui/line-chart';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/line-chart.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/line-chart.tsx)
 
 API contracts
 
@@ -2573,17 +2914,17 @@ Textarea with live @mention trigger popover for tagging teammates or resources.
 
 Install with `npx blokd-ui add mention-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/mention-input`: `MentionCandidate`, `MentionInput`.
+Exports from `./ui/component/mention-input`: `MentionCandidate`, `MentionInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { MentionInput } from './ui/mention-input';
+import { MentionInput } from './ui/component/mention-input';
 
 <MentionInput candidates={[{ handle: 'ada', name: 'Ada' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/mention-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/mention-input.tsx)
 
 API contracts
 
@@ -2613,12 +2954,12 @@ Desktop-style horizontal application menu bar with hover-switching, shortcuts, a
 
 Install with `npx blokd-ui add menubar`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/menubar`: `MenubarMenu`, `Menubar`.
+Exports from `./ui/component/menubar`: `MenubarMenu`, `Menubar`.
 
 Minimal TSX usage
 
 ```tsx
-import { Menubar } from './ui/menubar';
+import { Menubar } from './ui/component/menubar';
 
 (
     <Menubar
@@ -2633,7 +2974,7 @@ import { Menubar } from './ui/menubar';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/menubar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/menubar.tsx)
 
 API contracts
 
@@ -2667,17 +3008,17 @@ Semantic capacity and quota meter bar with automatic ok/warning/danger color thr
 
 Install with `npx blokd-ui add meter`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/meter`: `Meter`.
+Exports from `./ui/component/meter`: `Meter`.
 
 Minimal TSX usage
 
 ```tsx
-import { Meter } from './ui/meter';
+import { Meter } from './ui/component/meter';
 
 <Meter label="Quota" value={1} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/meter.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/meter.tsx)
 
 API contracts
 
@@ -2707,17 +3048,17 @@ Ranked horizontal progress bar list for top routes, sources, or error breakdowns
 
 Install with `npx blokd-ui add metric-list`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/metric-list`: `MetricList`.
+Exports from `./ui/component/metric-list`: `MetricList`.
 
 Minimal TSX usage
 
 ```tsx
-import { MetricList } from './ui/metric-list';
+import { MetricList } from './ui/component/metric-list';
 
 <MetricList items={[{ label: 'Completed', value: 8 }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/metric-list.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/metric-list.tsx)
 
 API contracts
 
@@ -2739,12 +3080,12 @@ Searchable multi-option combobox displaying removable chips and a viewport-clamp
 
 Install with `npx blokd-ui add multi-select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/multi-select`: `MultiSelectOption`, `MultiSelect`.
+Exports from `./ui/component/multi-select`: `MultiSelectOption`, `MultiSelect`.
 
 Minimal TSX usage
 
 ```tsx
-import { MultiSelect } from './ui/multi-select';
+import { MultiSelect } from './ui/component/multi-select';
 
 (
     <MultiSelect
@@ -2756,7 +3097,7 @@ import { MultiSelect } from './ui/multi-select';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/multi-select.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/multi-select.tsx)
 
 API contracts
 
@@ -2780,23 +3121,55 @@ export function* MultiSelect(
 )
 ```
 
+## native-select
+
+Native form select with option groups and a decorative Lucide chevron.
+
+Install with `npx blokd-ui add native-select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+
+Exports from `./ui/component/native-select`: `NativeSelect`, `NativeSelectOption`, `NativeSelectOptGroup`.
+
+Minimal TSX usage
+
+```tsx
+import { NativeSelect } from './ui/component/native-select';
+
+<NativeSelect />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/native-select.tsx) · [field.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/field.tsx#L28) · [native-select.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/native-select.tsx#L7)
+
+API contracts
+
+```ts
+export function NativeSelect({
+  size = 'default',
+  children,
+  ...attributes
+}: SelectAttributes & { size?: 'sm' | 'default' })
+
+export function NativeSelectOption({ children, ...attributes }: SelectAttributes)
+
+export function NativeSelectOptGroup({ children, ...attributes }: SelectAttributes)
+```
+
 ## navbar
 
 Responsive sticky top navigation bar with brand, links, action slot, and mobile Sheet drawer.
 
 Install with `npx blokd-ui add navbar`. Direct registry dependencies: theme, icon, sheet. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/navbar`: `NavbarLink`, `Navbar`.
+Exports from `./ui/component/navbar`: `NavbarLink`, `Navbar`.
 
 Minimal TSX usage
 
 ```tsx
-import { Navbar } from './ui/navbar';
+import { Navbar } from './ui/component/navbar';
 
 <Navbar brand="Brand" links={[]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/navbar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/navbar.tsx)
 
 API contracts
 
@@ -2824,12 +3197,12 @@ Top-level dropdown mega-menu with icon descriptions and keyboard Escape dismissa
 
 Install with `npx blokd-ui add navigation-menu`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/navigation-menu`: `NavMenuSection`, `NavigationMenu`.
+Exports from `./ui/component/navigation-menu`: `NavMenuSection`, `NavigationMenu`.
 
 Minimal TSX usage
 
 ```tsx
-import { NavigationMenu } from './ui/navigation-menu';
+import { NavigationMenu } from './ui/component/navigation-menu';
 
 (
     <NavigationMenu
@@ -2844,7 +3217,7 @@ import { NavigationMenu } from './ui/navigation-menu';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/navigation-menu.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/navigation-menu.tsx)
 
 API contracts
 
@@ -2870,17 +3243,17 @@ Accessible stepper numeric input with +/- buttons, min/max/step clamping, unit a
 
 Install with `npx blokd-ui add number-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/number-input`: `NumberInput`.
+Exports from `./ui/component/number-input`: `NumberInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { NumberInput } from './ui/number-input';
+import { NumberInput } from './ui/component/number-input';
 
 <NumberInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/number-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/number-input.tsx)
 
 API contracts
 
@@ -2910,17 +3283,17 @@ Classic Tailwind UI page title header with breadcrumb/eyebrow slot, description,
 
 Install with `npx blokd-ui add page-header`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/page-header`: `PageHeader`.
+Exports from `./ui/component/page-header`: `PageHeader`.
 
 Minimal TSX usage
 
 ```tsx
-import { PageHeader } from './ui/page-header';
+import { PageHeader } from './ui/component/page-header';
 
 <PageHeader title="Title" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/page-header.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/page-header.tsx)
 
 API contracts
 
@@ -2950,17 +3323,17 @@ Mobile-first pagination showing compact Page X / Y on phones and full windowed e
 
 Install with `npx blokd-ui add pagination`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/pagination`: `Pagination`.
+Exports from `./ui/component/pagination`: `Pagination`.
 
 Minimal TSX usage
 
 ```tsx
-import { Pagination } from './ui/pagination';
+import { Pagination } from './ui/component/pagination';
 
 <Pagination totalPages={5} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/pagination.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/pagination.tsx)
 
 API contracts
 
@@ -2984,17 +3357,17 @@ Password input with show/hide eye toggle and optional 4-segment strength meter.
 
 Install with `npx blokd-ui add password-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/password-input`: `PasswordInput`.
+Exports from `./ui/component/password-input`: `PasswordInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { PasswordInput } from './ui/password-input';
+import { PasswordInput } from './ui/component/password-input';
 
 <PasswordInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/password-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/password-input.tsx)
 
 API contracts
 
@@ -3021,17 +3394,17 @@ International dial-code selector paired with a national telephone input.
 
 Install with `npx blokd-ui add phone-input`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/phone-input`: `PhoneInput`.
+Exports from `./ui/component/phone-input`: `PhoneInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { PhoneInput } from './ui/phone-input';
+import { PhoneInput } from './ui/component/phone-input';
 
 <PhoneInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/phone-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/phone-input.tsx)
 
 API contracts
 
@@ -3055,17 +3428,17 @@ Viewport-clamped opaque overlays built on the native HTML Popover API with light
 
 Install with `npx blokd-ui add popover`. Direct registry dependencies: theme, button, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/popover`: `Popover`, `MenuItem`, `DropdownMenu`.
+Exports from `./ui/component/popover`: `Popover`, `MenuItem`, `DropdownMenu`.
 
 Minimal TSX usage
 
 ```tsx
-import { Popover } from './ui/popover';
+import { Popover } from './ui/component/popover';
 
 <Popover id="test-popover" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/popover.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/popover.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L58) · [dropdown-menu.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dropdown-menu.tsx#L20)
 
 API contracts
 
@@ -3110,21 +3483,21 @@ export function DropdownMenu({
 
 ## progress
 
-Determinate/indeterminate linear Progress bar, native SVG ProgressRing, and shimmer Skeleton placeholders for async function*.
+Determinate/indeterminate linear Progress bar, native SVG ProgressRing, and pulse Skeleton placeholders for async function*.
 
-Install with `npx blokd-ui add progress`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add progress`. Direct registry dependencies: theme, skeleton. Direct npm dependencies: none.
 
-Exports from `./ui/progress`: `Progress`, `ProgressRing`, `Skeleton`.
+Exports from `./ui/component/progress`: `Progress`, `ProgressRing`, `Skeleton`.
 
 Minimal TSX usage
 
 ```tsx
-import { Progress } from './ui/progress';
+import { Progress } from './ui/component/progress';
 
 <Progress value={64} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/progress.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/progress.tsx) · [skeleton.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/skeleton.tsx#L14)
 
 API contracts
 
@@ -3178,17 +3551,17 @@ Multi-line AI prompt composer with Enter-to-send, Shift+Enter newline, attachmen
 
 Install with `npx blokd-ui add prompt-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/prompt-input`: `PromptInput`.
+Exports from `./ui/component/prompt-input`: `PromptInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { PromptInput } from './ui/prompt-input';
+import { PromptInput } from './ui/component/prompt-input';
 
 <PromptInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/prompt-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/prompt-input.tsx)
 
 API contracts
 
@@ -3216,17 +3589,17 @@ Clean typographic rhythm for documentation, changelogs, and long-form content pl
 
 Install with `npx blokd-ui add prose`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/prose`: `Prose`, `Text`.
+Exports from `./ui/component/prose`: `Prose`, `Text`.
 
 Minimal TSX usage
 
 ```tsx
-import { Prose } from './ui/prose';
+import { Prose } from './ui/component/prose';
 
 <Prose />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/prose.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/prose.tsx)
 
 API contracts
 
@@ -3254,17 +3627,17 @@ Dual-thumb min/max range slider with live range badge and filled track.
 
 Install with `npx blokd-ui add range-slider`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/range-slider`: `RangeSlider`.
+Exports from `./ui/component/range-slider`: `RangeSlider`.
 
 Minimal TSX usage
 
 ```tsx
-import { RangeSlider } from './ui/range-slider';
+import { RangeSlider } from './ui/component/range-slider';
 
 <RangeSlider />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/range-slider.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/range-slider.tsx)
 
 API contracts
 
@@ -3291,17 +3664,17 @@ Interactive and readonly star rating control with hover preview and keyboard arr
 
 Install with `npx blokd-ui add rating`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/rating`: `Rating`.
+Exports from `./ui/component/rating`: `Rating`.
 
 Minimal TSX usage
 
 ```tsx
-import { Rating } from './ui/rating';
+import { Rating } from './ui/component/rating';
 
 <Rating />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/rating.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/rating.tsx)
 
 API contracts
 
@@ -3328,17 +3701,17 @@ Collapsible chain-of-thought disclosure block with duration label.
 
 Install with `npx blokd-ui add reasoning-block`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/reasoning-block`: `ReasoningBlock`.
+Exports from `./ui/component/reasoning-block`: `ReasoningBlock`.
 
 Minimal TSX usage
 
 ```tsx
-import { ReasoningBlock } from './ui/reasoning-block';
+import { ReasoningBlock } from './ui/component/reasoning-block';
 
 <ReasoningBlock />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/reasoning-block.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/reasoning-block.tsx)
 
 API contracts
 
@@ -3364,17 +3737,17 @@ Pointer- and keyboard-accessible split-pane layout (horizontal/vertical) with dr
 
 Install with `npx blokd-ui add resizable`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/resizable`: `ResizableSplit`.
+Exports from `./ui/component/resizable`: `ResizableSplit`.
 
 Minimal TSX usage
 
 ```tsx
-import { ResizableSplit } from './ui/resizable';
+import { ResizableSplit } from './ui/component/resizable';
 
 <ResizableSplit first="Left" second="Right" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/resizable.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/resizable.tsx)
 
 API contracts
 
@@ -3403,17 +3776,17 @@ Styled thin-scrollbar overflow container with vertical, horizontal, or 2D scroll
 
 Install with `npx blokd-ui add scroll-area`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/scroll-area`: `ScrollArea`.
+Exports from `./ui/component/scroll-area`: `ScrollArea`.
 
 Minimal TSX usage
 
 ```tsx
-import { ScrollArea } from './ui/scroll-area';
+import { ScrollArea } from './ui/component/scroll-area';
 
 <ScrollArea />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/scroll-area.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/scroll-area.tsx)
 
 API contracts
 
@@ -3439,17 +3812,17 @@ Search input with leading magnifier, animated loading spinner, clear button, and
 
 Install with `npx blokd-ui add search-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/search-input`: `SearchInput`.
+Exports from `./ui/component/search-input`: `SearchInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { SearchInput } from './ui/search-input';
+import { SearchInput } from './ui/component/search-input';
 
 <SearchInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/search-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/search-input.tsx)
 
 API contracts
 
@@ -3475,17 +3848,17 @@ Hairline-bordered section heading with title, description, and right-aligned act
 
 Install with `npx blokd-ui add section-header`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/section-header`: `SectionHeader`.
+Exports from `./ui/component/section-header`: `SectionHeader`.
 
 Minimal TSX usage
 
 ```tsx
-import { SectionHeader } from './ui/section-header';
+import { SectionHeader } from './ui/component/section-header';
 
 <SectionHeader title="Title" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/section-header.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/section-header.tsx)
 
 API contracts
 
@@ -3509,12 +3882,12 @@ Compact radio segmented switcher (e.g., Day/Week/Month) with optional full-width
 
 Install with `npx blokd-ui add segmented-control`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/segmented-control`: `SegmentedControl`.
+Exports from `./ui/component/segmented-control`: `SegmentedControl`.
 
 Minimal TSX usage
 
 ```tsx
-import { SegmentedControl } from './ui/segmented-control';
+import { SegmentedControl } from './ui/component/segmented-control';
 
 (
     <SegmentedControl
@@ -3526,7 +3899,7 @@ import { SegmentedControl } from './ui/segmented-control';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/segmented-control.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/segmented-control.tsx)
 
 API contracts
 
@@ -3551,12 +3924,12 @@ Mobile-friendly searchable Select / combobox with viewport-clamped opaque Popove
 
 Install with `npx blokd-ui add select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/select`: `SelectOption`, `Select`.
+Exports from `./ui/component/select`: `SelectOption`, `Select`.
 
 Minimal TSX usage
 
 ```tsx
-import { Select } from './ui/select';
+import { Select } from './ui/component/select';
 
 (
     <Select
@@ -3568,7 +3941,7 @@ import { Select } from './ui/select';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/select.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/select.tsx)
 
 API contracts
 
@@ -3603,19 +3976,19 @@ export function* Select(
 
 Horizontal or vertical 1px hairline divider with optional centered text label.
 
-Install with `npx blokd-ui add separator`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add separator`. Direct registry dependencies: theme, separator-primitive. Direct npm dependencies: none.
 
-Exports from `./ui/separator`: `Separator`.
+Exports from `./ui/component/separator`: `Separator`.
 
 Minimal TSX usage
 
 ```tsx
-import { Separator } from './ui/separator';
+import { Separator } from './ui/component/separator';
 
 <Separator />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/separator.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/separator.tsx) · [separator.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/separator.tsx#L15)
 
 API contracts
 
@@ -3633,23 +4006,57 @@ export function Separator({
 })
 ```
 
+## separator-primitive
+
+Unstyled separator with native accessibility semantics.
+
+Install with `npx blokd-ui add separator-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/separator`: `SeparatorPrimitive`.
+
+Minimal TSX usage
+
+```tsx
+import { SeparatorPrimitive } from './ui/primitive/separator';
+
+<SeparatorPrimitive />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/separator.tsx) · [separator-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/separator-primitive.tsx#L16)
+
+API contracts
+
+```ts
+export function SeparatorPrimitive({
+  orientation = 'horizontal',
+  decorative = false,
+  children,
+  ...attributes
+}: {
+  orientation?: 'horizontal' | 'vertical';
+  decorative?: boolean;
+  class?: string;
+  children?: View;
+})
+```
+
 ## sheet
 
 Opaque slide-over Sheet & mobile bottom drawer built on native <dialog> with cross-browser backdrop dismiss and safe-area padding.
 
 Install with `npx blokd-ui add sheet`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/sheet`: `SheetSide`, `Sheet`.
+Exports from `./ui/component/sheet`: `SheetSide`, `Sheet`.
 
 Minimal TSX usage
 
 ```tsx
-import { Sheet } from './ui/sheet';
+import { Sheet } from './ui/component/sheet';
 
 <Sheet />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sheet.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/sheet.tsx)
 
 API contracts
 
@@ -3685,12 +4092,12 @@ Collapsible grouped sidebar navigation sections with active indicators and badge
 
 Install with `npx blokd-ui add sidebar-nav`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/sidebar-nav`: `SidebarNavGroup`, `SidebarNav`.
+Exports from `./ui/component/sidebar-nav`: `SidebarNavGroup`, `SidebarNav`.
 
 Minimal TSX usage
 
 ```tsx
-import { SidebarNav } from './ui/sidebar-nav';
+import { SidebarNav } from './ui/component/sidebar-nav';
 
 (
     <SidebarNav
@@ -3699,7 +4106,7 @@ import { SidebarNav } from './ui/sidebar-nav';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sidebar-nav.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/sidebar-nav.tsx)
 
 API contracts
 
@@ -3732,17 +4139,17 @@ Compact navigation popover with native links, optional icons, a current-page mar
 
 Install with `npx blokd-ui add site-menu`. Direct registry dependencies: theme, icon, popover. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/site-menu`: `SiteMenu`.
+Exports from `./ui/component/site-menu`: `SiteMenu`.
 
 Minimal TSX usage
 
 ```tsx
-import { SiteMenu } from './ui/site-menu';
+import { SiteMenu } from './ui/component/site-menu';
 
 <SiteMenu id="site-links" links={[{ label: 'Notes', href: '/notes/' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/site-menu.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/site-menu.tsx)
 
 API contracts
 
@@ -3758,23 +4165,53 @@ export function SiteMenu({
 })
 ```
 
+## skeleton
+
+Animated loading placeholder that respects reduced motion.
+
+Install with `npx blokd-ui add skeleton`. Direct registry dependencies: theme. Direct npm dependencies: none.
+
+Exports from `./ui/component/skeleton`: `Skeleton`.
+
+Minimal TSX usage
+
+```tsx
+import { Skeleton } from './ui/component/skeleton';
+
+<Skeleton />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/skeleton.tsx) · [skeleton.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/skeleton.tsx#L14)
+
+API contracts
+
+```ts
+export function Skeleton({
+  class: extraClass,
+  ...attributes
+}: {
+  class?: string;
+  [attribute: string]: unknown;
+})
+```
+
 ## slider
 
 Accessible tactile range slider with dynamic filled track, live value badge, adaptive thumb geometry, and optional marks.
 
 Install with `npx blokd-ui add slider`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/slider`: `Slider`.
+Exports from `./ui/component/slider`: `Slider`.
 
 Minimal TSX usage
 
 ```tsx
-import { Slider } from './ui/slider';
+import { Slider } from './ui/component/slider';
 
 <Slider />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/slider.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/slider.tsx)
 
 API contracts
 
@@ -3804,17 +4241,17 @@ Compact inline SVG trend sparkline for table cells and compact KPI badges.
 
 Install with `npx blokd-ui add sparkline`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/sparkline`: `Sparkline`.
+Exports from `./ui/component/sparkline`: `Sparkline`.
 
 Minimal TSX usage
 
 ```tsx
-import { Sparkline } from './ui/sparkline';
+import { Sparkline } from './ui/component/sparkline';
 
 <Sparkline values={[3, 5, 4, 8]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sparkline.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/sparkline.tsx)
 
 API contracts
 
@@ -3840,23 +4277,23 @@ Accessible SVG Spinner (xs/sm/md/lg) and container-scoped LoadingOverlay scrim.
 
 Install with `npx blokd-ui add spinner`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/spinner`: `Spinner`, `LoadingOverlay`.
+Exports from `./ui/component/spinner`: `Spinner`, `LoadingOverlay`.
 
 Minimal TSX usage
 
 ```tsx
-import { Spinner } from './ui/spinner';
+import { Spinner } from './ui/component/spinner';
 
 <Spinner />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/spinner.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/spinner.tsx) · [spinner.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/spinner.tsx#L14)
 
 API contracts
 
 ```ts
 export function Spinner({
-  size = 'md',
+  size = 'sm',
   label,
   class: extraClass,
 }: {
@@ -3884,17 +4321,17 @@ KPI metric card with tabular numerals, trend delta badge, optional inline SVG sp
 
 Install with `npx blokd-ui add stat-card`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/stat-card`: `StatCard`, `StatGrid`.
+Exports from `./ui/component/stat-card`: `StatCard`, `StatGrid`.
 
 Minimal TSX usage
 
 ```tsx
-import { StatCard } from './ui/stat-card';
+import { StatCard } from './ui/component/stat-card';
 
 <StatCard label="Count" value={0} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/stat-card.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/stat-card.tsx)
 
 API contracts
 
@@ -3928,17 +4365,17 @@ Pulsing live operational status dot and multi-day service uptime bar strip.
 
 Install with `npx blokd-ui add status-dot`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/status-dot`: `StatusDot`, `UptimeBar`.
+Exports from `./ui/component/status-dot`: `StatusDot`, `UptimeBar`.
 
 Minimal TSX usage
 
 ```tsx
-import { StatusDot } from './ui/status-dot';
+import { StatusDot } from './ui/component/status-dot';
 
 <StatusDot />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/status-dot.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/status-dot.tsx)
 
 API contracts
 
@@ -3974,17 +4411,17 @@ Responsive multi-step progress indicator plus Blokd-native yield* runWizard() ge
 
 Install with `npx blokd-ui add stepper`. Direct registry dependencies: theme, icon, button. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/stepper`: `StepItem`, `Stepper`, `WizardStepDef`, `runWizard`.
+Exports from `./ui/component/stepper`: `StepItem`, `Stepper`, `WizardStepDef`, `runWizard`.
 
 Minimal TSX usage
 
 ```tsx
-import { Stepper } from './ui/stepper';
+import { Stepper } from './ui/component/stepper';
 
 <Stepper steps={[{ id: 'review', title: 'Review' }]} currentStep={0} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/stepper.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/stepper.tsx)
 
 API contracts
 
@@ -4028,17 +4465,17 @@ Bottom-pinned floating bar for unsaved-changes prompts or bulk-selection actions
 
 Install with `npx blokd-ui add sticky-bar`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/sticky-bar`: `StickyActionBar`.
+Exports from `./ui/component/sticky-bar`: `StickyActionBar`.
 
 Minimal TSX usage
 
 ```tsx
-import { StickyActionBar } from './ui/sticky-bar';
+import { StickyActionBar } from './ui/component/sticky-bar';
 
 <StickyActionBar message="Saved" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/sticky-bar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/sticky-bar.tsx)
 
 API contracts
 
@@ -4062,17 +4499,17 @@ Progressive live token stream renderer with blinking cursor caret.
 
 Install with `npx blokd-ui add streaming-text`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/streaming-text`: `StreamingText`.
+Exports from `./ui/component/streaming-text`: `StreamingText`.
 
 Minimal TSX usage
 
 ```tsx
-import { StreamingText } from './ui/streaming-text';
+import { StreamingText } from './ui/component/streaming-text';
 
 <StreamingText text="Text" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/streaming-text.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/streaming-text.tsx)
 
 API contracts
 
@@ -4094,19 +4531,19 @@ Starter prompt and quick-reply pill chips for AI interfaces.
 
 Install with `npx blokd-ui add suggestion-chips`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/suggestion-chips`: `SuggestionChips`.
+Exports from `./ui/component/suggestion-chips`: `SuggestionChips`.
 
 Minimal TSX usage
 
 ```tsx
-import { SuggestionChips } from './ui/suggestion-chips';
+import { SuggestionChips } from './ui/component/suggestion-chips';
 
 (
     <SuggestionChips prompts={['Summarize this']} onSelect={(prompt) => console.log(prompt)} />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/suggestion-chips.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/suggestion-chips.tsx)
 
 API contracts
 
@@ -4128,17 +4565,17 @@ Clean pill toggle switch with smooth spring thumb slide, role='switch', and cont
 
 Install with `npx blokd-ui add switch`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/switch`: `Switch`.
+Exports from `./ui/component/switch`: `Switch`.
 
 Minimal TSX usage
 
 ```tsx
-import { Switch } from './ui/switch';
+import { Switch } from './ui/component/switch';
 
 <Switch label="Email updates" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/switch.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/switch.tsx)
 
 API contracts
 
@@ -4159,38 +4596,50 @@ export function* Switch(
 
 ## table
 
-Lightweight composable semantic Table primitives (TableHeader, TableBody, TableRow, TableHead, TableCell).
+Responsive native table with caption, header, body, footer, rows and numeric cells.
 
 Install with `npx blokd-ui add table`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/table`: `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.
+Exports from `./ui/component/table`: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.
 
 Minimal TSX usage
 
 ```tsx
-import { Table } from './ui/table';
+import { Table } from './ui/component/table';
 
 <Table />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/table.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/table.tsx) · [table.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/table.tsx#L25)
 
 API contracts
 
 ```ts
-export function Table(props: { class?: string; children?: View })
+export function Table({ children, ...attributes }: Part)
 
-export function TableHeader(props: { children?: View })
+export function TableHeader({ children, ...props }: Part)
 
-export function TableBody(props: { children?: View })
+export function TableBody({ children, ...props }: Part)
 
-export function TableRow(props: { children?: View })
+export function TableFooter({ children, ...props }: Part)
 
-export function TableHead(props: { numeric?: boolean; children?: View })
+export function TableRow({ children, ...props }: Part)
 
-export function TableCell(props: { numeric?: boolean; children?: View })
+export function TableHead({
+  numeric,
+  children,
+  class: cls,
+  ...props
+}: Part & { numeric?: boolean })
 
-export function TableCaption(props: { children?: View })
+export function TableCell({
+  numeric,
+  children,
+  class: cls,
+  ...props
+}: Part & { numeric?: boolean })
+
+export function TableCaption({ children, ...props }: Part)
 ```
 
 ## tabs
@@ -4199,17 +4648,17 @@ Accessible Tabs supporting both segmented pill and underline styles with ArrowLe
 
 Install with `npx blokd-ui add tabs`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/tabs`: `TabItem`, `Tabs`.
+Exports from `./ui/component/tabs`: `TabItem`, `Tabs`.
 
 Minimal TSX usage
 
 ```tsx
-import { Tabs } from './ui/tabs';
+import { Tabs } from './ui/component/tabs';
 
 <Tabs items={[{ id: 'summary', label: 'Summary', content: 'Monthly totals' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tabs.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tabs.tsx)
 
 API contracts
 
@@ -4240,17 +4689,17 @@ Multi-chip tag entry field with Enter/comma creation, Backspace removal, and max
 
 Install with `npx blokd-ui add tag-input`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/tag-input`: `TagInput`.
+Exports from `./ui/component/tag-input`: `TagInput`.
 
 Minimal TSX usage
 
 ```tsx
-import { TagInput } from './ui/tag-input';
+import { TagInput } from './ui/component/tag-input';
 
 <TagInput />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tag-input.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tag-input.tsx)
 
 API contracts
 
@@ -4269,6 +4718,36 @@ export function* TagInput(
   },
   ctx: Ctx,
 )
+```
+
+## textarea
+
+Native multiline text field with content sizing and focus, invalid and disabled states.
+
+Install with `npx blokd-ui add textarea`. Direct registry dependencies: theme. Direct npm dependencies: none.
+
+Exports from `./ui/component/textarea`: `Textarea`.
+
+Minimal TSX usage
+
+```tsx
+import { Textarea } from './ui/component/textarea';
+
+<Textarea />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/textarea.tsx) · [textarea.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/textarea.tsx#L4)
+
+API contracts
+
+```ts
+export function Textarea({
+  class: extraClass,
+  ...attributes
+}: {
+  class?: string;
+  [key: string]: unknown;
+})
 ```
 
 ## theme
@@ -4298,6 +4777,7 @@ export interface ThemeConfig {
   radius: ThemeRadius;
   density: ThemeDensity;
   customHue?: number;
+  customChroma?: number;
 }
 
 export const THEME_PRESETS: readonly {
@@ -4321,9 +4801,9 @@ export const themeState = signal<ThemeConfig>({
   density: 'comfortable',
 });
 
-export function setTheme(patch: Partial<ThemeConfig>, persist = true): void
+export function setTheme(patch: Partial<ThemeConfig>, persist = true, target?: HTMLElement): void
 
-export function initTheme(defaults: Partial<ThemeConfig> = {}): ThemeConfig
+export function initTheme(defaults: Partial<ThemeConfig> = {}, target?: HTMLElement): ThemeConfig
 
 export function positionPopover(
   trigger: HTMLElement | null | undefined,
@@ -4339,6 +4819,8 @@ CSS tokens defined by the shared theme
 - `--blokd-seed-hue`
 - `--blokd-seed-chroma`
 - `--blokd-neutral-tint`
+- `--blokd-ink-tint`
+- `--blokd-edge-tint`
 - `--blokd-density`
 - `--blokd-font-sans`
 - `--blokd-font-display`
@@ -4394,12 +4876,21 @@ CSS tokens defined by the shared theme
 - `--blokd-on-danger`
 - `--blokd-danger-subtle`
 - `--blokd-on-danger-subtle`
+- `--blokd-danger-text`
+- `--blokd-danger-action-surface`
+- `--blokd-on-danger-action-surface`
+- `--blokd-menu-surface`
 - `--blokd-danger-border`
 - `--blokd-shadow-xs`
 - `--blokd-shadow-sm`
 - `--blokd-shadow-md`
 - `--blokd-shadow-lg`
+- `--blokd-focus-color`
 - `--blokd-focus-ring`
+- `--blokd-scrim`
+- `--blokd-invalid-focus-ring`
+- `--blokd-on-primary-hover`
+- `--blokd-on-danger-hover`
 - `--blokd-primary-container`
 - `--blokd-on-primary-container`
 - `--blokd-surface-low`
@@ -4416,17 +4907,17 @@ Accessible 12h/24h time selector with configurable minute step intervals.
 
 Install with `npx blokd-ui add time-picker`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/time-picker`: `TimePicker`.
+Exports from `./ui/component/time-picker`: `TimePicker`.
 
 Minimal TSX usage
 
 ```tsx
-import { TimePicker } from './ui/time-picker';
+import { TimePicker } from './ui/component/time-picker';
 
 <TimePicker />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/time-picker.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/time-picker.tsx)
 
 API contracts
 
@@ -4452,17 +4943,17 @@ Chronological activity feed and audit trail with status markers, Lucide icons, a
 
 Install with `npx blokd-ui add timeline`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/timeline`: `TimelineItem`, `Timeline`.
+Exports from `./ui/component/timeline`: `TimelineItem`, `Timeline`.
 
 Minimal TSX usage
 
 ```tsx
-import { Timeline } from './ui/timeline';
+import { Timeline } from './ui/component/timeline';
 
 <Timeline items={[{ id: 'done', title: 'Published', tone: 'success' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/timeline.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/timeline.tsx)
 
 API contracts
 
@@ -4491,17 +4982,17 @@ signal()-driven crisp notification stack with mobile safe-area layout, auto-dism
 
 Install with `npx blokd-ui add toast`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/toast`: `ToastTone`, `ToastItem`, `dismissToast`, `showToast`, `toast`, `Toaster`.
+Exports from `./ui/component/toast`: `ToastTone`, `ToastItem`, `dismissToast`, `showToast`, `toast`, `Toaster`.
 
 Minimal TSX usage
 
 ```tsx
-import { Toaster } from './ui/toast';
+import { Toaster } from './ui/component/toast';
 
 <Toaster />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/toast.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/toast.tsx)
 
 API contracts
 
@@ -4539,37 +5030,34 @@ export function* Toaster()
 
 Toolbar pressed-state Toggle button and single/multiple selection ToggleGroup.
 
-Install with `npx blokd-ui add toggle`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add toggle`. Direct registry dependencies: theme, toggle-primitive. Direct npm dependencies: none.
 
-Exports from `./ui/toggle`: `Toggle`, `ToggleOption`, `ToggleGroup`.
+Exports from `./ui/component/toggle`: `Toggle`, `ToggleOption`, `ToggleGroup`.
 
 Minimal TSX usage
 
 ```tsx
-import { Toggle } from './ui/toggle';
+import { Toggle } from './ui/component/toggle';
 
 <Toggle />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/toggle.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/toggle.tsx) · [toggle.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/toggle.tsx#L13)
 
 API contracts
 
 ```ts
-export function* Toggle(
-  props: {
-    pressed?: boolean;
-    defaultPressed?: boolean;
-    variant?: 'default' | 'outline';
-    size?: 'sm' | 'md';
-    disabled?: boolean;
-    label?: string;
-    onPressedChange?: (pressed: boolean) => void;
-    class?: string;
-    children?: View;
-  },
-  ctx: Ctx,
-)
+export function Toggle({
+  variant = 'default',
+  size = 'default',
+  label,
+  class: extraClass,
+  ...props
+}: TogglePrimitiveProps & {
+  variant?: 'default' | 'outline';
+  size?: 'default' | 'md' | 'sm' | 'lg';
+  label?: string;
+})
 
 export interface ToggleOption {
   value: string;
@@ -4593,23 +5081,58 @@ export function* ToggleGroup(
 )
 ```
 
+## toggle-primitive
+
+Unstyled toggle with native accessibility semantics.
+
+Install with `npx blokd-ui add toggle-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/toggle`: `TogglePrimitiveProps`, `TogglePrimitive`.
+
+Minimal TSX usage
+
+```tsx
+import { TogglePrimitive } from './ui/primitive/toggle';
+
+<TogglePrimitive />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/toggle.tsx) · [toggle-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/toggle-primitive.tsx#L15)
+
+API contracts
+
+```ts
+export interface TogglePrimitiveProps {
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  disabled?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+  onClick?: (event: MouseEvent) => void;
+  class?: string;
+  children?: View;
+  [attribute: string]: unknown;
+}
+
+export function* TogglePrimitive(props: TogglePrimitiveProps, ctx: Ctx)
+```
+
 ## token-usage
 
 Context-window and input/cached/output token breakdown bar.
 
 Install with `npx blokd-ui add token-usage`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/token-usage`: `TokenUsageBar`.
+Exports from `./ui/component/token-usage`: `TokenUsageBar`.
 
 Minimal TSX usage
 
 ```tsx
-import { TokenUsageBar } from './ui/token-usage';
+import { TokenUsageBar } from './ui/component/token-usage';
 
 <TokenUsageBar inputTokens={0} outputTokens={0} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/token-usage.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/token-usage.tsx)
 
 API contracts
 
@@ -4635,17 +5158,17 @@ Expandable AI agent tool-invocation card displaying status badge, latency, argum
 
 Install with `npx blokd-ui add tool-call-card`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/tool-call-card`: `ToolCallCard`.
+Exports from `./ui/component/tool-call-card`: `ToolCallCard`.
 
 Minimal TSX usage
 
 ```tsx
-import { ToolCallCard } from './ui/tool-call-card';
+import { ToolCallCard } from './ui/component/tool-call-card';
 
 <ToolCallCard toolName="Search" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tool-call-card.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tool-call-card.tsx)
 
 API contracts
 
@@ -4675,17 +5198,17 @@ High-contrast inverted hover/focus Tooltip with configurable delay, alignment, E
 
 Install with `npx blokd-ui add tooltip`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/tooltip`: `Tooltip`.
+Exports from `./ui/component/tooltip`: `Tooltip`.
 
 Minimal TSX usage
 
 ```tsx
-import { Tooltip } from './ui/tooltip';
+import { Tooltip } from './ui/component/tooltip';
 
 <Tooltip content="Details" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tooltip.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tooltip.tsx)
 
 API contracts
 
@@ -4709,19 +5232,19 @@ Multi-step product onboarding card plus Blokd-native yield* runTour() generator 
 
 Install with `npx blokd-ui add tour`. Direct registry dependencies: theme, icon, button. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/tour`: `TourStep`, `TourCard`, `runTour`.
+Exports from `./ui/component/tour`: `TourStep`, `TourCard`, `runTour`.
 
 Minimal TSX usage
 
 ```tsx
-import { TourCard } from './ui/tour';
+import { TourCard } from './ui/component/tour';
 
 (
     <TourCard step={{ id: 'intro', title: 'Welcome', description: 'Start' }} index={0} total={1} />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tour.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tour.tsx)
 
 API contracts
 
@@ -4759,12 +5282,12 @@ Expandable hierarchical file/folder/org tree with Lucide folder and file indicat
 
 Install with `npx blokd-ui add tree-view`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/tree-view`: `TreeNode`, `TreeView`.
+Exports from `./ui/component/tree-view`: `TreeNode`, `TreeView`.
 
 Minimal TSX usage
 
 ```tsx
-import { TreeView } from './ui/tree-view';
+import { TreeView } from './ui/component/tree-view';
 
 (
     <TreeView
@@ -4773,7 +5296,7 @@ import { TreeView } from './ui/tree-view';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tree-view.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tree-view.tsx)
 
 API contracts
 
@@ -4803,17 +5326,17 @@ Accessible screen-reader-only text wrapper and keyboard SkipLink to main content
 
 Install with `npx blokd-ui add visually-hidden`. Direct registry dependencies: theme. Direct npm dependencies: none.
 
-Exports from `./ui/visually-hidden`: `VisuallyHidden`, `SkipLink`.
+Exports from `./ui/component/visually-hidden`: `VisuallyHidden`, `SkipLink`.
 
 Minimal TSX usage
 
 ```tsx
-import { VisuallyHidden } from './ui/visually-hidden';
+import { VisuallyHidden } from './ui/component/visually-hidden';
 
 <VisuallyHidden />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/visually-hidden.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/visually-hidden.tsx)
 
 API contracts
 
@@ -4835,19 +5358,19 @@ Durable @fierst/flow execution step graph visualizing done, replayed, running, w
 
 Install with `npx blokd-ui add workflow-graph`. Direct registry dependencies: theme, icon, badge. Direct npm dependencies: @lucide/icons.
 
-Exports from `./ui/workflow-graph`: `WorkflowNode`, `WorkflowGraph`.
+Exports from `./ui/component/workflow-graph`: `WorkflowNode`, `WorkflowGraph`.
 
 Minimal TSX usage
 
 ```tsx
-import { WorkflowGraph } from './ui/workflow-graph';
+import { WorkflowGraph } from './ui/component/workflow-graph';
 
 (
     <WorkflowGraph nodes={[{ id: 'review', label: 'Human review', status: 'waiting' }]} />
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/workflow-graph.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/workflow-graph.tsx)
 
 API contracts
 

@@ -1,0 +1,16 @@
+{
+  "name": "separator-primitive",
+  "type": "ui:component",
+  "title": "Separator primitive",
+  "description": "Unstyled separator with native accessibility semantics.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/ui/primitive/separator.tsx",
+      "target": "src/ui/primitive/separator.tsx",
+      "sha256": "151baab082f3c85c62f04e786016911bd422a063b67402f4a2690d784c40f538",
+      "content": "import type { View } from '@fierst/blokd';\n\nexport function SeparatorPrimitive({\n  orientation = 'horizontal',\n  decorative = false,\n  children,\n  ...attributes\n}: {\n  orientation?: 'horizontal' | 'vertical';\n  decorative?: boolean;\n  class?: string;\n  children?: View;\n}) {\n  const direction = orientation === 'vertical' ? 'vertical' : 'horizontal';\n  return (\n    <div\n      {...attributes}\n      data-orientation={direction}\n      role={decorative ? 'none' : 'separator'}\n      aria-orientation={!decorative && direction === 'vertical' ? 'vertical' : undefined}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

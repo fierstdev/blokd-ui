@@ -1,11 +1,11 @@
 import {
   CodeBlock,
-  CodeBlockContent,
+  CodeBlockSource,
   CodeBlockHeader,
   CodeBlockTitle,
   CodeBlockActions,
   CodeBlockCopyButton,
-} from '../../ui/code-block';
+} from '../../ui/component/code-block';
 
 export function Demo() {
   const code = 'let meetingPlace = "North lawn";';
@@ -17,7 +17,7 @@ export function Demo() {
           <CodeBlockCopyButton value={code} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent lineNumbers>{code}</CodeBlockContent>
+      <CodeBlockSource code={code} language="typescript" lineNumbers />
     </CodeBlock>
   );
 }

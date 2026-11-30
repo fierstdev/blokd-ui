@@ -1,6 +1,6 @@
 import { defineElement } from '@fierst/blokd';
-import { ExampleBlock } from '../ui/example-block';
-import styles from '../ui/example-block.css?inline';
+import { ExampleBlock } from '../ui/component/example-block';
+import styles from '../ui/component/example-block.css?inline';
 
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(':host { display: block; color-scheme: light dark; }' + styles);

@@ -52,8 +52,18 @@ a {
   letter-spacing: -0.045em;
 }
 .specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
   width: min(100%, 32rem);
 }
+.specimen > * {
+  inline-size: 100%;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
 .skip-link:not(:focus) {
   position: absolute;
   clip-path: inset(50%);
@@ -69,4 +79,74 @@ a {
   .catalog-layout nav a {
     display: inline-block;
   }
+}
+.catalog-theme {
+  margin: 1.25rem 0 0;
+  padding: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--blokd-border);
+  min-width: 0;
+}
+.catalog-theme legend {
+  padding-right: 0.5rem;
+  font-weight: 600;
+}
+.catalog-theme label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 0.65rem;
+}
+.catalog-theme label span {
+  font-variant-numeric: tabular-nums;
+  color: var(--blokd-on-surface-muted);
+}
+.catalog-theme input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  min-height: 1.75rem;
+  accent-color: var(--blokd-primary);
+}
+.catalog-theme button {
+  font: inherit;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--blokd-on-surface-muted);
+  border-radius: var(--blokd-radius-control);
+  color: var(--blokd-on-surface);
+  background: var(--blokd-surface);
+  cursor: pointer;
+}
+.catalog-theme button[aria-pressed='true'],
+.catalog-layout nav a[aria-current] {
+  color: var(--blokd-on-primary);
+  background: var(--blokd-primary);
+}
+:where(.catalog-header, .catalog-layout aside, .catalog-layout main > p) :focus-visible {
+  outline: 2px solid var(--blokd-primary);
+  outline-offset: 2px;
+}
+.install {
+  margin: -0.75rem 0 1.25rem;
+  color: var(--blokd-on-surface-muted);
+}
+@media (max-width: 640px) {
+  .catalog-theme {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    flex-wrap: wrap;
+  }
+  .catalog-theme label {
+    flex: 1;
+    min-width: 6rem;
+    margin: 0;
+  }
+}
+:root {
+  --blokd-seed-hue: 219;
+  --blokd-seed-chroma: 0;
+}
+.specimen {
+  color: var(--blokd-on-surface);
 }

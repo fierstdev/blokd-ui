@@ -1,0 +1,12 @@
+[data-slot='example-block'] {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--blokd-example-height, 14rem);
+  padding: clamp(1rem, 4%, 2rem);
+  box-sizing: border-box;
+  background: var(--blokd-surface, Canvas);
+  color: var(--blokd-on-surface, CanvasText);
+  border: 1px solid var(--blokd-border, GrayText);
+  border-radius: var(--blokd-radius-lg, 0.85rem);
+}

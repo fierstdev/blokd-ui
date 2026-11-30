@@ -1,0 +1,18 @@
+{
+  "name": "skeleton",
+  "type": "ui:component",
+  "title": "Skeleton",
+  "description": "Animated loading placeholder that respects reduced motion.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/skeleton.tsx",
+      "target": "src/ui/component/skeleton.tsx",
+      "sha256": "bb235d56831ac48569c0c75ad4ed95d8aa29ee8100d87f867a1259b23871365f",
+      "content": "import '../theme.css';\nimport { scope } from '@fierst/blokd';\n\nconst placeholder = scope`\n  :scope { background:var(--blokd-surface-muted); border-radius:var(--blokd-radius-control); animation:blokd-skeleton-pulse 2s cubic-bezier(.4,0,.6,1) infinite; }\n  @keyframes blokd-skeleton-pulse { 50% { opacity:.5; } }\n  @media (prefers-reduced-motion: reduce) { :scope { animation:none; } }\n`;\nexport function Skeleton({\n  class: extraClass,\n  ...attributes\n}: {\n  class?: string;\n  [attribute: string]: unknown;\n}) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      {...attributes}\n      data-slot=\"skeleton\"\n      class={[placeholder, extraClass].filter(Boolean).join(' ')}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.blokd-code-token {
+  color: var(--shiki-light);
+  color: light-dark(
+    color-mix(in srgb, var(--shiki-light) 85%, var(--blokd-on-surface)),
+    var(--shiki-dark)
+  );
+}
