@@ -42,5 +42,5 @@ jobs:
 
       - name: Browser accessibility and keyboard checks
         run: |
-          npm exec --offline -- playwright install --with-deps chromium
+          npm exec -- playwright install --with-deps chromium
           npm run test:browser

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0] - 2026-12-01
+
+- **Headless Primitives (`@fierst/blokd-ui/primitives` & `src/ui/primitive/*`, `G1`):** Extracted 12 accessible headless primitives (`a11y`, `controllable`, `context`, `roving-focus`, `dismissable-layer`, `focus-trap`, `floating`, `typeahead`, `selection`, `form-control`, `slot`, `scroll-lock`, `portal`) as subpath exports and registry entries alongside single-seed OKLCH `theme.css` + Tailwind v4 `tailwind.css`.
+- **60-Item Parity Matrix (`G2`, `UI-C01`–`UI-C60a`):** Completed and browser/a11y verified all 60 in-scope components across Chromium, Firefox, and WebKit (`144` registry manifests in `public/r/`, `79` catalog specimens, `parity.json` ledger, `llms.txt` & `docs/reference.md`, plus Construct `csr: 'islands'` claim/unmount compatibility).
+- **Host Integration:** Qualified against `@fierst/blokd@^1.4.0` (compatible with `@fierst/blokd@^1.3.0 || ^1.4.0`).
+
 ## [1.1.0] - 2026-11-28
 
 - Added SiteMenu from the Fierst mobile navigation, ExampleViewer from the Blokd and Blokd UI documentation, and ArticlePreview from the Note publishing pilot. All three use the existing theme and ship as code-owned registry entries.

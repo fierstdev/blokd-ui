@@ -46,10 +46,10 @@ jobs:
           npm run build:registry
           npm run build:docs -- --check
           vp check
+          npm run build
           vp test
           git diff --exit-code -- public/r
-          vp build
-          npm exec --offline -- playwright install --with-deps chromium
+          npm exec -- playwright install --with-deps chromium
           npm run test:browser
           npm pack --dry-run
 
@@ -70,8 +70,10 @@ jobs:
           cache: false
           run-install: true
 
-      - name: Rebuild Registry Manifests
-        run: npm run build:registry
+      - name: Rebuild Registry Manifests & Build Package Artifacts
+        run: |
+          npm run build:registry
+          npm run build
 
       - name: Determine Dist-Tag
         id: dist_tag

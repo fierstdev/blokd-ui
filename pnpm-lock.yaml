@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@fierst/blokd':
-        specifier: ^1.3.0
-        version: 1.3.0
+        specifier: ^1.4.0
+        version: 1.4.0
       '@fierst/c7t':
         specifier: ^1.0.3
         version: 1.0.3
@@ -56,8 +56,8 @@ packages:
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
 
-  '@fierst/blokd@1.3.0':
-    resolution: {integrity: sha512-+/vMNVVGg3vmRF+fSTmMBM278jILZOi0rNDEYruKLAnAzML6MDAkc8g3kFdfCVX4I/FjbI7vdlQhedF5obRBvA==}
+  '@fierst/blokd@1.4.0':
+    resolution: {integrity: sha512-Isj5nGA0RF5x3EymbyskG8I/0+WZmwO/EKyCB0kUqA/ob02mk9efWGTzxIMroAjQ3nqD75gVQ57TVSHejEIOjA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -1291,13 +1291,13 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@fierst/blokd@1.3.0':
+  '@fierst/blokd@1.4.0':
     dependencies:
       oxc-parser: 0.159.0
 
   '@fierst/c7t@1.0.3':
     dependencies:
-      '@fierst/blokd': 1.3.0
+      '@fierst/blokd': 1.4.0
       hono: 4.13.23
       oxc-parser: 0.159.0
 

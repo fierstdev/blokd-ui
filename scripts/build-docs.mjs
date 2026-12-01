@@ -3,7 +3,7 @@ import { parseSync } from 'oxc-parser';
 
 const read = (path) => fs.readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trimEnd();
 const registry = JSON.parse(read('registry.json'));
-const repo = 'https://github.com/fierstdev/blokd-ui/blob/rework/component-library/';
+const repo = 'https://github.com/fierstdev/blokd-ui/blob/v1.2.0/';
 const items = registry.items.toSorted((a, b) => a.name.localeCompare(b.name, 'en'));
 
 function declarations(file, source) {
