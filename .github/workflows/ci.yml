@@ -34,11 +34,11 @@ jobs:
       - name: Format, Lint & Type Check
         run: vp check
 
+      - name: Build Package & Showcase
+        run: npm run build
+
       - name: Registry & CLI Tests
         run: vp test
-
-      - name: Build Showcase
-        run: vp build
 
       - name: Browser accessibility and keyboard checks
         run: |
