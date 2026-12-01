@@ -149,6 +149,15 @@ const EXPECTED_ITEMS = [
   'example-viewer',
   'example-block',
   'site-menu',
+  'typography',
+  'radio-group',
+  'toggle-group',
+  'input-group',
+  'date-picker',
+  'sidebar',
+  'sonner',
+  'chart',
+  'direction',
 ];
 
 describe('Blokd UI Code-Owned Registry & CLI ', () => {

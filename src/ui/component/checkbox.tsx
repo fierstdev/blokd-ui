@@ -43,13 +43,18 @@ const checkScope = scope`
 
   .native-input {
     position: absolute;
+    top: 0;
+    left: 0;
     opacity: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: inherit;
+    z-index: 1;
   }
 
   .box {
+    pointer-events: none;
     width: 20px;
     height: 20px;
     margin-top: 1px;
@@ -155,16 +160,34 @@ export function* Checkbox(
     label?: string;
     description?: string;
     disabled?: boolean;
+    required?: boolean;
     card?: boolean;
     id?: string;
     name?: string;
     value?: string;
     onChange?: (checked: boolean) => void;
+    onCheckedChange?: (checked: boolean) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
-  let internal = props.defaultChecked ?? false;
+  const initialDefault = props.defaultChecked ?? false;
+  let internal = initialDefault;
+  let boundForm: HTMLFormElement | null = null;
+
+  const onFormReset = () => {
+    queueMicrotask(() => {
+      if (props.checked === undefined) {
+        internal = initialDefault;
+        ctx.refresh();
+      }
+    });
+  };
+  ctx.onCleanup(() => {
+    boundForm?.removeEventListener('reset', onFormReset);
+    boundForm = null;
+  });
 
   for (props of ctx) {
     const isControlled = props.checked !== undefined;
@@ -176,16 +199,19 @@ export function* Checkbox(
       const next = (e.target as HTMLInputElement).checked;
       if (!isControlled) internal = next;
       props.onChange?.(next);
+      props.onCheckedChange?.(next);
     };
 
     yield (
       <label
+        data-slot="checkbox"
         class={[
           checkScope,
           props.card ? 'is-card' : '',
           !props.label && !props.description && !props.card ? 'is-standalone' : '',
           active ? 'is-checked' : '',
           props.class,
+          props.className,
         ]
           .filter(Boolean)
           .join(' ')}
@@ -196,12 +222,21 @@ export function* Checkbox(
           type="checkbox"
           class="native-input"
           ref={(el) => {
-            if (el) el.indeterminate = Boolean(props.indeterminate);
+            if (el) {
+              el.indeterminate = Boolean(props.indeterminate);
+              const nextForm = el.form ?? el.closest('form');
+              if (nextForm !== boundForm) {
+                boundForm?.removeEventListener('reset', onFormReset);
+                boundForm = nextForm;
+                boundForm?.addEventListener('reset', onFormReset);
+              }
+            }
           }}
           name={props.name}
-          value={props.value}
+          value={props.value ?? 'on'}
           checked={isChecked}
           disabled={props.disabled}
+          required={props.required}
           aria-describedby={props['aria-describedby']}
           aria-checked={props.indeterminate ? 'mixed' : isChecked}
           onChange={onInputChange}

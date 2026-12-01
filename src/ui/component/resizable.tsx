@@ -88,18 +88,22 @@ export function* ResizableSplit(
     min?: number;
     max?: number;
     height?: string;
+    /** Optional client-only `localStorage` persistence key (read after hydration to prevent SSR shift). */
+    storageKey?: string;
     /** Automatically stack horizontal panes vertically on mobile (< 640px). Default: true. */
     stackOnMobile?: boolean;
     first: View;
     second: View;
     onResize?: (pct: number) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   let split = props.defaultSplit ?? 50;
   let dragging = false;
   let rootEl: HTMLDivElement | null = null;
+  let restoredStorage = false;
 
   for (props of ctx) {
     const dir = props.direction ?? 'horizontal';
@@ -108,10 +112,28 @@ export function* ResizableSplit(
     split = Math.max(min, Math.min(max, split));
     const stackOnMobile = props.stackOnMobile ?? true;
 
+    ctx.afterRender(() => {
+      if (props.storageKey && !restoredStorage && typeof window !== 'undefined') {
+        restoredStorage = true;
+        try {
+          const saved = Number(window.localStorage.getItem(props.storageKey));
+          if (Number.isFinite(saved) && saved >= min && saved <= max && saved !== split) {
+            split = saved;
+            ctx.refresh();
+          }
+        } catch {}
+      }
+    });
+
     const updateSplit = (next: number) => {
       const clamped = Math.max(min, Math.min(max, Math.round(next)));
       if (clamped !== split) {
         split = clamped;
+        if (props.storageKey && typeof window !== 'undefined') {
+          try {
+            window.localStorage.setItem(props.storageKey, String(clamped));
+          } catch {}
+        }
         props.onResize?.(clamped);
         ctx.refresh();
       }
@@ -165,21 +187,25 @@ export function* ResizableSplit(
 
     yield (
       <div
+        data-slot="resizable-panel-group"
+        data-panel-group-direction={dir}
         ref={(el: HTMLDivElement) => (rootEl = el)}
         class={[
           resScope,
           dir === 'vertical' ? 'dir-vertical' : 'dir-horizontal',
           stackOnMobile ? 'stack-mobile' : '',
           props.class,
+          props.className,
         ]
           .filter(Boolean)
           .join(' ')}
         style={props.height ? { height: props.height } : undefined}
       >
-        <div class="pane" style={{ flex: `0 0 ${split}%` }}>
+        <div data-slot="resizable-panel" class="pane" style={{ flex: `0 0 ${split}%` }}>
           {props.first}
         </div>
         <div
+          data-slot="resizable-handle"
           role="separator"
           tabIndex={0}
           aria-orientation={dir === 'horizontal' ? 'vertical' : 'horizontal'}
@@ -196,10 +222,30 @@ export function* ResizableSplit(
             <Icon icon={GripVertical} size={12} />
           </span>
         </div>
-        <div class="pane" style={{ flex: '1 1 0%' }}>
+        <div data-slot="resizable-panel" class="pane" style={{ flex: '1 1 0%' }}>
           {props.second}
         </div>
       </div>
     );
   }
+}
+
+export const ResizablePanelGroup = ResizableSplit;
+export function ResizablePanel({
+  children,
+  class: c,
+  className,
+}: {
+  children?: View;
+  class?: string;
+  className?: string;
+}) {
+  return (
+    <div data-slot="resizable-panel" class={[c, className].filter(Boolean).join(' ') || undefined}>
+      {children}
+    </div>
+  );
+}
+export function ResizableHandle() {
+  return <div data-slot="resizable-handle" role="separator" />;
 }

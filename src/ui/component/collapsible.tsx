@@ -39,6 +39,7 @@ const colScope = scope`
     display: grid;
     gap: 0.5rem;
   }
+  .col-body[hidden] { display: none; }
 `;
 
 let colSeq = 0;
@@ -48,9 +49,12 @@ export function* Collapsible(
     title?: string;
     open?: boolean;
     defaultOpen?: boolean;
+    forceMount?: boolean;
+    disabled?: boolean;
     preview?: View;
     onOpenChange?: (open: boolean) => void;
     class?: string;
+    className?: string;
     children?: View;
   },
   ctx: Ctx,
@@ -63,18 +67,28 @@ export function* Collapsible(
     const isOpen = isControlled ? Boolean(props.open) : internalOpen;
 
     const toggle = () => {
+      if (props.disabled) return;
       const next = !isOpen;
-      if (!isControlled) internalOpen = next;
+      if (!isControlled) {
+        internalOpen = next;
+        ctx.refresh();
+      }
       props.onOpenChange?.(next);
     };
 
     yield (
-      <div class={[colScope, props.class].filter(Boolean).join(' ')}>
+      <div
+        data-slot="collapsible"
+        data-state={isOpen ? 'open' : 'closed'}
+        data-disabled={props.disabled ? '' : undefined}
+        class={[colScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
         <div class="col-head">
           {props.title ? <span class="col-title">{props.title}</span> : <span />}
           <button
             type="button"
             class="col-toggle"
+            disabled={props.disabled}
             aria-expanded={isOpen}
             aria-controls={panelId}
             aria-label={isOpen ? 'Collapse section' : 'Expand section'}
@@ -84,8 +98,8 @@ export function* Collapsible(
           </button>
         </div>
         {props.preview ?? null}
-        {isOpen ? (
-          <div id={panelId} class="col-body">
+        {isOpen || props.forceMount ? (
+          <div id={panelId} data-slot="collapsible-content" class="col-body" hidden={!isOpen}>
             {props.children}
           </div>
         ) : null}

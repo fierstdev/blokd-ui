@@ -121,6 +121,20 @@ import { TourCard } from '../src/ui/component/tour.tsx';
 import { TreeView } from '../src/ui/component/tree-view.tsx';
 import { VisuallyHidden } from '../src/ui/component/visually-hidden.tsx';
 import { WorkflowGraph } from '../src/ui/component/workflow-graph.tsx';
+import { TypographyH1 } from '../src/ui/component/typography.tsx';
+import { RadioGroup, RadioGroupItem } from '../src/ui/component/radio-group.tsx';
+import { ToggleGroup, ToggleGroupItem } from '../src/ui/component/toggle-group.tsx';
+import { InputGroup, InputGroupInput } from '../src/ui/component/input-group.tsx';
+import { DatePicker } from '../src/ui/component/date-picker.tsx';
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarContent,
+  SidebarInset,
+} from '../src/ui/component/sidebar.tsx';
+import { Toaster as SonnerToaster } from '../src/ui/component/sonner.tsx';
+import { ChartContainer } from '../src/ui/component/chart.tsx';
+import { DirectionProvider as DirectionWrapper } from '../src/ui/component/direction.tsx';
 
 import { LabelPrimitive } from '../src/ui/primitive/label';
 import { SeparatorPrimitive } from '../src/ui/primitive/separator';
@@ -449,6 +463,47 @@ const fixtures = {
   'visually-hidden': () => <VisuallyHidden />,
   'workflow-graph': () => (
     <WorkflowGraph nodes={[{ id: 'review', label: 'Human review', status: 'waiting' }]} />
+  ),
+  typography: () => <TypographyH1>Heading</TypographyH1>,
+  'radio-group': () => (
+    <RadioGroup defaultValue="a">
+      <RadioGroupItem value="a" label="Option A" />
+      <RadioGroupItem value="b" label="Option B" />
+    </RadioGroup>
+  ),
+  'toggle-group': () => (
+    <ToggleGroup type="single" defaultValue="left">
+      <ToggleGroupItem value="left">Left</ToggleGroupItem>
+      <ToggleGroupItem value="right">Right</ToggleGroupItem>
+    </ToggleGroup>
+  ),
+  'input-group': () => (
+    <InputGroup>
+      <InputGroupInput placeholder="Search" />
+    </InputGroup>
+  ),
+  'date-picker': () => <DatePicker name="date" />,
+  sidebar: () => (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent>Nav</SidebarContent>
+      </Sidebar>
+      <SidebarInset>Main</SidebarInset>
+    </SidebarProvider>
+  ),
+  sonner: () => <SonnerToaster />,
+  chart: () => (
+    <ChartContainer
+      config={{ sales: { label: 'Sales' } }}
+      summaryData={[{ label: 'Jan', value: 10 }]}
+    >
+      <BarChart data={[{ label: 'Jan', value: 10 }]} />
+    </ChartContainer>
+  ),
+  direction: () => (
+    <DirectionWrapper dir="rtl">
+      <span>Text</span>
+    </DirectionWrapper>
   ),
 };
 

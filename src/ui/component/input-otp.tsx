@@ -1,5 +1,6 @@
 import '../theme.css';
-import { scope, type Ctx } from '@fierst/blokd';
+import { scope, type Ctx, type View } from '@fierst/blokd';
+import { HiddenFormInput } from '../primitive/form-control';
 
 const otpScope = scope`
   :scope {
@@ -44,9 +45,37 @@ const otpScope = scope`
 
 let otpSeq = 0;
 
+export function InputOTPGroup({
+  class: cls,
+  className,
+  children,
+}: {
+  class?: string;
+  className?: string;
+  children?: View;
+}) {
+  return (
+    <div
+      data-slot="input-otp-group"
+      class={['otp-slots', cls, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function InputOTPSeparator() {
+  return (
+    <span data-slot="input-otp-separator" class="otp-sep" role="separator" aria-hidden="true" />
+  );
+}
+
 export function* InputOTP(
   props: {
     length?: number;
+    maxLength?: number;
+    name?: string;
+    required?: boolean;
     value?: string;
     defaultValue?: string;
     label?: string;
@@ -56,14 +85,16 @@ export function* InputOTP(
     onChange?: (code: string) => void;
     onComplete?: (code: string) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   const uid = `blokd-otp-${++otpSeq}`;
-  let internal = props.defaultValue ?? '';
+  const initialDefault = props.defaultValue ?? '';
+  let internal = initialDefault;
 
   for (props of ctx) {
-    const len = props.length ?? 6;
+    const len = props.maxLength ?? props.length ?? 6;
     const isControlled = props.value !== undefined;
     const raw = (isControlled ? props.value! : internal).replace(/\D/g, '').slice(0, len);
     const digits = Array.from({ length: len }, (_, i) => raw[i] ?? '');
@@ -127,7 +158,22 @@ export function* InputOTP(
     };
 
     yield (
-      <div class={[otpScope, props.class].filter(Boolean).join(' ')}>
+      <div
+        data-slot="input-otp"
+        class={[otpScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
+        <HiddenFormInput
+          name={props.name}
+          value={raw}
+          disabled={props.disabled}
+          required={props.required}
+          onReset={() => {
+            if (!isControlled) {
+              internal = initialDefault;
+              ctx.refresh();
+            }
+          }}
+        />
         {props.label ? (
           <label class="otp-label" for={`${uid}-0`}>
             {props.label}

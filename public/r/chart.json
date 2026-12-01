@@ -1,0 +1,23 @@
+{
+  "name": "chart",
+  "type": "ui:component",
+  "title": "Chart",
+  "description": "Accessible ChartContainer and ChartLegend wrapper with series CSS tokens and screen-reader data table fallback.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme",
+    "a11y-primitive",
+    "bar-chart",
+    "donut-chart",
+    "line-chart",
+    "sparkline"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/chart.tsx",
+      "target": "src/ui/component/chart.tsx",
+      "sha256": "a74dc6cdd5de269ea9f27fdac82d7a46c0c09354b4b90e21413300921d380f70",
+      "content": "import '../theme.css';\nimport { scope, type View } from '@fierst/blokd';\nimport { VisuallyHidden } from '../primitive/a11y';\nimport { BarChart, type ChartDatum } from './bar-chart';\nimport { DonutChart } from './donut-chart';\nimport { LineChart } from './line-chart';\nimport { Sparkline } from './sparkline';\n\nexport { BarChart, DonutChart, LineChart, Sparkline, type ChartDatum };\n\nexport interface ChartSeriesConfig {\n  label: string;\n  colorToken?: '--chart-1' | '--chart-2' | '--chart-3' | '--chart-4' | '--chart-5' | '--primary';\n}\n\nexport type ChartConfig = Record<string, ChartSeriesConfig>;\n\nconst chartScope = scope`\n  :scope {\n    display: grid;\n    gap: 0.75rem;\n    min-width: 0;\n    font-family: var(--blokd-font-sans);\n  }\n  .legend {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    gap: 0.75rem 1.15rem;\n    font-size: 0.8rem;\n    color: var(--blokd-on-surface-muted);\n  }\n  .legend-item {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.4rem;\n  }\n  .swatch {\n    width: 0.65rem;\n    height: 0.65rem;\n    border-radius: 2px;\n    background: var(--blokd-primary);\n  }\n  .empty {\n    padding: 1.5rem;\n    text-align: center;\n    border: 1px dashed var(--blokd-border);\n    border-radius: var(--blokd-radius-md);\n    color: var(--blokd-on-surface-muted);\n    font-size: 0.85rem;\n  }\n`;\n\nexport function ChartContainer({\n  config,\n  title = 'Chart summary',\n  summaryData,\n  emptyText = 'No chart data available.',\n  class: cls,\n  className,\n  children,\n}: {\n  config: ChartConfig;\n  title?: string;\n  summaryData?: readonly ChartDatum[];\n  emptyText?: string;\n  class?: string;\n  className?: string;\n  children?: View;\n}): View {\n  const tokenMap: Record<string, string> = {};\n  const entries = Object.entries(config);\n  const fallbacks = ['--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5'];\n  for (let i = 0; i < entries.length; i++) {\n    const [key, entry] = entries[i];\n    const token = entry.colorToken ?? fallbacks[i % fallbacks.length];\n    tokenMap[`--color-${key}`] = `var(${token})`;\n  }\n\n  return (\n    <div\n      data-slot=\"chart\"\n      style={tokenMap}\n      class={[chartScope, cls, className].filter(Boolean).join(' ')}\n    >\n      {summaryData && summaryData.length === 0 ? <div class=\"empty\">{emptyText}</div> : children}\n      {summaryData && summaryData.length > 0 ? (\n        <VisuallyHidden>\n          <table>\n            <caption>{title}</caption>\n            <thead>\n              <tr>\n                <th scope=\"col\">Label</th>\n                <th scope=\"col\">Value</th>\n              </tr>\n            </thead>\n            <tbody>\n              {summaryData.map((row) => (\n                <tr key={row.label}>\n                  <td>{row.label}</td>\n                  <td>{row.value}</td>\n                </tr>\n              ))}\n            </tbody>\n          </table>\n        </VisuallyHidden>\n      ) : null}\n    </div>\n  );\n}\n\nexport function ChartLegend({ config }: { config: ChartConfig }): View {\n  const entries = Object.entries(config);\n  const fallbacks = ['--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5'];\n  return (\n    <div data-slot=\"chart-legend\" class=\"legend\" aria-hidden=\"true\">\n      {entries.map(([key, item], i) => {\n        const token = item.colorToken ?? fallbacks[i % fallbacks.length];\n        return (\n          <span key={key} class=\"legend-item\">\n            <span class=\"swatch\" style={{ background: `var(${token})` }} />\n            <span>{item.label}</span>\n          </span>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

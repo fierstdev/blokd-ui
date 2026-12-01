@@ -1,0 +1,19 @@
+{
+  "name": "direction",
+  "type": "ui:component",
+  "title": "Direction",
+  "description": "DirectionProvider and useDirection hook for RTL and LTR text direction propagation.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme",
+    "a11y-primitive"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/direction.tsx",
+      "target": "src/ui/component/direction.tsx",
+      "sha256": "bb4c6140fa936ce6c07a9fa4a4659b782933edbd0cb3f341ffef27815be68af9",
+      "content": "import '../theme.css';\nexport { DirectionProvider, useDirection, type Direction } from '../primitive/a11y';\n"
+    }
+  ]
+}

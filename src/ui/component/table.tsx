@@ -57,12 +57,14 @@ export function TableRow({ children, ...props }: Part) {
 }
 export function TableHead({
   numeric,
+  scope = 'col',
   children,
   class: cls,
   ...props
-}: Part & { numeric?: boolean }) {
+}: Part & { numeric?: boolean; scope?: 'col' | 'row' | 'colgroup' | 'rowgroup' }) {
   return (
     <th
+      scope={scope}
       {...props}
       class={[numeric && 'is-num', cls].filter(Boolean).join(' ')}
       data-slot="table-head"

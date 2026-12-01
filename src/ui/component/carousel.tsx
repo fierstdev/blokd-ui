@@ -1,6 +1,7 @@
 import '../theme.css';
 import { ChevronLeft, ChevronRight } from '@lucide/icons';
 import { scope, type Ctx, type View } from '@fierst/blokd';
+import { prefersReducedMotion } from '../primitive/a11y';
 import { Icon } from './icon';
 
 const carScope = scope`
@@ -66,24 +67,42 @@ export function* Carousel(
   props: {
     slides: readonly { id: string; content: View }[];
     label?: string;
+    autoplayMs?: number;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   let active = 0;
   let trackEl: HTMLDivElement | null = null;
+  let paused = false;
+  let autoTimer: ReturnType<typeof setInterval> | null = null;
+
+  const stopAuto = () => {
+    if (autoTimer !== null) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  };
+  ctx.onCleanup(stopAuto);
 
   for (props of ctx) {
     const count = props.slides.length;
     if (active >= count) active = Math.max(0, count - 1);
 
     const goTo = (idx: number) => {
+      if (count === 0) return;
       const clamped = Math.max(0, Math.min(count - 1, idx));
       active = clamped;
       if (trackEl) {
         const slide = trackEl.children[clamped] as HTMLElement | undefined;
-        slide?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+        slide?.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+          inline: 'start',
+          block: 'nearest',
+        });
       }
+      ctx.refresh();
     };
 
     const onScroll = () => {
@@ -94,18 +113,55 @@ export function* Carousel(
       }
     };
 
+    ctx.afterRender(() => {
+      stopAuto();
+      if (props.autoplayMs && props.autoplayMs > 0 && count > 1 && !prefersReducedMotion()) {
+        autoTimer = setInterval(() => {
+          if (!paused) goTo((active + 1) % count);
+        }, props.autoplayMs);
+      }
+    });
+
     yield (
       <div
         role="region"
         aria-roledescription="carousel"
         aria-label={props.label ?? 'Carousel'}
-        class={[carScope, props.class].filter(Boolean).join(' ')}
+        data-slot="carousel"
+        class={[carScope, props.class, props.className].filter(Boolean).join(' ')}
+        on:pointerenter={() => {
+          paused = true;
+        }}
+        on:pointerleave={() => {
+          paused = false;
+        }}
+        on:focusin={() => {
+          paused = true;
+        }}
+        on:focusout={() => {
+          paused = false;
+        }}
       >
         <div
           ref={(el: HTMLDivElement) => (trackEl = el)}
           class="car-track"
           tabIndex={0}
           on:scroll={onScroll}
+          onKeyDown={(e: KeyboardEvent) => {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              goTo(active + 1);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              goTo(active - 1);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              goTo(0);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              goTo(count - 1);
+            }
+          }}
         >
           {props.slides.map((s, idx) => (
             <div

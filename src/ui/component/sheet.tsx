@@ -60,12 +60,25 @@ const sheetScope = scope`
     padding-bottom: var(--blokd-safe-bottom);
     transform: translateY(0);
   }
+  :scope.side-top {
+    margin: 0 auto auto auto;
+    width: 100vw;
+    height: fit-content;
+    max-height: 85dvh;
+    border-radius: 0 0 var(--blokd-radius-lg) var(--blokd-radius-lg);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid var(--blokd-border);
+    transform: translateY(0);
+  }
   @media (min-width: 640px) {
     :scope.side-right,
     :scope.side-left {
       width: min(420px, 90vw);
     }
-    :scope.side-bottom {
+    :scope.side-bottom,
+    :scope.side-top {
       width: min(560px, calc(100vw - 2rem));
       border-left: 1px solid var(--blokd-border);
       border-right: 1px solid var(--blokd-border);
@@ -76,6 +89,7 @@ const sheetScope = scope`
     :scope.side-right[open] { opacity: 0; transform: translateX(36px); }
     :scope.side-left[open] { opacity: 0; transform: translateX(-36px); }
     :scope.side-bottom[open] { opacity: 0; transform: translateY(36px); }
+    :scope.side-top[open] { opacity: 0; transform: translateY(-36px); }
   }
 
   .grabber {
@@ -146,7 +160,7 @@ const sheetScope = scope`
   }
 `;
 
-export type SheetSide = 'right' | 'left' | 'bottom';
+export type SheetSide = 'top' | 'right' | 'bottom' | 'left';
 
 export function Sheet({
   id,

@@ -87,11 +87,15 @@ export function* Menubar(
   props: {
     menus: readonly MenubarMenu[];
     label?: string;
+    dir?: 'ltr' | 'rtl';
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   let openId: string | null = null;
+  let focusedIdx = 0;
+  let barEl: HTMLDivElement | null = null;
 
   if (typeof window !== 'undefined') {
     const close = () => {
@@ -120,12 +124,17 @@ export function* Menubar(
   for (props of ctx) {
     yield (
       <div
+        ref={(el: HTMLDivElement | null) => {
+          barEl = el;
+        }}
         role="menubar"
+        dir={props.dir}
         aria-label={props.label ?? 'Application menu'}
-        class={[mbScope, props.class].filter(Boolean).join(' ')}
+        data-slot="menubar"
+        class={[mbScope, props.class, props.className].filter(Boolean).join(' ')}
         on:pointerdown={(e: Event) => e.stopPropagation()}
       >
-        {props.menus.map((menu) => {
+        {props.menus.map((menu, idx) => {
           const isOpen = openId === menu.id;
           return (
             <div key={menu.id} class="mb-group">
@@ -134,11 +143,24 @@ export function* Menubar(
                 role="menuitem"
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
+                tabIndex={focusedIdx === idx ? 0 : -1}
                 class="mb-trigger"
                 class:is-open={isOpen}
-                onClick={() => (openId = isOpen ? null : menu.id)}
+                onFocus={() => {
+                  focusedIdx = idx;
+                }}
+                onClick={() => {
+                  focusedIdx = idx;
+                  openId = isOpen ? null : menu.id;
+                }}
                 onKeyDown={(e: KeyboardEvent) => {
                   const trigger = e.currentTarget as HTMLButtonElement;
+                  const bar = trigger.closest('[role="menubar"]') as HTMLElement | null;
+                  const isRtl =
+                    (props.dir ??
+                      bar?.closest('[dir]')?.getAttribute('dir') ??
+                      document.documentElement.getAttribute('dir')) === 'rtl';
+
                   if (e.key === 'ArrowDown') {
                     e.preventDefault();
                     openId = menu.id;
@@ -149,22 +171,35 @@ export function* Menubar(
                     );
                   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
                     e.preventDefault();
+                    const forward = isRtl ? e.key === 'ArrowLeft' : e.key === 'ArrowRight';
                     const triggers = Array.from(
-                      trigger
-                        .closest('[role="menubar"]')!
-                        .querySelectorAll<HTMLButtonElement>('.mb-trigger'),
+                      bar!.querySelectorAll<HTMLButtonElement>('.mb-trigger'),
                     );
-                    const next =
-                      (triggers.indexOf(trigger) +
-                        (e.key === 'ArrowRight' ? 1 : -1) +
-                        triggers.length) %
+                    const nextIdx =
+                      (triggers.indexOf(trigger) + (forward ? 1 : -1) + triggers.length) %
                       triggers.length;
-                    openId = null;
-                    triggers[next].focus();
+                    focusedIdx = nextIdx;
+                    const wasOpen = openId !== null;
+                    openId = wasOpen ? (props.menus[nextIdx]?.id ?? null) : null;
+                    triggers[nextIdx].focus();
+                  } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    focusedIdx = 0;
+                    bar?.querySelectorAll<HTMLButtonElement>('.mb-trigger')[0]?.focus();
+                  } else if (e.key === 'End') {
+                    e.preventDefault();
+                    const triggers = bar?.querySelectorAll<HTMLButtonElement>('.mb-trigger');
+                    if (triggers?.length) {
+                      focusedIdx = triggers.length - 1;
+                      triggers[focusedIdx].focus();
+                    }
                   }
                 }}
                 onMouseEnter={() => {
-                  if (openId !== null && openId !== menu.id) openId = menu.id;
+                  if (openId !== null && openId !== menu.id) {
+                    focusedIdx = idx;
+                    openId = menu.id;
+                  }
                 }}
               >
                 {menu.label}
@@ -173,7 +208,26 @@ export function* Menubar(
                 <div
                   role="menu"
                   aria-label={menu.label}
-                  onKeyDown={navigateMenu}
+                  onKeyDown={(e: KeyboardEvent) => {
+                    const isRtl =
+                      (props.dir ?? document.documentElement.getAttribute('dir')) === 'rtl';
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      const forward = isRtl ? e.key === 'ArrowLeft' : e.key === 'ArrowRight';
+                      const nextIdx =
+                        (idx + (forward ? 1 : -1) + props.menus.length) % props.menus.length;
+                      focusedIdx = nextIdx;
+                      openId = props.menus[nextIdx]?.id ?? null;
+                      queueMicrotask(() => {
+                        const nextPanel = barEl
+                          ?.querySelectorAll('.mb-group')
+                          [nextIdx]?.querySelector<HTMLButtonElement>('.mb-item:enabled');
+                        nextPanel?.focus();
+                      });
+                      return;
+                    }
+                    navigateMenu(e);
+                  }}
                   class="blokd-surface-popover mb-menu"
                 >
                   {menu.items.map((item) => (

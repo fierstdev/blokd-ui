@@ -87,8 +87,10 @@ export function* Pagination(
     defaultPage?: number;
     totalPages: number;
     siblings?: number;
+    getHref?: (page: number) => string;
     onChange?: (page: number) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
@@ -107,18 +109,36 @@ export function* Pagination(
     };
 
     const tokens = buildPageRange(current, total, props.siblings ?? 1);
+    const prevDisabled = current <= 1;
+    const nextDisabled = current >= total;
 
     yield (
-      <nav aria-label="Pagination" class={[pagScope, props.class].filter(Boolean).join(' ')}>
-        <button
-          type="button"
-          class="pg-btn"
-          disabled={current <= 1}
-          onClick={() => goTo(current - 1)}
-        >
-          <Icon icon={ChevronLeft} size={15} />
-          <span>Prev</span>
-        </button>
+      <nav
+        aria-label="Pagination"
+        data-slot="pagination"
+        class={[pagScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
+        {props.getHref && !prevDisabled ? (
+          <a
+            href={props.getHref(current - 1)}
+            class="pg-btn"
+            style={{ textDecoration: 'none' }}
+            onClick={() => props.onChange?.(current - 1)}
+          >
+            <Icon icon={ChevronLeft} size={15} />
+            <span>Prev</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            class="pg-btn"
+            disabled={prevDisabled}
+            onClick={() => goTo(current - 1)}
+          >
+            <Icon icon={ChevronLeft} size={15} />
+            <span>Prev</span>
+          </button>
+        )}
 
         <span class="mobile-summary" aria-live="polite">
           Page {current} / {total}
@@ -130,6 +150,18 @@ export function* Pagination(
               <span key={`e-${idx}`} class="ellipsis" aria-hidden="true">
                 …
               </span>
+            ) : props.getHref ? (
+              <a
+                key={tok}
+                href={props.getHref(tok)}
+                class="pg-btn"
+                class:is-current={tok === current}
+                aria-current={tok === current ? 'page' : undefined}
+                style={{ textDecoration: 'none' }}
+                onClick={() => props.onChange?.(tok)}
+              >
+                {tok}
+              </a>
             ) : (
               <button
                 key={tok}
@@ -145,15 +177,27 @@ export function* Pagination(
           )}
         </div>
 
-        <button
-          type="button"
-          class="pg-btn"
-          disabled={current >= total}
-          onClick={() => goTo(current + 1)}
-        >
-          <span>Next</span>
-          <Icon icon={ChevronRight} size={15} />
-        </button>
+        {props.getHref && !nextDisabled ? (
+          <a
+            href={props.getHref(current + 1)}
+            class="pg-btn"
+            style={{ textDecoration: 'none' }}
+            onClick={() => props.onChange?.(current + 1)}
+          >
+            <span>Next</span>
+            <Icon icon={ChevronRight} size={15} />
+          </a>
+        ) : (
+          <button
+            type="button"
+            class="pg-btn"
+            disabled={nextDisabled}
+            onClick={() => goTo(current + 1)}
+          >
+            <span>Next</span>
+            <Icon icon={ChevronRight} size={15} />
+          </button>
+        )}
       </nav>
     );
   }

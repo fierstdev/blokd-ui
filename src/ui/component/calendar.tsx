@@ -93,6 +93,7 @@ const calScope = scope`
     gap: 2px;
     text-align: center;
   }
+  .cal-row { display: contents; }
   .dow {
     font-size: 0.72rem;
     font-weight: 500;
@@ -258,6 +259,10 @@ export function* Calendar(
     defaultValue?: string;
     min?: string;
     max?: string;
+    /** 0 = Sunday (default), 1 = Monday */
+    weekStartsOn?: 0 | 1;
+    /** Custom predicate disabling specific YYYY-MM-DD dates */
+    isDateDisabled?: (isoDate: string) => boolean;
     /** Earliest selectable year in the year dropdown (default: 1900 or min's year). */
     fromYear?: number;
     /** Latest selectable year in the year dropdown (default: currentYear + 20 or max's year). */
@@ -266,6 +271,7 @@ export function* Calendar(
     embedded?: boolean;
     onChange?: (isoDate: string) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
@@ -276,6 +282,8 @@ export function* Calendar(
   let draftText = props.value ?? props.defaultValue ?? '';
   let draftInvalid = false;
   let lastSyncedProp = props.value;
+  let focusedIso = props.value ?? props.defaultValue ?? toIsoDate(initialDate);
+  let gridEl: HTMLDivElement | null = null;
 
   for (props of ctx) {
     if (props.value !== lastSyncedProp) {
@@ -286,6 +294,7 @@ export function* Calendar(
       if (parsedNext) {
         viewYear = parsedNext.getFullYear();
         viewMonth = parsedNext.getMonth();
+        focusedIso = toIsoDate(parsedNext);
       }
     }
 
@@ -293,6 +302,7 @@ export function* Calendar(
     const selectedIso = isControlled ? (props.value ?? '') : internalVal;
     const todayIso = toIsoDate(new Date());
     const locale = props.locale ?? 'en-US';
+    const weekStart = props.weekStartsOn ?? 0;
 
     const minDate = parseFlexibleDate(props.min);
     const maxDate = parseFlexibleDate(props.max);
@@ -314,19 +324,28 @@ export function* Calendar(
       new Date(viewYear, viewMonth, 1),
     );
 
-    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+    const weekdayHeaders = weekStart === 1 ? [...WEEKDAYS.slice(1), WEEKDAYS[0]] : WEEKDAYS;
+    const rawFirstDow = new Date(viewYear, viewMonth, 1).getDay();
+    const leadDays = (rawFirstDow - weekStart + 7) % 7;
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
 
+    const isOutOfBounds = (iso: string) =>
+      Boolean(
+        (props.min && iso < props.min) ||
+        (props.max && iso > props.max) ||
+        props.isDateDisabled?.(iso),
+      );
+
     const cells: { iso: string; day: number; outside: boolean; disabled: boolean }[] = [];
-    for (let i = firstDow - 1; i >= 0; i--) {
+    for (let i = leadDays - 1; i >= 0; i--) {
       const d = new Date(viewYear, viewMonth - 1, prevMonthDays - i);
       const iso = toIsoDate(d);
       cells.push({
         iso,
         day: d.getDate(),
         outside: true,
-        disabled: Boolean((props.min && iso < props.min) || (props.max && iso > props.max)),
+        disabled: isOutOfBounds(iso),
       });
     }
     for (let day = 1; day <= daysInMonth; day++) {
@@ -335,31 +354,40 @@ export function* Calendar(
         iso,
         day,
         outside: false,
-        disabled: Boolean((props.min && iso < props.min) || (props.max && iso > props.max)),
+        disabled: isOutOfBounds(iso),
       });
     }
     while (cells.length < 42) {
-      const nextDay = cells.length - firstDow - daysInMonth + 1;
+      const nextDay = cells.length - leadDays - daysInMonth + 1;
       const d = new Date(viewYear, viewMonth + 1, nextDay);
       const iso = toIsoDate(d);
       cells.push({
         iso,
         day: d.getDate(),
         outside: true,
-        disabled: Boolean((props.min && iso < props.min) || (props.max && iso > props.max)),
+        disabled: isOutOfBounds(iso),
       });
     }
+
+    const activeStopIso =
+      cells.find((c) => !c.disabled && c.iso === focusedIso)?.iso ??
+      cells.find((c) => !c.disabled && c.iso === selectedIso)?.iso ??
+      cells.find((c) => !c.disabled && !c.outside)?.iso ??
+      cells[0]?.iso;
 
     const shiftMonth = (delta: number) => {
       const next = new Date(viewYear, viewMonth + delta, 1);
       viewYear = next.getFullYear();
       viewMonth = next.getMonth();
+      focusedIso = toIsoDate(next);
     };
 
     const selectDay = (iso: string) => {
+      if (isOutOfBounds(iso)) return;
       if (!isControlled) internalVal = iso;
       draftText = iso;
       draftInvalid = false;
+      focusedIso = iso;
       const parsed = parseFlexibleDate(iso);
       if (parsed) {
         viewYear = parsed.getFullYear();
@@ -375,8 +403,7 @@ export function* Calendar(
         return;
       }
       const iso = toIsoDate(parsed);
-      const outOfBounds = Boolean((props.min && iso < props.min) || (props.max && iso > props.max));
-      if (outOfBounds) {
+      if (isOutOfBounds(iso)) {
         draftInvalid = true;
         return;
       }
@@ -388,13 +415,48 @@ export function* Calendar(
       viewYear = now.getFullYear();
       viewMonth = now.getMonth();
       const iso = toIsoDate(now);
-      const outOfBounds = Boolean((props.min && iso < props.min) || (props.max && iso > props.max));
-      if (!outOfBounds) selectDay(iso);
+      if (!isOutOfBounds(iso)) selectDay(iso);
+    };
+
+    const onGridKeyDown = (iso: string, e: KeyboardEvent) => {
+      const cur = parseFlexibleDate(iso);
+      if (!cur) return;
+      let nextDate: Date | null = null;
+      if (e.key === 'ArrowRight') {
+        nextDate = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+      } else if (e.key === 'ArrowLeft') {
+        nextDate = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() - 1);
+      } else if (e.key === 'ArrowDown') {
+        nextDate = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 7);
+      } else if (e.key === 'ArrowUp') {
+        nextDate = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() - 7);
+      } else if (e.key === 'PageDown') {
+        nextDate = new Date(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+      } else if (e.key === 'PageUp') {
+        nextDate = new Date(cur.getFullYear(), cur.getMonth() - 1, cur.getDate());
+      } else if (e.key === 'Home') {
+        const dowOffset = (cur.getDay() - weekStart + 7) % 7;
+        nextDate = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() - dowOffset);
+      } else if (e.key === 'End') {
+        const dowOffset = (cur.getDay() - weekStart + 7) % 7;
+        nextDate = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + (6 - dowOffset));
+      }
+      if (!nextDate) return;
+      e.preventDefault();
+      const nextIso = toIsoDate(nextDate);
+      viewYear = nextDate.getFullYear();
+      viewMonth = nextDate.getMonth();
+      focusedIso = nextIso;
+      ctx.refresh();
+      queueMicrotask(() => {
+        gridEl?.querySelector<HTMLButtonElement>(`button[data-date="${nextIso}"]`)?.focus();
+      });
     };
 
     yield (
       <div
-        class={[calScope, props.embedded ? 'is-embedded' : '', props.class]
+        data-slot="calendar"
+        class={[calScope, props.embedded ? 'is-embedded' : '', props.class, props.className]
           .filter(Boolean)
           .join(' ')}
       >
@@ -460,29 +522,64 @@ export function* Calendar(
           </button>
         </div>
 
-        <div class="cal-grid" role="group" aria-label={gridLabel}>
-          {WEEKDAYS.map((w) => (
-            <span key={w} class="dow" aria-hidden="true">
-              {w}
-            </span>
-          ))}
-          {cells.map((cell) => (
-            <button
-              key={cell.iso}
-              type="button"
-
-              disabled={cell.disabled}
-              aria-pressed={cell.iso === selectedIso}
-              aria-label={cell.iso}
-              class="day"
-              class:is-outside={cell.outside}
-              class:is-today={cell.iso === todayIso}
-              class:is-selected={cell.iso === selectedIso}
-              onClick={() => selectDay(cell.iso)}
-            >
-              {cell.day}
-            </button>
-          ))}
+        <div
+          class="cal-grid"
+          role="grid"
+          aria-label={gridLabel}
+          ref={(el: HTMLDivElement | null) => {
+            gridEl = el;
+          }}
+        >
+          {(() => {
+            const dayFmt = new Intl.DateTimeFormat(locale, {
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric',
+            });
+            const weeks: (typeof cells)[] = [];
+            for (let i = 0; i < cells.length; i += 7) {
+              weeks.push(cells.slice(i, i + 7));
+            }
+            return (
+              <>
+                <div class="cal-row" role="row">
+                  {weekdayHeaders.map((w) => (
+                    <span key={w} class="dow" role="columnheader">
+                      {w}
+                    </span>
+                  ))}
+                </div>
+                {weeks.map((week, wIdx) => (
+                  <div key={wIdx} class="cal-row" role="row">
+                    {week.map((cell) => {
+                      const [cy, cm, cd] = cell.iso.split('-').map(Number);
+                      const readable = dayFmt.format(new Date(cy, cm - 1, cd));
+                      return (
+                        <span key={cell.iso} class="cal-row" role="gridcell">
+                          <button
+                            type="button"
+                            data-date={cell.iso}
+                            tabIndex={cell.iso === activeStopIso ? 0 : -1}
+                            disabled={cell.disabled}
+                            aria-pressed={cell.iso === selectedIso}
+                            aria-label={readable}
+                            class="day"
+                            class:is-outside={cell.outside}
+                            class:is-today={cell.iso === todayIso}
+                            class:is-selected={cell.iso === selectedIso}
+                            onKeyDown={(e: KeyboardEvent) => onGridKeyDown(cell.iso, e)}
+                            onClick={() => selectDay(cell.iso)}
+                          >
+                            {cell.day}
+                          </button>
+                        </span>
+                      );
+                    })}
+                  </div>
+                ))}
+              </>
+            );
+          })()}
         </div>
 
         <div class="cal-foot">

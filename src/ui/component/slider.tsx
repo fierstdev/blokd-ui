@@ -92,6 +92,7 @@ let sliderSeq = 0;
 export function* Slider(
   props: {
     id?: string;
+    name?: string;
     label?: string;
     value?: number;
     defaultValue?: number;
@@ -99,15 +100,33 @@ export function* Slider(
     max?: number;
     step?: number;
     unit?: string;
+    orientation?: 'horizontal' | 'vertical';
     showMarks?: boolean;
     disabled?: boolean;
     onChange?: (value: number) => void;
+    onValueChange?: (value: number[]) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   const uid = props.id ?? `blokd-sl-${++sliderSeq}`;
-  let internal = props.defaultValue ?? props.min ?? 0;
+  const initialDefault = props.defaultValue ?? props.min ?? 0;
+  let internal = initialDefault;
+  let boundForm: HTMLFormElement | null = null;
+
+  const onFormReset = () => {
+    queueMicrotask(() => {
+      if (props.value === undefined) {
+        internal = initialDefault;
+        ctx.refresh();
+      }
+    });
+  };
+  ctx.onCleanup(() => {
+    boundForm?.removeEventListener('reset', onFormReset);
+    boundForm = null;
+  });
 
   for (props of ctx) {
     const min = props.min ?? 0;
@@ -117,14 +136,41 @@ export function* Slider(
     const current = Math.max(min, Math.min(max, isControlled ? props.value! : internal));
     const pct = max > min ? ((current - min) / (max - min)) * 100 : 0;
 
+    const commit = (rawNext: number) => {
+      const clamped = Math.max(min, Math.min(max, rawNext));
+      if (!isControlled) internal = clamped;
+      props.onChange?.(clamped);
+      props.onValueChange?.([clamped]);
+    };
+
     const onInput = (e: Event) => {
-      const next = Number((e.target as HTMLInputElement).value);
-      if (!isControlled) internal = next;
-      props.onChange?.(next);
+      commit(Number((e.target as HTMLInputElement).value));
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (props.disabled) return;
+      const bigStep = step * 10;
+      if (e.key === 'PageUp') {
+        e.preventDefault();
+        commit(current + bigStep);
+      } else if (e.key === 'PageDown') {
+        e.preventDefault();
+        commit(current - bigStep);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        commit(min);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        commit(max);
+      }
     };
 
     yield (
-      <div class={[sliderScope, props.class].filter(Boolean).join(' ')}>
+      <div
+        data-slot="slider"
+        data-orientation={props.orientation ?? 'horizontal'}
+        class={[sliderScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
         {props.label ? (
           <div class="header">
             <label class="label" for={uid}>
@@ -140,6 +186,15 @@ export function* Slider(
         <div class="track-wrap">
           <input
             id={uid}
+            name={props.name}
+            ref={(el: HTMLInputElement | null) => {
+              const nextForm = el?.form ?? el?.closest('form') ?? null;
+              if (nextForm !== boundForm) {
+                boundForm?.removeEventListener('reset', onFormReset);
+                boundForm = nextForm;
+                boundForm?.addEventListener('reset', onFormReset);
+              }
+            }}
             type="range"
             aria-label={props.label ? undefined : 'Value'}
             min={String(min)}
@@ -149,6 +204,7 @@ export function* Slider(
             disabled={props.disabled}
             var:fill-pct={`${Math.max(0, Math.min(100, pct))}%`}
             onInput={onInput}
+            onKeyDown={onKeyDown}
           />
         </div>
 

@@ -5,6 +5,7 @@ import { initTheme } from '../ui/theme';
 import { CatalogTheme } from './theme-controls';
 import { PrimitivesHarness } from './primitives-harness';
 import { ConsumerReferenceApp } from './consumer-reference';
+import { G2ParityHarness } from './g2-parity-harness';
 
 const modules = import.meta.glob<{ Demo: () => View }>('./examples/*.tsx', { eager: true });
 const sources = import.meta.glob<string>('./examples/*.tsx', {
@@ -42,6 +43,10 @@ if (params.get('harness') === 'primitives') {
 } else if (params.get('harness') === 'consumer-reference') {
   document.title = 'Consumer Reference · Blokd UI';
   render(<ConsumerReferenceApp />, document.getElementById('app')!);
+  initTheme({ mode: 'light' });
+} else if (params.get('harness') === 'g2-parity') {
+  document.title = 'Gate G2 Parity Harness · Blokd UI';
+  render(<G2ParityHarness />, document.getElementById('app')!);
   initTheme({ mode: 'light' });
 } else {
   const slug = params.get('component');

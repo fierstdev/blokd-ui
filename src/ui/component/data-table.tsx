@@ -143,14 +143,24 @@ export function* DataTable<T extends Record<string, any>>(
     rowKey: (row: T) => string | number;
     searchable?: boolean;
     searchPlaceholder?: string;
+    selectable?: boolean;
+    selectedKeys?: readonly (string | number)[];
+    onSelectionChange?: (keys: (string | number)[]) => void;
+    hideableColumns?: boolean;
+    pageSize?: number;
+    loading?: boolean;
     emptyText?: string;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   let query = '';
   let sortKey = '';
   let sortDir: 'asc' | 'desc' = 'asc';
+  let internalSelected = new Set<string | number>(props.selectedKeys ?? []);
+  const hiddenCols = new Set<string>();
+  let page = 1;
 
   const toggleSort = (key: string) => {
     if (sortKey === key) {
@@ -186,20 +196,83 @@ export function* DataTable<T extends Record<string, any>>(
       });
     }
 
+    const totalPages = props.pageSize ? Math.max(1, Math.ceil(visible.length / props.pageSize)) : 1;
+    if (page > totalPages) page = totalPages;
+    const pagedRows = props.pageSize
+      ? visible.slice((page - 1) * props.pageSize, page * props.pageSize)
+      : visible;
+
+    const displayedColumns = props.columns.filter((c) => !hiddenCols.has(c.key));
+    const selectedSet = props.selectedKeys ? new Set(props.selectedKeys) : internalSelected;
+    const allVisibleSelected =
+      pagedRows.length > 0 && pagedRows.every((r) => selectedSet.has(props.rowKey(r)));
+
+    const updateSelection = (nextSet: Set<string | number>) => {
+      if (!props.selectedKeys) internalSelected = nextSet;
+      props.onSelectionChange?.([...nextSet]);
+      ctx.refresh();
+    };
+
+    const colSpanCount = displayedColumns.length + (props.selectable ? 1 : 0);
+
     yield (
-      <div class={[tableScope, props.class].filter(Boolean).join(' ')}>
-        {props.searchable ? (
-          <Input
-            bind:value={query}
-            placeholder={props.searchPlaceholder ?? 'Filter rows…'}
-            leading={<Icon icon={Search} size={15} />}
-          />
+      <div
+        data-slot="data-table"
+        class={[tableScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
+        {props.searchable || props.hideableColumns ? (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.5rem',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            {props.searchable ? (
+              <Input
+                style={{ flex: '1 1 14rem' }}
+                bind:value={query}
+                placeholder={props.searchPlaceholder ?? 'Filter rows…'}
+                leading={<Icon icon={Search} size={15} />}
+              />
+            ) : (
+              <span />
+            )}
+            {props.hideableColumns ? (
+              <div
+                style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}
+                role="group"
+                aria-label="Toggle columns"
+              >
+                {props.columns.map((col) => {
+                  const shown = !hiddenCols.has(col.key);
+                  return (
+                    <button
+                      key={col.key}
+                      type="button"
+                      class="mobile-sort-btn"
+                      aria-pressed={shown}
+                      onClick={() => {
+                        if (shown && displayedColumns.length > 1) hiddenCols.add(col.key);
+                        else hiddenCols.delete(col.key);
+                        ctx.refresh();
+                      }}
+                    >
+                      {col.header}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
         ) : null}
 
-        {props.columns.some((c) => c.sortable) ? (
+        {displayedColumns.some((c) => c.sortable) ? (
           <div class="mobile-sort" role="group" aria-label="Sort table">
             <span>Sort:</span>
-            {props.columns
+            {displayedColumns
               .filter((c) => c.sortable)
               .map((col) => {
                 const isSorted = sortKey === col.key;
@@ -226,7 +299,26 @@ export function* DataTable<T extends Record<string, any>>(
           <table>
             <thead>
               <tr>
-                {props.columns.map((col) => {
+                {props.selectable ? (
+                  <th style={{ width: '2.25rem' }}>
+                    <input
+                      type="checkbox"
+                      aria-label="Select all rows"
+                      checked={allVisibleSelected}
+                      onChange={(e: Event) => {
+                        const next = new Set(selectedSet);
+                        const checked = (e.currentTarget as HTMLInputElement).checked;
+                        for (const r of pagedRows) {
+                          const k = props.rowKey(r);
+                          if (checked) next.add(k);
+                          else next.delete(k);
+                        }
+                        updateSelection(next);
+                      }}
+                    />
+                  </th>
+                ) : null}
+                {displayedColumns.map((col) => {
                   const isSorted = sortKey === col.key;
                   const ariaSort = isSorted
                     ? sortDir === 'asc'
@@ -254,26 +346,91 @@ export function* DataTable<T extends Record<string, any>>(
               </tr>
             </thead>
             <tbody>
-              {visible.length === 0 ? (
+              {props.loading ? (
                 <tr>
-                  <td colspan={props.columns.length} class="empty">
+                  <td colspan={colSpanCount} class="empty">
+                    Loading rows…
+                  </td>
+                </tr>
+              ) : pagedRows.length === 0 ? (
+                <tr>
+                  <td colspan={colSpanCount} class="empty">
                     {props.emptyText ?? 'No matching rows.'}
                   </td>
                 </tr>
               ) : (
-                visible.map((row) => (
-                  <tr key={props.rowKey(row)}>
-                    {props.columns.map((col) => (
-                      <td key={col.key} data-label={col.header}>
-                        {col.render ? col.render(row) : String(row[col.key] ?? '')}
-                      </td>
-                    ))}
-                  </tr>
-                ))
+                pagedRows.map((row) => {
+                  const rk = props.rowKey(row);
+                  const rowSelected = selectedSet.has(rk);
+                  return (
+                    <tr key={rk} data-state={rowSelected ? 'selected' : undefined}>
+                      {props.selectable ? (
+                        <td data-label="Select">
+                          <input
+                            type="checkbox"
+                            aria-label={`Select row ${String(rk)}`}
+                            checked={rowSelected}
+                            onChange={(e: Event) => {
+                              const next = new Set(selectedSet);
+                              if ((e.currentTarget as HTMLInputElement).checked) next.add(rk);
+                              else next.delete(rk);
+                              updateSelection(next);
+                            }}
+                          />
+                        </td>
+                      ) : null}
+                      {displayedColumns.map((col) => (
+                        <td key={col.key} data-label={col.header}>
+                          {col.render ? col.render(row) : String(row[col.key] ?? '')}
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
         </div>
+
+        {props.pageSize && totalPages > 1 ? (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              fontSize: '0.82rem',
+              color: 'var(--blokd-on-surface-muted)',
+            }}
+          >
+            <span>
+              Page {page} of {totalPages}
+            </span>
+            <div style={{ display: 'flex', gap: '0.35rem' }}>
+              <button
+                type="button"
+                class="mobile-sort-btn"
+                disabled={page <= 1}
+                onClick={() => {
+                  page = Math.max(1, page - 1);
+                  ctx.refresh();
+                }}
+              >
+                Prev
+              </button>
+              <button
+                type="button"
+                class="mobile-sort-btn"
+                disabled={page >= totalPages}
+                onClick={() => {
+                  page = Math.min(totalPages, page + 1);
+                  ctx.refresh();
+                }}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        ) : null}
       </div>
     );
   }

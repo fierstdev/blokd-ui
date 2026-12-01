@@ -1,6 +1,7 @@
 import '../theme.css';
 import { LoaderCircle } from '@lucide/icons';
 import { scope, type View } from '@fierst/blokd';
+import { Slot, type SlotRenderFn } from '../primitive/slot';
 import { Icon } from './icon';
 
 const btnScope = scope`
@@ -124,10 +125,12 @@ export interface ButtonProps {
   size?: ButtonSize;
   loading?: boolean;
   disabled?: boolean;
+  asChild?: boolean;
+  href?: string;
   type?: 'button' | 'submit' | 'reset';
   class?: string;
   className?: string;
-  children?: View;
+  children?: View | SlotRenderFn;
   [key: string]: any;
 }
 
@@ -136,6 +139,8 @@ export function Button({
   size = 'default',
   loading = false,
   disabled = false,
+  asChild = false,
+  href,
   type = 'button',
   class: extraClass,
   className,
@@ -145,6 +150,41 @@ export function Button({
   const cls = [btnScope, `v-${variant}`, `sz-${size}`, extraClass, className]
     .filter(Boolean)
     .join(' ');
+  const isDisabled = disabled || loading;
+
+  if (asChild) {
+    return (
+      <Slot
+        data-slot="button"
+        data-size={size}
+        data-variant={variant}
+        aria-disabled={isDisabled ? true : undefined}
+        {...rest}
+        class={cls}
+      >
+        {children}
+      </Slot>
+    );
+  }
+
+  if (href !== undefined) {
+    return (
+      <a
+        data-slot="button"
+        data-size={size}
+        data-variant={variant}
+        {...rest}
+        href={isDisabled ? undefined : href}
+        aria-disabled={isDisabled ? true : undefined}
+        tabIndex={isDisabled ? -1 : rest.tabIndex}
+        class={cls}
+      >
+        {loading ? <Icon icon={LoaderCircle} size={15} spin /> : null}
+        {children as View}
+      </a>
+    );
+  }
+
   return (
     <button
       data-slot="button"
@@ -153,11 +193,11 @@ export function Button({
       {...rest}
       type={type}
       class={cls}
-      disabled={disabled || loading}
+      disabled={isDisabled}
       aria-busy={loading}
     >
       {loading ? <Icon icon={LoaderCircle} size={15} spin /> : null}
-      {children}
+      {children as View}
     </button>
   );
 }

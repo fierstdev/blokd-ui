@@ -49,6 +49,7 @@ export function* AlertDialog(
     yield (
       <Dialog
         open={props.open}
+        disableBackdropClose
         onClose={() => {
           typed = '';
           ctx.refresh();
@@ -57,7 +58,11 @@ export function* AlertDialog(
         showClose={false}
         footer={
           <>
-            <Button variant="outline" onClick={close}>
+            <Button
+              variant="outline"
+              data-autofocus={props.confirmPhrase ? undefined : ''}
+              onClick={close}
+            >
               {props.cancelLabel ?? 'Cancel'}
             </Button>
             <Button

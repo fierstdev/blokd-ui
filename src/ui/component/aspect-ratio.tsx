@@ -23,15 +23,18 @@ const arScope = scope`
 export function AspectRatio({
   ratio = 16 / 9,
   class: extraClass,
+  className,
   children,
 }: {
   ratio?: number | string;
   class?: string;
+  className?: string;
   children?: View;
 }) {
   return (
     <div
-      class={[arScope, extraClass].filter(Boolean).join(' ')}
+      data-slot="aspect-ratio"
+      class={[arScope, extraClass, className].filter(Boolean).join(' ')}
       style={{ aspectRatio: String(ratio) }}
     >
       {children}

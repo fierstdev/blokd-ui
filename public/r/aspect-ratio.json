@@ -11,8 +11,8 @@
     {
       "path": "src/ui/component/aspect-ratio.tsx",
       "target": "src/ui/component/aspect-ratio.tsx",
-      "sha256": "49a1e77ee7360ba5fa95a95d0f1195168740969f6535e584385066e9856ec199",
-      "content": "import '../theme.css';\nimport { scope, type View } from '@fierst/blokd';\n\nconst arScope = scope`\n  :scope {\n    position: relative;\n    width: 100%;\n    overflow: hidden;\n    border-radius: var(--blokd-radius-md);\n    background: var(--blokd-surface-muted);\n  }\n  :scope > img,\n  :scope > video,\n  :scope > iframe {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    display: block;\n    border: none;\n  }\n`;\n\nexport function AspectRatio({\n  ratio = 16 / 9,\n  class: extraClass,\n  children,\n}: {\n  ratio?: number | string;\n  class?: string;\n  children?: View;\n}) {\n  return (\n    <div\n      class={[arScope, extraClass].filter(Boolean).join(' ')}\n      style={{ aspectRatio: String(ratio) }}\n    >\n      {children}\n    </div>\n  );\n}\n"
+      "sha256": "bd73796ced4ebbbc9732108fd8295ebd37f16a0570348ad4c5f745ca073c8c09",
+      "content": "import '../theme.css';\nimport { scope, type View } from '@fierst/blokd';\n\nconst arScope = scope`\n  :scope {\n    position: relative;\n    width: 100%;\n    overflow: hidden;\n    border-radius: var(--blokd-radius-md);\n    background: var(--blokd-surface-muted);\n  }\n  :scope > img,\n  :scope > video,\n  :scope > iframe {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    display: block;\n    border: none;\n  }\n`;\n\nexport function AspectRatio({\n  ratio = 16 / 9,\n  class: extraClass,\n  className,\n  children,\n}: {\n  ratio?: number | string;\n  class?: string;\n  className?: string;\n  children?: View;\n}) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      class={[arScope, extraClass, className].filter(Boolean).join(' ')}\n      style={{ aspectRatio: String(ratio) }}\n    >\n      {children}\n    </div>\n  );\n}\n"
     }
   ]
 }

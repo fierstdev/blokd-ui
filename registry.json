@@ -55,7 +55,7 @@
       "type": "ui:component",
       "title": "Button & ButtonGroup",
       "description": "Proven primary/secondary/outline/ghost/destructive/link buttons with subtle press feedback, Lucide loading spinner, and connected ButtonGroup.",
-      "registryDependencies": ["theme", "icon"],
+      "registryDependencies": ["theme", "icon", "slot-primitive"],
       "files": [
         {
           "path": "src/ui/component/button.tsx",
@@ -139,7 +139,12 @@
       "type": "ui:component",
       "title": "Tabs",
       "description": "Accessible Tabs supporting both segmented pill and underline styles with ArrowLeft/ArrowRight/Home/End keyboard focus management.",
-      "registryDependencies": ["theme"],
+      "registryDependencies": [
+        "theme",
+        "context-primitive",
+        "controllable-primitive",
+        "roving-focus-primitive"
+      ],
       "files": [
         {
           "path": "src/ui/component/tabs.tsx",
@@ -153,7 +158,14 @@
       "type": "ui:component",
       "title": "Dialog & yield* confirmDialog()",
       "description": "Opaque elevated native <dialog> with Safari-safe scrollable body, backdrop light-dismiss, and Blokd's yield* confirmDialog() flow.",
-      "registryDependencies": ["theme", "button", "icon"],
+      "registryDependencies": [
+        "theme",
+        "button",
+        "icon",
+        "context-primitive",
+        "controllable-primitive",
+        "slot-primitive"
+      ],
       "files": [
         {
           "path": "src/ui/component/dialog.tsx",
@@ -504,7 +516,7 @@
       "title": "InputOTP",
       "description": "Verification code input with auto-advance, Backspace rewind, paste support, and one-time-code autocomplete.",
       "dependencies": [],
-      "registryDependencies": ["theme"],
+      "registryDependencies": ["theme", "form-control-primitive"],
       "files": [
         {
           "path": "src/ui/component/input-otp.tsx",
@@ -574,7 +586,7 @@
       "title": "Combobox",
       "description": "Autocomplete text input with filterable listbox, keyboard nav, and optional creatable values.",
       "dependencies": ["@lucide/icons"],
-      "registryDependencies": ["theme", "icon"],
+      "registryDependencies": ["theme", "icon", "form-control-primitive"],
       "files": [
         {
           "path": "src/ui/component/combobox.tsx",
@@ -792,7 +804,7 @@
       "title": "Carousel",
       "description": "Zero-dependency CSS Scroll-Snap carousel with touch swiping, dot indicators, and Prev/Next controls.",
       "dependencies": ["@lucide/icons"],
-      "registryDependencies": ["theme", "icon"],
+      "registryDependencies": ["theme", "icon", "a11y-primitive"],
       "files": [
         {
           "path": "src/ui/component/carousel.tsx",
@@ -1922,6 +1934,166 @@
         {
           "path": "src/ui/component/dropdown-menu.tsx",
           "target": "src/ui/component/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "ui:component",
+      "title": "Typography",
+      "description": "Canonical Shadcn typography scale (H1–H4, P, Blockquote, List, InlineCode, Lead, Large, Small, Muted) backed by Prose and Text.",
+      "registryDependencies": ["theme", "prose"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/typography.tsx",
+          "target": "src/ui/component/typography.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "ui:component",
+      "title": "Radio Group",
+      "description": "Accessible single-choice radio group with roving arrow-key navigation and hidden native form input support.",
+      "registryDependencies": [
+        "theme",
+        "context-primitive",
+        "controllable-primitive",
+        "form-control-primitive",
+        "roving-focus-primitive"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/radio-group.tsx",
+          "target": "src/ui/component/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "ui:component",
+      "title": "Toggle Group",
+      "description": "Single- or multi-select toggle group with roving keyboard focus and pressed state.",
+      "registryDependencies": [
+        "theme",
+        "toggle",
+        "context-primitive",
+        "controllable-primitive",
+        "roving-focus-primitive"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/toggle-group.tsx",
+          "target": "src/ui/component/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "ui:component",
+      "title": "Input Group",
+      "description": "Composable input wrapper with leading/trailing addons, inline buttons, text labels, and textarea support.",
+      "registryDependencies": ["theme", "button"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/input-group.tsx",
+          "target": "src/ui/component/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "ui:component",
+      "title": "Date Picker",
+      "description": "Accessible popup Calendar DatePicker with hidden form input, clear action, and DateRangePicker re-export.",
+      "registryDependencies": [
+        "theme",
+        "icon",
+        "calendar",
+        "date-range-picker",
+        "controllable-primitive",
+        "form-control-primitive"
+      ],
+      "dependencies": ["@lucide/icons"],
+      "files": [
+        {
+          "path": "src/ui/component/date-picker.tsx",
+          "target": "src/ui/component/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "ui:component",
+      "title": "Sidebar",
+      "description": "Collapsible application sidebar layout with mobile Sheet drawer, keyboard shortcut (Ctrl/Cmd+B), and state persistence.",
+      "registryDependencies": [
+        "theme",
+        "button",
+        "icon",
+        "sheet",
+        "sidebar-nav",
+        "context-primitive",
+        "controllable-primitive"
+      ],
+      "dependencies": ["@lucide/icons"],
+      "files": [
+        {
+          "path": "src/ui/component/sidebar.tsx",
+          "target": "src/ui/component/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "ui:component",
+      "title": "Sonner",
+      "description": "Shadcn-compatible toast alias over blokd-ui's SSR-safe Toaster, toast() helper, and ToastAction.",
+      "registryDependencies": ["theme", "toast"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/sonner.tsx",
+          "target": "src/ui/component/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "ui:component",
+      "title": "Chart",
+      "description": "Accessible ChartContainer and ChartLegend wrapper with series CSS tokens and screen-reader data table fallback.",
+      "registryDependencies": [
+        "theme",
+        "a11y-primitive",
+        "bar-chart",
+        "donut-chart",
+        "line-chart",
+        "sparkline"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/chart.tsx",
+          "target": "src/ui/component/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "ui:component",
+      "title": "Direction",
+      "description": "DirectionProvider and useDirection hook for RTL and LTR text direction propagation.",
+      "registryDependencies": ["theme", "a11y-primitive"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/ui/component/direction.tsx",
+          "target": "src/ui/component/direction.tsx"
         }
       ]
     }

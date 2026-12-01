@@ -64,13 +64,121 @@ const cardScope = scope`
 
 export type CardVariant = 'default' | 'elevated' | 'muted';
 
+type CardPartProps = {
+  class?: string;
+  className?: string;
+  children?: View;
+  [attribute: string]: unknown;
+};
+
+export function CardHeader({ class: cls, className, children, ...props }: CardPartProps) {
+  return (
+    <div
+      {...props}
+      data-slot="card-header"
+      class={['card-header', cls, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function CardTitle({
+  as = 'div',
+  class: cls,
+  className,
+  children,
+  ...props
+}: CardPartProps & { as?: 'div' | 'h1' | 'h2' | 'h3' | 'h4' }) {
+  const classes = ['card-title', cls, className].filter(Boolean).join(' ');
+  if (as === 'h1')
+    return (
+      <h1 {...props} data-slot="card-title" class={classes}>
+        {children}
+      </h1>
+    );
+  if (as === 'h2')
+    return (
+      <h2 {...props} data-slot="card-title" class={classes}>
+        {children}
+      </h2>
+    );
+  if (as === 'h3')
+    return (
+      <h3 {...props} data-slot="card-title" class={classes}>
+        {children}
+      </h3>
+    );
+  if (as === 'h4')
+    return (
+      <h4 {...props} data-slot="card-title" class={classes}>
+        {children}
+      </h4>
+    );
+  return (
+    <div {...props} data-slot="card-title" class={classes}>
+      {children}
+    </div>
+  );
+}
+
+export function CardDescription({ class: cls, className, children, ...props }: CardPartProps) {
+  return (
+    <p
+      {...props}
+      data-slot="card-description"
+      class={['card-desc', cls, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </p>
+  );
+}
+
+export function CardAction({ class: cls, className, children, ...props }: CardPartProps) {
+  return (
+    <div
+      {...props}
+      data-slot="card-action"
+      class={[cls, className].filter(Boolean).join(' ') || undefined}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function CardContent({ class: cls, className, children, ...props }: CardPartProps) {
+  return (
+    <div
+      {...props}
+      data-slot="card-content"
+      class={['card-content', cls, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function CardFooter({ class: cls, className, children, ...props }: CardPartProps) {
+  return (
+    <div
+      {...props}
+      data-slot="card-footer"
+      class={['card-footer', cls, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function Card({
   variant = 'default',
   title,
   description,
   action,
   footer,
+  headingAs = 'div',
   class: extraClass,
+  className,
   children,
   ...rest
 }: {
@@ -79,41 +187,30 @@ export function Card({
   description?: string;
   action?: View;
   footer?: View;
+  headingAs?: 'div' | 'h1' | 'h2' | 'h3' | 'h4';
   class?: string;
+  className?: string;
   children?: View;
   [key: string]: any;
 }) {
+  const hasShorthand = Boolean(title || description || action || footer);
   return (
     <div
       data-slot="card"
       {...rest}
-      class={[cardScope, `v-${variant}`, extraClass].filter(Boolean).join(' ')}
+      class={[cardScope, `v-${variant}`, extraClass, className].filter(Boolean).join(' ')}
     >
       {title || description || action ? (
-        <div data-slot="card-header" class="card-header">
+        <CardHeader>
           <div>
-            {title ? (
-              <div data-slot="card-title" class="card-title">
-                {title}
-              </div>
-            ) : null}
-            {description ? (
-              <p data-slot="card-description" class="card-desc">
-                {description}
-              </p>
-            ) : null}
+            {title ? <CardTitle as={headingAs}>{title}</CardTitle> : null}
+            {description ? <CardDescription>{description}</CardDescription> : null}
           </div>
-          {action ?? null}
-        </div>
+          {action ? <CardAction>{action}</CardAction> : null}
+        </CardHeader>
       ) : null}
-      <div data-slot="card-content" class="card-content">
-        {children}
-      </div>
-      {footer ? (
-        <div data-slot="card-footer" class="card-footer">
-          {footer}
-        </div>
-      ) : null}
+      {hasShorthand || !children ? <CardContent>{children}</CardContent> : children}
+      {footer ? <CardFooter>{footer}</CardFooter> : null}
     </div>
   );
 }

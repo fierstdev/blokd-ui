@@ -1,6 +1,7 @@
 import '../theme.css';
-import { Check, Plus } from '@lucide/icons';
+import { Check, Plus, X } from '@lucide/icons';
 import { scope, type Ctx } from '@fierst/blokd';
+import { HiddenFormInput } from '../primitive/form-control';
 import { Icon } from './icon';
 
 const cbScope = scope`
@@ -70,16 +71,23 @@ export function* Combobox(
     options: readonly string[];
     value?: string;
     defaultValue?: string;
+    name?: string;
+    required?: boolean;
+    disabled?: boolean;
+    clearable?: boolean;
     placeholder?: string;
     creatable?: boolean;
     onChange?: (value: string) => void;
+    onValueChange?: (value: string) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   const uid = `blokd-cb-${++cbSeq}`;
-  let internal = props.defaultValue ?? '';
-  let query = props.value ?? props.defaultValue ?? '';
+  const initialDefault = props.defaultValue ?? '';
+  let internal = initialDefault;
+  let query = props.value ?? initialDefault;
   let lastValue = props.value;
   let open = false;
   let hiIdx = 0;
@@ -102,13 +110,17 @@ export function* Combobox(
     if (hiIdx >= total) hiIdx = Math.max(0, total - 1);
 
     const pick = (val: string) => {
+      if (props.disabled) return;
       if (!isControlled) internal = val;
       query = val;
       open = false;
       props.onChange?.(val);
+      props.onValueChange?.(val);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (props.disabled) return;
+      if (e.isComposing) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         open = true;
@@ -126,29 +138,70 @@ export function* Combobox(
     };
 
     yield (
-      <div class={[cbScope, props.class].filter(Boolean).join(' ')}>
+      <div
+        data-slot="combobox"
+        class={[cbScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
+        <HiddenFormInput
+          name={props.name}
+          value={current}
+          disabled={props.disabled}
+          required={props.required}
+          onReset={() => {
+            if (!isControlled) {
+              internal = initialDefault;
+              query = initialDefault;
+              ctx.refresh();
+            }
+          }}
+        />
         {props.label ? (
           <label class="cb-label" for={uid}>
             {props.label}
           </label>
         ) : null}
-        <input
-          id={uid}
-          type="text"
-          role="combobox"
-          aria-expanded={open && total > 0}
-          aria-label={props.label ?? props.placeholder ?? 'Choose an option'}
-          aria-autocomplete="list"
-          aria-activedescendant={open && total > 0 ? `${uid}-option-${hiIdx}` : undefined}
-          aria-controls={open && total > 0 ? `${uid}-list` : undefined}
-          autocomplete="off"
-          class="cb-input"
-          placeholder={props.placeholder ?? 'Search or type…'}
-          bind:value={query}
-          onFocus={() => (open = true)}
-          onBlur={() => (open = false)}
-          onKeyDown={onKeyDown}
-        />
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+          <input
+            id={uid}
+            type="text"
+            role="combobox"
+            disabled={props.disabled}
+            aria-expanded={open && total > 0}
+            aria-label={props.label ?? props.placeholder ?? 'Choose an option'}
+            aria-autocomplete="list"
+            aria-activedescendant={open && total > 0 ? `${uid}-option-${hiIdx}` : undefined}
+            aria-controls={open && total > 0 ? `${uid}-list` : undefined}
+            autocomplete="off"
+            class="cb-input"
+            placeholder={props.placeholder ?? 'Search or type…'}
+            bind:value={query}
+            onFocus={() => {
+              if (!props.disabled) open = true;
+            }}
+            onBlur={() => (open = false)}
+            onKeyDown={onKeyDown}
+          />
+          {props.clearable && query && !props.disabled ? (
+            <button
+              type="button"
+              aria-label="Clear selection"
+              onClick={() => pick('')}
+              style={{
+                position: 'absolute',
+                right: '0.5rem',
+                border: '0',
+                background: 'transparent',
+                color: 'var(--blokd-on-surface-muted)',
+                cursor: 'pointer',
+                display: 'inline-grid',
+                placeItems: 'center',
+                padding: '0.2rem',
+              }}
+            >
+              <Icon icon={X} size={14} />
+            </button>
+          ) : null}
+        </div>
         {open && total > 0 ? (
           <div
             id={`${uid}-list`}

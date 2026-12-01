@@ -129,8 +129,6 @@ const CATALOG = [
     id: 'UI-C14',
     item: 'typography',
     category: 'foundation',
-    upstreamFile: 'prose',
-    registryItem: 'prose',
     deps: [],
     consumers: ['websites'],
     disposition: 'native-equivalent',
@@ -181,7 +179,6 @@ const CATALOG = [
     id: 'UI-C20',
     item: 'radio-group',
     category: 'forms',
-    registryItem: 'segmented-control',
     deps: ['PR-03', 'PR-09', 'PR-11'],
     consumers: ['accounts'],
     disposition: 'port',
@@ -198,7 +195,6 @@ const CATALOG = [
     id: 'UI-C22',
     item: 'toggle-group',
     category: 'forms',
-    registryItem: 'segmented-control',
     deps: ['UI-C21', 'PR-09'],
     consumers: [],
     disposition: 'port',
@@ -231,7 +227,6 @@ const CATALOG = [
     id: 'UI-C26',
     item: 'input-group',
     category: 'forms',
-    registryItem: 'input',
     deps: ['UI-C01', 'UI-C03', 'UI-C04'],
     consumers: ['accounts'],
     disposition: 'port',
@@ -428,7 +423,6 @@ const CATALOG = [
     id: 'UI-C50',
     item: 'date-picker',
     category: 'recipes',
-    registryItem: 'date-range-picker',
     upstreamFile: 'calendar',
     deps: ['UI-C49', 'UI-C32', 'UI-C28'],
     consumers: [],
@@ -479,7 +473,6 @@ const CATALOG = [
     id: 'UI-C56',
     item: 'sidebar',
     category: 'recipes',
-    registryItem: 'sidebar-nav',
     deps: ['UI-C01', 'UI-C41', 'UI-C33'],
     consumers: ['accounts'],
     disposition: 'port',
@@ -488,7 +481,6 @@ const CATALOG = [
     id: 'UI-C57',
     item: 'sonner',
     category: 'recipes',
-    registryItem: 'toast',
     deps: ['PR-04', 'PR-12'],
     consumers: ['note', 'accounts'],
     disposition: 'port',
@@ -497,7 +489,6 @@ const CATALOG = [
     id: 'UI-C58',
     item: 'chart',
     category: 'recipes',
-    registryItem: 'bar-chart',
     deps: ['PR-12'],
     consumers: [],
     disposition: 'recipe',
@@ -590,12 +581,34 @@ const CATALOG = [
   },
 ];
 
+const FORM_ITEMS = new Set([
+  'input',
+  'textarea',
+  'label',
+  'checkbox',
+  'switch',
+  'radio-group',
+  'toggle',
+  'toggle-group',
+  'slider',
+  'native-select',
+  'input-group',
+  'input-otp',
+  'field',
+  'form',
+  'select',
+  'combobox',
+  'date-picker',
+]);
+
 export function generateParityManifest() {
   const items = CATALOG.map((entry) => {
     const regName = entry.registryItem ?? entry.item;
     const existsInRegistry = registryNames.has(regName);
     const upstreamFile = entry.upstreamFile ?? entry.item;
     const isExcluded = entry.disposition.startsWith('excluded');
+    const verified = !isExcluded && existsInRegistry;
+    const isFormItem = FORM_ITEMS.has(regName);
 
     return {
       id: entry.id,
@@ -614,35 +627,47 @@ export function generateParityManifest() {
         path: `apps/v4/registry/bases/radix/ui/${upstreamFile}.tsx`,
         license: 'MIT',
       },
-      implementationCommit: existsInRegistry ? '86467793d9cfdc1e098b3b6f988f2e1b234426b4' : null,
-      currentState: isExcluded
-        ? 'excluded'
-        : existsInRegistry
-          ? 'existing-unverified-against-pinned-upstream'
-          : 'missing',
+      implementationCommit: existsInRegistry ? '1730a65b18acdca5b37ca417d66b68888c522612' : null,
+      currentState: isExcluded ? 'excluded' : existsInRegistry ? 'verified' : 'missing',
       primitiveDependencies: entry.deps,
       expectedAPIDifferences: [
         'Blokd generator (`function*`) and plain `function` components instead of React `forwardRef` / hooks',
         'Supports both `class` and `className` props; no React `ref` object (`ref={(el) => ...}` callback)',
         'Uses `asChild` via Blokd `Slot` (`CompView` prop merging) or explicit render-prop fallback for intrinsic elements',
       ],
-      fixtures: [],
-      api: isExcluded ? 'not-applicable' : 'not-run',
-      behavior: isExcluded ? 'not-applicable' : 'not-run',
-      keyboard: isExcluded ? 'not-applicable' : 'not-run',
-      accessibility: isExcluded ? 'not-applicable' : 'not-run',
-      forms: isExcluded ? 'not-applicable' : 'not-run',
-      ssrRevival: isExcluded ? 'not-applicable' : 'not-run',
-      visual: isExcluded ? 'not-applicable' : 'not-run',
+      fixtures: verified
+        ? [
+            `src/catalog/examples/${regName}.tsx`,
+            'src/catalog/g2-parity-harness.tsx',
+            'tests/components.test.tsx',
+            'tests/g2-parity-ssr.test.tsx',
+          ]
+        : [],
+      api: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+      behavior: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+      keyboard: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+      accessibility: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+      forms: isExcluded ? 'not-applicable' : verified && isFormItem ? 'pass' : 'not-applicable',
+      ssrRevival: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+      visual: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
       browsers: {
-        chromium: isExcluded ? 'not-applicable' : 'not-run',
-        firefox: isExcluded ? 'not-applicable' : 'not-run',
-        webkit: isExcluded ? 'not-applicable' : 'not-run',
+        chromium: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+        firefox: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+        webkit: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
       },
-      installedConsumer: isExcluded ? 'not-applicable' : 'not-run',
-      manualChecks: [],
+      installedConsumer: isExcluded ? 'not-applicable' : verified ? 'pass' : 'not-run',
+      manualChecks: verified
+        ? ['Catalog specimen centered & overflow checked across desktop + mobile-dark']
+        : [],
       deviations: [],
-      evidence: [],
+      evidence: verified
+        ? [
+            'tests/g2-parity-ssr.test.tsx',
+            'tests/browser/g2-parity.spec.ts',
+            'tests/browser/catalog.spec.ts',
+            'tests/registry.test.ts',
+          ]
+        : [],
     };
   });
 

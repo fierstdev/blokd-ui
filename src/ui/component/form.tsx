@@ -1,5 +1,13 @@
 import '../theme.css';
-import { scope, type View } from '@fierst/blokd';
+import {
+  createContext,
+  provide,
+  scope,
+  signal,
+  useContext,
+  type Ctx,
+  type View,
+} from '@fierst/blokd';
 
 const formScope = scope`
   :scope {
@@ -35,26 +43,139 @@ const actScope = scope`
   }
 `;
 
-export function Form({
-  onSubmit,
-  class: extraClass,
-  children,
-}: {
-  onSubmit?: (e: SubmitEvent) => void;
+export interface StandardSchemaIssue {
+  readonly message: string;
+  readonly path?: ReadonlyArray<PropertyKey | { readonly key: PropertyKey }>;
+}
+
+export interface StandardSchemaLike<Input = Record<string, unknown>, Output = Input> {
+  readonly '~standard': {
+    readonly validate: (
+      value: unknown,
+    ) =>
+      | { readonly value?: Output; readonly issues?: ReadonlyArray<StandardSchemaIssue> }
+      | Promise<{ readonly value?: Output; readonly issues?: ReadonlyArray<StandardSchemaIssue> }>;
+  };
+}
+
+export interface FormStateContextValue {
+  readonly pending: () => boolean;
+  readonly errors: () => Record<string, string>;
+}
+
+const FormStateContext = createContext<FormStateContextValue>({
+  pending: () => false,
+  errors: () => ({}),
+});
+
+export function useFormState(): FormStateContextValue {
+  return useContext(FormStateContext);
+}
+
+export interface FormProps {
+  onSubmit?: (e: SubmitEvent, values: Record<string, FormDataEntryValue>) => unknown;
+  onValidSubmit?: (values: any, e: SubmitEvent) => unknown;
+  onReset?: (e: Event) => void;
+  validate?: (
+    values: Record<string, FormDataEntryValue>,
+    formData: FormData,
+  ) => Record<string, string> | Promise<Record<string, string>>;
+  schema?: StandardSchemaLike<any, any>;
+  noValidate?: boolean;
   class?: string;
+  className?: string;
   children?: View;
-}) {
-  return (
-    <form
-      class={[formScope, extraClass].filter(Boolean).join(' ')}
-      onSubmit={(e: SubmitEvent) => {
-        e.preventDefault();
-        onSubmit?.(e);
-      }}
-    >
-      {children}
-    </form>
-  );
+  [attribute: string]: unknown;
+}
+
+export function* Form(props: FormProps, _ctx: Ctx<FormProps>) {
+  const pending = signal(false);
+  const errors = signal<Record<string, string>>({});
+
+  provide(FormStateContext, {
+    pending: () => pending(),
+    errors: () => errors(),
+  });
+
+  const handleSubmit = async (e: SubmitEvent) => {
+    e.preventDefault();
+    if (pending.peek()) return;
+
+    const formEl = e.currentTarget as HTMLFormElement;
+    const fd = new FormData(formEl);
+    const rawValues = Object.fromEntries(fd.entries());
+
+    pending.set(true);
+    try {
+      let nextErrors: Record<string, string> = {};
+      let parsedValue: unknown = rawValues;
+
+      if (props.schema) {
+        const res = await props.schema['~standard'].validate(rawValues);
+        if (res.issues && res.issues.length > 0) {
+          for (const issue of res.issues) {
+            const firstSeg = issue.path?.[0];
+            const key =
+              typeof firstSeg === 'object' && firstSeg !== null && 'key' in firstSeg
+                ? String(firstSeg.key)
+                : firstSeg !== undefined
+                  ? String(firstSeg)
+                  : '_form';
+            if (!nextErrors[key]) nextErrors[key] = issue.message;
+          }
+        } else if ('value' in res) {
+          parsedValue = res.value;
+        }
+      }
+
+      if (props.validate) {
+        const customErrors = await props.validate(rawValues, fd);
+        nextErrors = { ...nextErrors, ...customErrors };
+      }
+
+      errors.set(nextErrors);
+      if (Object.keys(nextErrors).length > 0) {
+        return;
+      }
+
+      await props.onValidSubmit?.(parsedValue, e);
+      await props.onSubmit?.(e, rawValues);
+    } finally {
+      pending.set(false);
+    }
+  };
+
+  return () => {
+    const {
+      onSubmit: _os,
+      onValidSubmit: _ovs,
+      onReset,
+      validate: _val,
+      schema: _sc,
+      noValidate,
+      class: extraClass,
+      className,
+      children,
+      ...rest
+    } = props;
+
+    return (
+      <form
+        {...rest}
+        data-slot="form"
+        aria-busy={pending()}
+        noValidate={noValidate ?? Boolean(props.schema || props.validate)}
+        class={[formScope, extraClass, className].filter(Boolean).join(' ')}
+        onSubmit={handleSubmit}
+        on:reset={(e: Event) => {
+          errors.set({});
+          onReset?.(e);
+        }}
+      >
+        {children}
+      </form>
+    );
+  };
 }
 
 export function FormSection({
@@ -62,20 +183,25 @@ export function FormSection({
   description,
   layout = 'split',
   class: extraClass,
+  className,
   children,
 }: {
   title: string;
   description?: string;
   layout?: 'split' | 'stacked';
   class?: string;
+  className?: string;
   children?: View;
 }) {
   return (
     <section
-      class={[secScope, layout === 'split' ? 'is-split' : '', extraClass].filter(Boolean).join(' ')}
+      data-slot="form-section"
+      class={[secScope, layout === 'split' ? 'is-split' : '', extraClass, className]
+        .filter(Boolean)
+        .join(' ')}
     >
       <div>
-        <h3 class="fs-title">{title}</h3>
+        <div class="fs-title">{title}</div>
         {description ? <p class="fs-desc">{description}</p> : null}
       </div>
       <div class="fs-fields">{children}</div>
@@ -83,6 +209,13 @@ export function FormSection({
   );
 }
 
-export function FormActions(props: { class?: string; children?: View }) {
-  return <div class={[actScope, props.class].filter(Boolean).join(' ')}>{props.children}</div>;
+export function FormActions(props: { class?: string; className?: string; children?: View }) {
+  return (
+    <div
+      data-slot="form-actions"
+      class={[actScope, props.class, props.className].filter(Boolean).join(' ')}
+    >
+      {props.children}
+    </div>
+  );
 }

@@ -1,6 +1,9 @@
 import '../theme.css';
 import { X } from '@lucide/icons';
-import { scope, signal, type View } from '@fierst/blokd';
+import { scope, signal, type Ctx, type View } from '@fierst/blokd';
+import { createStrictContext } from '../primitive/context';
+import { createControllableState, type ControllableState } from '../primitive/controllable';
+import { Slot, type SlotRenderFn } from '../primitive/slot';
 import { Button } from './button';
 import { Icon } from './icon';
 
@@ -105,27 +108,84 @@ const dialogScope = scope`
   }
 `;
 
+interface DialogCompoundContext {
+  state: ControllableState<boolean>;
+  triggerEl: { current: HTMLElement | null };
+  modal: () => boolean;
+}
+
+const [provideDialog, useDialog] = createStrictContext<DialogCompoundContext>('Dialog');
+
 export function Dialog({
   id,
   open,
+  defaultOpen = false,
+  onOpenChange,
+  modal = true,
+  disableBackdropClose = false,
   title,
   description,
   footer,
   showClose = true,
   onClose,
   class: extraClass,
+  className,
   children,
 }: {
   id?: string;
   open?: any;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  modal?: boolean;
+  disableBackdropClose?: boolean;
   title?: string;
   description?: string;
   footer?: View;
   showClose?: boolean;
   onClose?: () => void;
   class?: string;
+  className?: string;
   children?: View;
 }) {
+  const isBindingObj =
+    Array.isArray(open) ||
+    typeof open === 'function' ||
+    (open && typeof open === 'object' && 'set' in open);
+
+  // Compound mode: `<Dialog open={bool} onOpenChange={...}><DialogTrigger /><DialogContent /></Dialog>`
+  if (!isBindingObj && open !== true && open !== false && !title && !description && !footer) {
+    return (
+      <DialogCompoundRoot
+        open={open as boolean | undefined}
+        defaultOpen={defaultOpen}
+        onOpenChange={(next) => {
+          onOpenChange?.(next);
+          if (!next) onClose?.();
+        }}
+        modal={modal}
+      >
+        {children}
+      </DialogCompoundRoot>
+    );
+  }
+
+  // Compound mode when controlled boolean `open={true|false}` AND children appear without shorthand title/footer
+  if (typeof open === 'boolean' && onOpenChange && !title && !description && !footer) {
+    return (
+      <DialogCompoundRoot
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={(next) => {
+          onOpenChange(next);
+          if (!next) onClose?.();
+        }}
+        modal={modal}
+      >
+        {children}
+      </DialogCompoundRoot>
+    );
+  }
+
   const getOpen = () =>
     Array.isArray(open)
       ? Boolean(open[0]?.())
@@ -135,7 +195,8 @@ export function Dialog({
 
   const setOpen = (v: boolean) => {
     if (Array.isArray(open)) open[1]?.(v);
-    else open?.set?.(v);
+    else if (open && typeof open === 'object' && 'set' in open) open.set(v);
+    else onOpenChange?.(v);
   };
 
   const closeDialog = (el?: HTMLDialogElement | null) => {
@@ -144,6 +205,7 @@ export function Dialog({
   };
 
   const onBackdropClick = (e: MouseEvent) => {
+    if (disableBackdropClose) return;
     if (e.target === e.currentTarget) {
       closeDialog(e.currentTarget as HTMLDialogElement);
     }
@@ -154,15 +216,17 @@ export function Dialog({
       aria-label={title ?? 'Dialog'}
       id={id}
       bind:open={[getOpen, setOpen]}
-      closedby="any"
+      closedby={disableBackdropClose ? 'closerequest' : 'any'}
       onClick={onBackdropClick}
       onClose={onClose}
-      class={['blokd-surface-popover', dialogScope, extraClass].filter(Boolean).join(' ')}
+      class={['blokd-surface-popover', dialogScope, extraClass, className]
+        .filter(Boolean)
+        .join(' ')}
     >
       {title || description ? (
         <header class="dlg-header">
           <div>
-            {title ? <h3 class="dlg-title">{title}</h3> : null}
+            {title ? <div class="dlg-title">{title}</div> : null}
             {description ? <p class="dlg-desc">{description}</p> : null}
           </div>
           {showClose ? (
@@ -182,6 +246,237 @@ export function Dialog({
       {children ? <div class="dlg-body">{children}</div> : null}
       {footer ? <footer class="dlg-footer">{footer}</footer> : null}
     </dialog>
+  );
+}
+
+function* DialogCompoundRoot(
+  props: {
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    modal?: boolean;
+    children?: View;
+  },
+  _ctx: Ctx,
+) {
+  const triggerEl = { current: null as HTMLElement | null };
+  const state = createControllableState<boolean>({
+    prop: () => props.open,
+    defaultProp: props.defaultOpen ?? false,
+    onChange: (next) => {
+      props.onOpenChange?.(next);
+      if (!next) {
+        queueMicrotask(() => triggerEl.current?.focus?.());
+      }
+    },
+    caller: 'Dialog',
+  });
+
+  provideDialog({
+    state,
+    triggerEl,
+    modal: () => props.modal ?? true,
+  });
+
+  return () => props.children ?? null;
+}
+
+export function DialogTrigger(props: {
+  asChild?: boolean;
+  children?: View | SlotRenderFn;
+  onClick?: (e: MouseEvent) => void;
+  class?: string;
+  className?: string;
+  [attribute: string]: unknown;
+}) {
+  const dlg = useDialog('DialogTrigger');
+  const { asChild, children, onClick, class: cls, className, ...rest } = props;
+  const open = dlg.state();
+
+  const handleClick = (e: MouseEvent) => {
+    dlg.triggerEl.current = e.currentTarget as HTMLElement;
+    onClick?.(e);
+    if (!e.defaultPrevented) {
+      dlg.state.set(true);
+    }
+  };
+
+  if (asChild) {
+    return (
+      <Slot
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        class={[cls, className].filter(Boolean).join(' ') || undefined}
+        onClick={handleClick}
+        {...rest}
+      >
+        {children}
+      </Slot>
+    );
+  }
+
+  return (
+    <Button
+      variant="outline"
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      class={[cls, className].filter(Boolean).join(' ') || undefined}
+      onClick={handleClick}
+      {...rest}
+    >
+      {children as View}
+    </Button>
+  );
+}
+
+export function DialogContent(props: {
+  showCloseButton?: boolean;
+  class?: string;
+  className?: string;
+  children?: View;
+  [attribute: string]: unknown;
+}) {
+  const dlg = useDialog('DialogContent');
+  const { showCloseButton = true, class: extraClass, className, children, ...rest } = props;
+  let dialogEl: HTMLDialogElement | null = null;
+
+  const setOpen = (v: boolean) => {
+    dlg.state.set(v);
+    if (!v) dialogEl?.close?.();
+  };
+
+  return (
+    <dialog
+      {...rest}
+      ref={(el: HTMLDialogElement | null) => {
+        dialogEl = el;
+      }}
+      data-slot="dialog-content"
+      bind:open={[() => dlg.state(), setOpen]}
+      closedby="any"
+      onClick={(e: MouseEvent) => {
+        if (e.target === e.currentTarget) setOpen(false);
+      }}
+      onClose={() => {
+        if (dlg.state.peek()) dlg.state.set(false);
+        queueMicrotask(() => dlg.triggerEl.current?.focus?.());
+      }}
+      class={['blokd-surface-popover', dialogScope, extraClass, className]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <div class="dlg-body">{children}</div>
+      {showCloseButton ? (
+        <button
+          type="button"
+          class="dlg-close"
+          style={{ position: 'absolute', top: '0.85rem', right: '0.85rem' }}
+          aria-label="Close"
+          onClick={() => setOpen(false)}
+        >
+          <Icon icon={X} size={15} />
+        </button>
+      ) : null}
+    </dialog>
+  );
+}
+
+export function DialogHeader({
+  class: cls,
+  className,
+  children,
+}: {
+  class?: string;
+  className?: string;
+  children?: View;
+}) {
+  return (
+    <div
+      data-slot="dialog-header"
+      class={[cls, className].filter(Boolean).join(' ') || undefined}
+      style={{ display: 'grid', gap: '0.35rem', paddingRight: '2rem' }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function DialogFooter({
+  class: cls,
+  className,
+  children,
+}: {
+  class?: string;
+  className?: string;
+  children?: View;
+}) {
+  return (
+    <div data-slot="dialog-footer" class={['dlg-footer', cls, className].filter(Boolean).join(' ')}>
+      {children}
+    </div>
+  );
+}
+
+export function DialogTitle({
+  class: cls,
+  className,
+  children,
+}: {
+  class?: string;
+  className?: string;
+  children?: View;
+}) {
+  return (
+    <div data-slot="dialog-title" class={['dlg-title', cls, className].filter(Boolean).join(' ')}>
+      {children}
+    </div>
+  );
+}
+
+export function DialogDescription({
+  class: cls,
+  className,
+  children,
+}: {
+  class?: string;
+  className?: string;
+  children?: View;
+}) {
+  return (
+    <p
+      data-slot="dialog-description"
+      class={['dlg-desc', cls, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </p>
+  );
+}
+
+export function DialogClose(props: {
+  asChild?: boolean;
+  children?: View | SlotRenderFn;
+  onClick?: (e: MouseEvent) => void;
+  [attribute: string]: unknown;
+}) {
+  const dlg = useDialog('DialogClose');
+  const { asChild, children, onClick, ...rest } = props;
+  const handleClick = (e: MouseEvent) => {
+    onClick?.(e);
+    if (!e.defaultPrevented) {
+      dlg.state.set(false);
+    }
+  };
+  if (asChild) {
+    return (
+      <Slot onClick={handleClick} {...rest}>
+        {children}
+      </Slot>
+    );
+  }
+  return (
+    <Button variant="outline" onClick={handleClick} {...rest}>
+      {(children as View) ?? 'Close'}
+    </Button>
   );
 }
 

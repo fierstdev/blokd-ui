@@ -1,5 +1,30 @@
 import '../theme.css';
-import { scope, type Ctx, type View } from '@fierst/blokd';
+import { createContext, provide, scope, useContext, type Ctx, type View } from '@fierst/blokd';
+
+interface TooltipProviderState {
+  delayDuration: number;
+  skipDelayDuration: number;
+  lastClosedAt: number;
+}
+
+const TooltipProviderContext = createContext<TooltipProviderState | null>(null);
+
+export function TooltipProvider({
+  delayDuration = 160,
+  skipDelayDuration = 300,
+  children,
+}: {
+  delayDuration?: number;
+  skipDelayDuration?: number;
+  children?: View;
+}) {
+  provide(TooltipProviderContext, {
+    delayDuration,
+    skipDelayDuration,
+    lastClosedAt: 0,
+  });
+  return children ?? null;
+}
 
 const tipScope = scope`
   :scope {
@@ -50,11 +75,13 @@ export function* Tooltip(
     align?: 'center' | 'start' | 'end';
     delay?: number;
     class?: string;
+    className?: string;
     children?: View;
   },
   ctx: Ctx,
 ) {
   const tipId = `blokd-tip-${++tipSeq}`;
+  const provider = useContext(TooltipProviderContext);
   let open = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -68,7 +95,11 @@ export function* Tooltip(
   const show = (e?: Event) => {
     if ((e as PointerEvent)?.pointerType === 'touch') return;
     clearTimer();
-    const wait = props.delay ?? 160;
+    const withinSkipWindow =
+      provider !== null &&
+      provider.lastClosedAt > 0 &&
+      Date.now() - provider.lastClosedAt <= provider.skipDelayDuration;
+    const wait = withinSkipWindow ? 0 : (props.delay ?? provider?.delayDuration ?? 160);
     if (wait <= 0) {
       open = true;
       ctx.refresh();
@@ -84,6 +115,7 @@ export function* Tooltip(
     clearTimer();
     if (open) {
       open = false;
+      if (provider) provider.lastClosedAt = Date.now();
       ctx.refresh();
     }
   };
@@ -94,7 +126,8 @@ export function* Tooltip(
         props.align === 'start' ? 'align-start' : props.align === 'end' ? 'align-end' : '';
       yield (
         <span
-          class={[tipScope, props.class].filter(Boolean).join(' ')}
+          data-slot="tooltip"
+          class={[tipScope, props.class, props.className].filter(Boolean).join(' ')}
           aria-describedby={open ? tipId : undefined}
           on:pointerenter={show}
           on:pointerleave={hide}

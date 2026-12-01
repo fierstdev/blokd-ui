@@ -32,19 +32,34 @@ const SIZES = { xs: 13, sm: 16, md: 20, lg: 28 };
 export function Spinner({
   size = 'sm',
   label,
+  decorative = false,
   class: extraClass,
+  className,
 }: {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   label?: string;
+  decorative?: boolean;
   class?: string;
+  className?: string;
 }) {
+  if (decorative) {
+    return (
+      <span
+        data-slot="spinner"
+        aria-hidden="true"
+        class={[spinScope, extraClass, className].filter(Boolean).join(' ')}
+      >
+        <Icon icon={LoaderCircle} size={SIZES[size]} strokeWidth={2} spin />
+      </span>
+    );
+  }
   return (
     <span
       data-slot="spinner"
       aria-label={label ?? 'Loading'}
       role="status"
       aria-live="polite"
-      class={[spinScope, extraClass].filter(Boolean).join(' ')}
+      class={[spinScope, extraClass, className].filter(Boolean).join(' ')}
     >
       <Icon icon={LoaderCircle} size={SIZES[size]} strokeWidth={2} spin />
       {label ? <span>{label}</span> : null}

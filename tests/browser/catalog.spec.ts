@@ -228,7 +228,7 @@ test('Icon shows one standalone Lucide glyph', async ({ page }) => {
 test('each catalog example fills its centered specimen with source closed and open', async ({
   page,
 }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await page.goto('/');
   const urls = await page
     .locator('aside nav a')
@@ -552,10 +552,10 @@ test('Alert renders the two documented callout compositions', async ({ page }) =
   await expect(alerts.locator('[data-slot="alert-description"]')).toHaveCount(2);
 });
 
-test('Primitives and new G1 Component catalog entries render live examples with zero axe violations', async ({
+test('Primitives and G1/G2 Component catalog entries render live examples with zero axe violations', async ({
   page,
 }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   await page.goto('/');
 
   const primitiveNav = page.getByRole('navigation', { name: 'Primitives', exact: true });
@@ -582,6 +582,22 @@ test('Primitives and new G1 Component catalog entries render live examples with 
     ['Components', 'Switch'],
     ['Components', 'Card'],
     ['Components', 'Toast'],
+    ['Components', 'Typography'],
+    ['Components', 'Radio Group'],
+    ['Components', 'Toggle Group'],
+    ['Components', 'Input Group'],
+    ['Components', 'Input OTP'],
+    ['Components', 'Form'],
+    ['Components', 'Calendar'],
+    ['Components', 'Date Picker'],
+    ['Components', 'Data Table'],
+    ['Components', 'Menubar'],
+    ['Components', 'Resizable'],
+    ['Components', 'Carousel'],
+    ['Components', 'Sidebar'],
+    ['Components', 'Sonner'],
+    ['Components', 'Chart'],
+    ['Components', 'Direction'],
   ] as const) {
     const link = page
       .getByRole('navigation', { name: group, exact: true })

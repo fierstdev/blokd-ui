@@ -1,0 +1,19 @@
+{
+  "name": "sonner",
+  "type": "ui:component",
+  "title": "Sonner",
+  "description": "Shadcn-compatible toast alias over blokd-ui's SSR-safe Toaster, toast() helper, and ToastAction.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme",
+    "toast"
+  ],
+  "files": [
+    {
+      "path": "src/ui/component/sonner.tsx",
+      "target": "src/ui/component/sonner.tsx",
+      "sha256": "894a193efc90c294465beaf843fff6124c83ea291843c1144ed9799ae91e1879",
+      "content": "import '../theme.css';\nexport {\n  Toaster,\n  dismissToast,\n  showToast,\n  toast,\n  type ToastAction,\n  type ToastItem,\n  type ToastTone,\n} from './toast';\n"
+    }
+  ]
+}

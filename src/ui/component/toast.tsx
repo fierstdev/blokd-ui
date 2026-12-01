@@ -5,11 +5,18 @@ import { Icon } from './icon';
 
 export type ToastTone = 'neutral' | 'success' | 'warning' | 'danger';
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastItem {
   id: string;
   title: string;
   description?: string;
   tone: ToastTone;
+  duration: number;
+  action?: ToastAction;
 }
 
 const toasts = signal<ToastItem[]>([]);
@@ -24,25 +31,33 @@ export function dismissToast(id: string): void {
   toasts.update((list) => list.filter((item) => item.id !== id));
 }
 
+function scheduleToastDismiss(id: string, duration: number): void {
+  const existing = timers.get(id);
+  if (existing) clearTimeout(existing);
+  if (duration > 0) {
+    timers.set(
+      id,
+      setTimeout(() => dismissToast(id), duration),
+    );
+  }
+}
+
 export function showToast(
   title: string,
-  opts: { description?: string; tone?: ToastTone; duration?: number } = {},
+  opts: { description?: string; tone?: ToastTone; duration?: number; action?: ToastAction } = {},
 ): string {
   const id = `blokd-t-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const duration = opts.duration ?? 3500;
   const item: ToastItem = {
     id,
     title,
     description: opts.description,
     tone: opts.tone ?? 'neutral',
+    duration,
+    action: opts.action,
   };
   toasts.update((list) => [item, ...list].slice(0, 5));
-  const dur = opts.duration ?? 3500;
-  if (dur > 0) {
-    timers.set(
-      id,
-      setTimeout(() => dismissToast(id), dur),
-    );
-  }
+  scheduleToastDismiss(id, duration);
   return id;
 }
 
@@ -113,17 +128,63 @@ const toasterScope = scope`
 `;
 
 export function* Toaster() {
+  const pauseAll = () => {
+    for (const timer of timers.values()) clearTimeout(timer);
+    timers.clear();
+  };
+
+  const resumeAll = () => {
+    for (const item of toasts.peek()) {
+      scheduleToastDismiss(item.id, item.duration);
+    }
+  };
+
   try {
     for (;;) {
-      const list = toasts();
+      // Never read global client queue during SSR so notifications cannot leak across server requests.
+      const list = typeof document === 'undefined' ? [] : toasts();
       yield (
-        <div class={toasterScope} role="region" aria-label="Notifications" aria-live="polite">
+        <div
+          class={toasterScope}
+          role="region"
+          aria-label="Notifications"
+          aria-live="polite"
+          data-slot="toaster"
+          on:pointerenter={pauseAll}
+          on:pointerleave={resumeAll}
+          on:focusin={pauseAll}
+          on:focusout={resumeAll}
+        >
           {list.map((t) => (
             <div key={t.id} class={`blokd-surface-popover toast-item tone-${t.tone}`} role="status">
               <span class="dot" aria-hidden="true" />
               <div class="body">
                 <span class="title">{t.title}</span>
                 {t.description ? <span class="desc">{t.description}</span> : null}
+                {t.action ? (
+                  <button
+                    type="button"
+                    style={{
+                      alignSelf: 'start',
+                      marginTop: '0.3rem',
+                      padding: '0.2rem 0.55rem',
+                      borderRadius: 'var(--blokd-radius-xs)',
+                      border: '1px solid var(--blokd-border)',
+                      background: 'var(--blokd-surface-muted)',
+                      color: 'var(--blokd-on-surface)',
+                      font: 'inherit',
+                      fontSize: '0.78rem',
+                      fontWeight: '500',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => {
+                      t.action?.onClick();
+                      dismissToast(t.id);
+                    }}
+                  >
+                    {t.action.label}
+                  </button>
+                ) : null}
               </div>
               <button
                 type="button"
@@ -139,7 +200,6 @@ export function* Toaster() {
       );
     }
   } finally {
-    for (const timer of timers.values()) clearTimeout(timer);
-    timers.clear();
+    pauseAll();
   }
 }
