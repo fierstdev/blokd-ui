@@ -1,4 +1,15 @@
-import { scope, signal } from '@fierst/blokd';
+import { claim, scope, signal } from '@fierst/blokd';
+import { renderToString } from '@fierst/blokd/ssr';
+import {
+  Portal,
+  dismissableLayer,
+  focusScope,
+  getActiveDismissableLayerCount,
+  getActiveFloatingCount,
+  getActiveFocusScopeCount,
+  getScrollLockCount,
+  lockBodyScroll,
+} from '../ui/primitive';
 import { AlertDialog } from '../ui/component/alert-dialog';
 import { AspectRatio } from '../ui/component/aspect-ratio';
 import { Button } from '../ui/component/button';
@@ -145,6 +156,69 @@ function SchemaFormFields({ status }: { status: () => string }) {
   );
 }
 
+function ClaimableToggleWidget() {
+  const active = signal(false);
+  return () => (
+    <button
+      type="button"
+      data-testid="claimed-first-click-btn"
+      aria-pressed={active()}
+      onClick={() => active.set(!active())}
+    >
+      Claimed count: {active() ? 'on' : 'off'}
+    </button>
+  );
+}
+
+function* NestedPortalCleanupZone(
+  { onClose, onCounts }: { onClose: () => void; onCounts: () => void },
+  ctx: any,
+) {
+  let panelRef: HTMLDivElement | null = null;
+  let cleanups: (() => void)[] = [];
+
+  ctx.onCleanup(() => {
+    while (cleanups.length) cleanups.pop()?.();
+    onCounts();
+  });
+
+  return () => (
+    <Portal>
+      <div
+        ref={(el: HTMLDivElement | null) => {
+          panelRef = el;
+          if (el && cleanups.length === 0) {
+            cleanups = [
+              lockBodyScroll(el.ownerDocument),
+              focusScope(() => panelRef, { restoreFocus: true }),
+              dismissableLayer(() => panelRef, { onDismiss: onClose }),
+            ];
+            onCounts();
+          }
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Route Overlay"
+        data-testid="nav-portal-overlay"
+        style={{
+          position: 'fixed',
+          bottom: '1rem',
+          right: '1rem',
+          padding: '0.75rem 1rem',
+          background: 'var(--blokd-surface)',
+          border: '1px solid var(--blokd-border)',
+          borderRadius: 'var(--blokd-radius-md)',
+          zIndex: '70',
+        }}
+      >
+        <button type="button" onClick={onClose}>
+          Close Overlay
+        </button>
+      </div>
+    </Portal>
+  );
+}
+
 function DirectionProbe() {
   const dir = useDirection();
   return (
@@ -178,6 +252,20 @@ export function* G2ParityHarness() {
   const currentPage = signal(2);
   const selectedRows = signal<(string | number)[]>([]);
   const toastActionLog = signal('waiting');
+  const routeView = signal<'active' | 'away'>('active');
+  const overlayMounted = signal(false);
+  const leakReadout = signal('0:0:0:0');
+  let claimInitialized = false;
+
+  const sampleLeaks = () => {
+    if (typeof document === 'undefined') return '0:0:0:0';
+    return [
+      getActiveFocusScopeCount(document),
+      getActiveDismissableLayerCount(document),
+      getScrollLockCount(document),
+      getActiveFloatingCount(),
+    ].join(':');
+  };
 
   return () => (
     <main class={harnessScope} data-testid="g2-parity-harness">
@@ -552,6 +640,50 @@ export function* G2ParityHarness() {
             <BarChart data={[{ label: 'Jan', value: 120 }]} />
             <ChartLegend config={CHART_CONFIG} />
           </ChartContainer>
+        </div>
+
+        <div class="row">
+          <div
+            data-testid="ssr-claim-host"
+            ref={(el: HTMLDivElement | null) => {
+              if (el && !claimInitialized) {
+                claimInitialized = true;
+                el.innerHTML = renderToString(<ClaimableToggleWidget />, {
+                  revive: true,
+                  _inIsland: true,
+                });
+                claim(ClaimableToggleWidget, {}, el);
+              }
+            }}
+          />
+          <Button
+            variant="outline"
+            data-testid="mount-nav-overlay"
+            onClick={() => {
+              routeView.set('active');
+              overlayMounted.set(true);
+              queueMicrotask(() => leakReadout.set(sampleLeaks()));
+            }}
+          >
+            Open Portal Overlay
+          </Button>
+          <Button
+            variant="outline"
+            data-testid="navigate-away-btn"
+            onClick={() => {
+              routeView.set('away');
+              overlayMounted.set(false);
+            }}
+          >
+            Navigate Away
+          </Button>
+          <span data-testid="primitive-leak-counts">{leakReadout()}</span>
+          {routeView() === 'active' && overlayMounted() ? (
+            <NestedPortalCleanupZone
+              onClose={() => overlayMounted.set(false)}
+              onCounts={() => queueMicrotask(() => leakReadout.set(sampleLeaks()))}
+            />
+          ) : null}
         </div>
       </section>
     </main>

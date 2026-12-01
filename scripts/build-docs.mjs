@@ -139,11 +139,22 @@ for (const item of items) {
   sections.push(block.join('\n\n'));
 }
 
+const sharedNotes = [
+  '## Platform, Forms, SSR & Keyboard Guarantees (`G1`/`G2`)',
+  '- **Compatibility:** Built natively on `@fierst/blokd@1.3.0` (`function*` generators, live `props` Proxy, native `finally` cleanup) and `@fierst/c7t@1.0.3`. No React runtime is shipped or required.',
+  '- **Installation:** Install components directly into source via `npx blokd-ui add <slug...>` (or install headless primitives via `npx blokd-ui add primitives` / `@fierst/blokd-ui/primitives`).',
+  '- **Controlled vs. Uncontrolled State:** Interactive controls use `createControllableState` so controlled `value`/`open`/`checked` props remain authoritative without stale mirroring while uncontrolled defaults preserve `<form>` `reset()`.',
+  '- **Forms & Accessibility:** Native `<form>` controls synchronize via `HiddenFormInput` (`FormData`, constraint `required`, `disabled`, and `reset`), full WAI-ARIA APG keyboard traversal (`Arrow*`, `Home`/`End`, `Escape`, typeahead), `DirectionProvider` RTL mirroring, and `0` `axe-core` violations.',
+  '- **SSR & Lazy Revival:** Components import cleanly on the server (`renderToString` / `claim()` without global SSR leakage in `Toaster`, `Sidebar`, or `ResizableSplit`).',
+  '- **Intentional API Differences from React/Radix:** Generator lifecycle instead of hooks (`useEffect`/`useRef`); `class` & `className` accepted interchangeably; `ref={(el) => ...}` callback ref pattern; `asChild` implemented via `Slot` (`CompView` or render-prop fallback).',
+].join('\n');
+
 const catalog = [
   '# Component and API reference',
   'The ' +
     items.length +
     ' registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.',
+  sharedNotes,
   index.join('\n'),
   ...sections,
 ].join('\n\n');

@@ -178,4 +178,107 @@ export default function* HomePage() {
       fs.rmSync(app, { recursive: true, force: true });
     }
   }, 45_000);
+
+  it('builds a Construct (@fierst/c7t) app with csr: islands and persistent layout overlays', async () => {
+    const app = fs.mkdtempSync(path.resolve('.blokd-ui-c7t-islands-'));
+    const vpBin = path.resolve('node_modules/vite-plus/bin/vp');
+    const c7tBin = path.resolve('node_modules/@fierst/c7t/bin/c7t.mjs');
+
+    try {
+      await addComponents(['tailwind', 'button', 'dialog', 'toast', 'primitives'], app);
+      fs.writeFileSync(
+        path.join(app, 'package.json'),
+        JSON.stringify({ name: 'c7t-islands-fixture', private: true, type: 'module' }, null, 2),
+      );
+      fs.writeFileSync(
+        path.join(app, 'tsconfig.json'),
+        JSON.stringify(
+          {
+            compilerOptions: {
+              target: 'ES2023',
+              module: 'ESNext',
+              moduleResolution: 'bundler',
+              jsx: 'react-jsx',
+              jsxImportSource: '@fierst/blokd',
+              strict: true,
+              noEmit: true,
+              skipLibCheck: true,
+              types: ['node', 'vite-plus/client', '@fierst/c7t/env'],
+            },
+            include: ['src'],
+          },
+          null,
+          2,
+        ),
+      );
+      fs.writeFileSync(
+        path.join(app, 'vite.config.ts'),
+        `import { defineConfig } from 'vite-plus';
+import blokd from '@fierst/blokd/vite';
+import { c7t } from '@fierst/c7t/vite';
+
+export default defineConfig({
+  plugins: [c7t({ csr: 'islands' }), blokd()],
+});
+`,
+      );
+      fs.mkdirSync(path.join(app, 'src/routes'), { recursive: true });
+      fs.writeFileSync(
+        path.join(app, 'src/routes/layout.tsx'),
+        `import '../ui/theme.css';
+import { signal, type View } from '@fierst/blokd';
+import { Button } from '../ui/component/button';
+import { Dialog } from '../ui/component/dialog';
+import { Toaster } from '../ui/component/toast';
+
+export default function* AppLayout({ children }: { children?: View }) {
+  const open = signal(false);
+  return () => (
+    <div data-testid="islands-layout">
+      <nav aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/settings">Settings</a>
+        <Button type="button" onClick={() => open.set(true)}>Open Layout Dialog</Button>
+      </nav>
+      <main>{children}</main>
+      <Dialog open={open} title="Layout Preferences">
+        <p>Persistent shell modal</p>
+      </Dialog>
+      <Toaster />
+    </div>
+  );
+}
+`,
+      );
+      fs.writeFileSync(
+        path.join(app, 'src/routes/index.tsx'),
+        `export const prerender = true;
+export function head() { return { title: 'Islands Home' }; }
+export default function Home() { return <h1>Home Page</h1>; }
+`,
+      );
+      fs.writeFileSync(
+        path.join(app, 'src/routes/settings.tsx'),
+        `export const prerender = true;
+export function head() { return { title: 'Islands Settings' }; }
+export default function Settings() { return <h1>Settings Page</h1>; }
+`,
+      );
+
+      execFileSync(process.execPath, [vpBin, 'check', '--fix'], { cwd: app, stdio: 'pipe' });
+      execFileSync(process.execPath, [vpBin, 'check'], { cwd: app, stdio: 'pipe' });
+      execFileSync(process.execPath, [c7tBin, 'build'], { cwd: app, stdio: 'pipe' });
+
+      const homeHtml = fs.readFileSync(path.join(app, 'dist/client/index.html'), 'utf-8');
+      const settingsHtml = fs.readFileSync(
+        path.join(app, 'dist/client/settings/index.html'),
+        'utf-8',
+      );
+      expect(homeHtml).toContain('Home Page');
+      expect(homeHtml).toContain('Open Layout Dialog');
+      expect(settingsHtml).toContain('Settings Page');
+    } finally {
+      fs.rmSync(app, { recursive: true, force: true });
+    }
+  }, 45_000);
 });

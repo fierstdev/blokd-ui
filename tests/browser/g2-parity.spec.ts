@@ -172,6 +172,21 @@ test.describe('Gate G2 Parity Harness (60-item behavioral & a11y coverage)', () 
       page.locator('table caption', { hasText: 'Monthly desktop chart' }),
     ).toBeAttached();
 
+    // 16. SSR claim() revival first-click without duplication & Persistent Portal Navigate-Away Cleanup
+    const claimedBtn = page.getByTestId('claimed-first-click-btn');
+    await expect(claimedBtn).toHaveCount(1);
+    await expect(claimedBtn).toHaveText('Claimed count: off');
+    await claimedBtn.click();
+    await expect(claimedBtn).toHaveText('Claimed count: on');
+    await expect(claimedBtn).toHaveCount(1);
+
+    await page.getByTestId('mount-nav-overlay').click();
+    await expect(page.getByTestId('nav-portal-overlay')).toBeVisible();
+    await expect(page.getByTestId('primitive-leak-counts')).not.toHaveText('0:0:0:0');
+    await page.getByTestId('navigate-away-btn').click({ force: true });
+    await expect(page.getByTestId('nav-portal-overlay')).toBeHidden();
+    await expect(page.getByTestId('primitive-leak-counts')).toHaveText('0:0:0:0');
+
     expect(errors).toEqual([]);
   });
 
