@@ -2,29 +2,43 @@
 
 ## Install, inspect and update owned files
 
-| Command or option                   | Behavior                                                                                                                 |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `npx blokd-ui list`                 | List component slugs and descriptions.                                                                                   |
-| `npx blokd-ui init`                 | Install the shared theme controller, CSS and Lucide icon helper.                                                         |
-| `npx blokd-ui add dialog toast`     | Resolve both items and their transitive registry dependencies once, then copy their files. You can use add without init. |
-| `--dir src/controls`                | Change the destination from `src/ui`. Use the same directory for related items so sibling imports resolve.               |
-| `--registry ./public/r`             | Read index.json and item manifests from a local directory. The default registry ships in the npm package.                |
-| `--registry https://ui.blokd.dev/r` | Read manifests from an HTTP(S) base URL.                                                                                 |
-| `--force`                           | Replace existing target files, including resolved dependencies. Without this flag existing files are skipped.            |
+| Command or option                   | Behavior                                                                                                                |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `npx blokd-ui list`                 | List component and primitive slugs, descriptions, and registry dependencies.                                            |
+| `npx blokd-ui info <item>`          | Inspect item type, topological dependency graph, npm dependencies, file targets, and SHA-256 digests.                   |
+| `npx blokd-ui init`                 | Install the shared theme controller, CSS and Lucide icon helper.                                                        |
+| `npx blokd-ui add dialog toast`     | Preflight and atomically install items plus transitive registry dependencies, recording hashes in `blokd-ui.lock.json`. |
+| `npx blokd-ui diff [item...]`       | Show unified line diffs between installed files and upstream registry manifests.                                        |
+| `npx blokd-ui update [item...]`     | Upgrade unmodified lock-managed files while refusing to overwrite locally customized files unless `--force` is passed.  |
+| `--dry-run`                         | Validate dependency graphs and preview planned file writes without modifying disk.                                      |
+| `--dir src/controls`                | Change the project-relative destination from `src/ui` (traversal, absolute paths, and symlink escapes are rejected).    |
+| `--registry ./public/r`             | Read `index.json` and item manifests from a local directory. The default registry ships in the npm package.             |
+| `--registry https://ui.blokd.dev/r` | Read manifests from an `https://` base URL (insecure `http://` non-loopback origins are rejected).                      |
+| `--force`                           | Replace existing or locally edited target files.                                                                        |
+| `--backup`                          | Write a `.bak` copy before overwriting an existing file with `--force`.                                                 |
 
-Run the npm dependency command printed by the installer. Registry dependencies are other source items, while package dependencies such as `@lucide/icons` belong in the consuming project. Use a versioned invocation such as `npx blokd-ui@1.1.0 add dialog` for reproducible installs from the bundled registry. To update edited components, install the new version into a separate directory, compare the files and merge the changes you want. Include theme and icon dependencies in that comparison.
+Run the npm dependency command printed by the installer. Registry dependencies are other source items, while package dependencies such as `@lucide/icons` belong in the consuming project. You can also import compiled headless primitives directly from `@fierst/blokd-ui/primitives` (or individual subpaths like `@fierst/blokd-ui/primitives/focus-scope`) and stylesheets from `@fierst/blokd-ui/theme.css` or `@fierst/blokd-ui/tailwind.css`.
 
-The Node API is available after installing `@fierst/blokd-ui` as a development dependency. Both functions return promises.
+The Node API is available after installing `@fierst/blokd-ui` as a development dependency:
 
 ```js
-import { addComponents, listRegistryItems } from '@fierst/blokd-ui/bin/blokd-ui.mjs';
+import {
+  addComponents,
+  diffComponents,
+  getRegistryItemInfo,
+  listRegistryItems,
+  updateComponents,
+} from '@fierst/blokd-ui/bin/blokd-ui.mjs';
 
 const items = await listRegistryItems();
+const info = await getRegistryItemInfo('dialog');
 const result = await addComponents(['dialog', 'toast'], process.cwd(), {
   uiDir: 'src/ui',
+  dryRun: false,
   force: false,
 });
-console.log(items.length, result.resolved, result.dependencies, result.copied, result.skipped);
+const diff = await diffComponents([], process.cwd());
+console.log(items.length, info.resolvedGraph, result.copied, diff.diffs.length);
 ```
 
 Pass a registry path or URL to `listRegistryItems(source)` or use `{ registry: source }` with `addComponents`. The index lists each item's name, type, title, description, dependency arrays and file targets. Each item manifest includes the source content and SHA-256 digest for each file. The installer checks supplied digests and resolves dependencies before copying. If resolution fails, check the slug and registry base; for a checksum error rebuild or replace the inconsistent manifest.

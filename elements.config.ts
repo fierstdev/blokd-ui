@@ -8,9 +8,12 @@ export default defineConfig({
     outDir: 'dist/elements',
     cssTarget: 'esnext',
     lib: {
-      entry: 'src/elements/example-block.tsx',
+      entry: {
+        'example-block': 'src/elements/example-block.tsx',
+        'flow-approval-widget': 'src/elements/flow-approval-widget.tsx',
+      },
       formats: ['es'],
-      fileName: () => 'example-block.js',
+      fileName: (_format, name) => `${name}.js`,
     },
   },
 });

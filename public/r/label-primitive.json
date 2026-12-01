@@ -1,16 +1,18 @@
 {
   "name": "label-primitive",
-  "type": "ui:component",
+  "type": "ui:primitive",
   "title": "Label primitive",
   "description": "Unstyled label with native accessibility semantics.",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "slot-primitive"
+  ],
   "files": [
     {
       "path": "src/ui/primitive/label.tsx",
       "target": "src/ui/primitive/label.tsx",
-      "sha256": "9d68b0a3cfbd73ffb52a99d4acead764fe1d1fa6327377690b63880b75aa6e5d",
-      "content": "import type { View } from '@fierst/blokd';\n\nexport function LabelPrimitive({\n  htmlFor,\n  for: id,\n  children,\n  onMouseDown,\n  ...attributes\n}: {\n  htmlFor?: string;\n  for?: string;\n  children?: View;\n  class?: string;\n  onMouseDown?: (event: MouseEvent) => void;\n}) {\n  function mouseDown(event: MouseEvent) {\n    if ((event.target as Element).closest('button,input,select,textarea')) return;\n    onMouseDown?.(event);\n    if (!event.defaultPrevented && event.detail > 1) event.preventDefault();\n  }\n  return (\n    <label {...attributes} for={htmlFor ?? id} onMouseDown={mouseDown}>\n      {children}\n    </label>\n  );\n}\n"
+      "sha256": "790502ff2de23564f6e02125ca66b9c97088ca06aa574d0fd558a2048db803dd",
+      "content": "import type { View } from '@fierst/blokd';\nimport { Slot, mergeProps } from './slot';\n\nexport interface LabelPrimitiveProps {\n  htmlFor?: string;\n  for?: string;\n  asChild?: boolean;\n  children?: View;\n  class?: string;\n  className?: string;\n  onMouseDown?: (event: MouseEvent) => void;\n  [attribute: string]: unknown;\n}\n\nexport function LabelPrimitive({\n  htmlFor,\n  for: id,\n  asChild,\n  children,\n  onMouseDown,\n  ...attributes\n}: LabelPrimitiveProps): View {\n  function mouseDown(event: MouseEvent) {\n    const target = event.target as Element | null;\n    if (target?.closest('button,input,select,textarea')) return;\n    onMouseDown?.(event);\n    if (!event.defaultPrevented && event.detail > 1) event.preventDefault();\n  }\n\n  const merged = mergeProps({ for: htmlFor ?? id, onMouseDown: mouseDown }, attributes);\n  if (asChild) {\n    return <Slot {...merged}>{children}</Slot>;\n  }\n  return <label {...merged}>{children}</label>;\n}\n"
     }
   ]
 }

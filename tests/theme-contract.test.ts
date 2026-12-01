@@ -31,3 +31,59 @@ test('registry and catalog styles use the shared color roles', () => {
   }
   expect(violations).toEqual([]);
 });
+
+test('UI-004: theme.css freezes Shadcn semantic tokens and tailwind.css maps @theme inline scales', () => {
+  const theme = readFileSync('src/ui/theme.css', 'utf8');
+  const tailwind = readFileSync('src/ui/tailwind.css', 'utf8');
+
+  const requiredShadcnTokens = [
+    '--radius',
+    '--background',
+    '--foreground',
+    '--card',
+    '--card-foreground',
+    '--popover',
+    '--popover-foreground',
+    '--primary',
+    '--primary-foreground',
+    '--secondary',
+    '--secondary-foreground',
+    '--muted',
+    '--muted-foreground',
+    '--accent',
+    '--accent-foreground',
+    '--destructive',
+    '--destructive-foreground',
+    '--border',
+    '--input',
+    '--ring',
+    '--chart-1',
+    '--chart-2',
+    '--chart-3',
+    '--chart-4',
+    '--chart-5',
+    '--sidebar',
+    '--sidebar-foreground',
+    '--sidebar-primary',
+    '--sidebar-primary-foreground',
+    '--sidebar-accent',
+    '--sidebar-accent-foreground',
+    '--sidebar-border',
+    '--sidebar-ring',
+  ];
+
+  for (const token of requiredShadcnTokens) {
+    expect(theme).toContain(`${token}:`);
+  }
+  expect(theme).toContain('.dark:not(');
+
+  expect(tailwind).toContain("@import './theme.css';");
+  expect(tailwind).toContain('@theme inline');
+  for (const step of ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']) {
+    expect(tailwind).toContain(`--color-brand-${step}:`);
+    expect(tailwind).toContain(`--color-zinc-${step}:`);
+  }
+  expect(tailwind).toContain('--color-background: var(--background);');
+  expect(tailwind).toContain('--color-primary: var(--primary);');
+  expect(tailwind).toContain('--color-sidebar-ring: var(--sidebar-ring);');
+});

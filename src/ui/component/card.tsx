@@ -84,18 +84,36 @@ export function Card({
   [key: string]: any;
 }) {
   return (
-    <section {...rest} class={[cardScope, `v-${variant}`, extraClass].filter(Boolean).join(' ')}>
+    <div
+      data-slot="card"
+      {...rest}
+      class={[cardScope, `v-${variant}`, extraClass].filter(Boolean).join(' ')}
+    >
       {title || description || action ? (
-        <header class="card-header">
+        <div data-slot="card-header" class="card-header">
           <div>
-            {title ? <h3 class="card-title">{title}</h3> : null}
-            {description ? <p class="card-desc">{description}</p> : null}
+            {title ? (
+              <div data-slot="card-title" class="card-title">
+                {title}
+              </div>
+            ) : null}
+            {description ? (
+              <p data-slot="card-description" class="card-desc">
+                {description}
+              </p>
+            ) : null}
           </div>
           {action ?? null}
-        </header>
+        </div>
       ) : null}
-      <div class="card-content">{children}</div>
-      {footer ? <footer class="card-footer">{footer}</footer> : null}
-    </section>
+      <div data-slot="card-content" class="card-content">
+        {children}
+      </div>
+      {footer ? (
+        <div data-slot="card-footer" class="card-footer">
+          {footer}
+        </div>
+      ) : null}
+    </div>
   );
 }

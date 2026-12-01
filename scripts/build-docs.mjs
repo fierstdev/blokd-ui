@@ -32,28 +32,36 @@ const showcase = fs
 const sections = [];
 const index = [];
 for (const item of items) {
-  const file = item.files.find(({ path }) => /\.tsx?$/.test(path)).path;
-  const source = read(file);
-  const exported = declarations(file, source).filter(
-    (node) => node.type === 'ExportNamedDeclaration',
-  );
+  const tsFile = item.files.find(({ path }) => /\.tsx?$/.test(path))?.path;
+  const primaryFile = tsFile ?? item.files[0].path;
+  const source = read(primaryFile);
   const contracts = [];
   const names = [];
-  for (const node of exported) {
-    const decl = node.declaration;
-    if (!decl) {
-      names.push(...node.specifiers.map((specifier) => specifier.exported.name));
-      contracts.push(source.slice(node.start, node.end));
-      continue;
+
+  if (tsFile) {
+    const exported = declarations(tsFile, source).filter(
+      (node) => node.type === 'ExportNamedDeclaration' || node.type === 'ExportAllDeclaration',
+    );
+    for (const node of exported) {
+      if (node.type === 'ExportAllDeclaration') {
+        contracts.push(source.slice(node.start, node.end));
+        continue;
+      }
+      const decl = node.declaration;
+      if (!decl) {
+        names.push(...node.specifiers.map((specifier) => specifier.exported.name));
+        contracts.push(source.slice(node.start, node.end));
+        continue;
+      }
+      const name = decl.id?.name ?? decl.declarations[0].id.name;
+      names.push(name);
+      const end = decl.type === 'FunctionDeclaration' ? decl.body.start : decl.end;
+      contracts.push(source.slice(node.start, end).trimEnd());
     }
-    const name = decl.id?.name ?? decl.declarations[0].id.name;
-    names.push(name);
-    const end = decl.type === 'FunctionDeclaration' ? decl.body.start : decl.end;
-    contracts.push(source.slice(node.start, end).trimEnd());
   }
 
   const slug = item.name;
-  const modulePath = './' + file.replace(/^src\//, '').replace(/\.tsx?$/, '');
+  const modulePath = './' + primaryFile.replace(/^src\//, '').replace(/\.tsx?$/, '');
   index.push('- [' + slug + '](#' + slug + ') — ' + item.title);
   const block = [
     '## ' + slug,
@@ -66,41 +74,66 @@ for (const item of items) {
       '. Direct npm dependencies: ' +
       (item.dependencies?.join(', ') || 'none') +
       '.',
-    'Exports from `' + modulePath + '`: ' + names.map((name) => '`' + name + '`').join(', ') + '.',
+    tsFile
+      ? 'Exports from `' +
+        modulePath +
+        '`: ' +
+        (names.length ? names.map((name) => '`' + name + '`').join(', ') : 're-exported barrel') +
+        '.'
+      : 'Stylesheet entry: `' + modulePath + '`.',
   ];
-  if (slug !== 'theme') {
+  if (slug !== 'theme' && slug !== 'tailwind') {
     const example = examples.get(slug);
     if (!example) throw new Error('Missing tested usage for ' + slug);
-    const component = example.match(/<(\w+)/)[1];
+    const component =
+      names.find((n) => example.includes(n)) ?? example.match(/<([A-Z]\w+)/)?.[1] ?? names[0];
     block.push(
       'Minimal TSX usage',
       '```tsx\n' +
         (slug === 'icon' ? "import { Check } from '@lucide/icons';\n" : '') +
-        'import { ' +
-        component +
-        " } from '" +
-        modulePath +
-        "';\n\n" +
+        (component ? 'import { ' + component + " } from '" + modulePath + "';\n\n" : '') +
         example +
         '\n```',
     );
   }
-  const links = ['[Implementation](' + repo + file + ')'];
+  const links = ['[Implementation](' + repo + primaryFile + ')'];
   for (const { file: demo, lines } of showcase) {
     const use = lines.findIndex((line) =>
-      names.some((name) => line.match(new RegExp('<' + name + '\\b'))),
+      names.some(
+        (name) =>
+          line.match(new RegExp('<' + name + '\\b')) ||
+          line.match(new RegExp('\\b' + name + '\\s*\\(')),
+      ),
     );
     if (use >= 0)
       links.push('[' + demo.split('/').pop() + ' example](' + repo + demo + '#L' + (use + 1) + ')');
   }
-  block.push(links.join(' · '), 'API contracts', '```ts\n' + contracts.join('\n\n') + '\n```');
+  if (contracts.length) {
+    block.push(links.join(' · '), 'API contracts', '```ts\n' + contracts.join('\n\n') + '\n```');
+  } else {
+    block.push(links.join(' · '));
+  }
   if (slug === 'theme') {
     const css = read('src/ui/theme.css');
-    const tokens = [...new Set(Array.from(css.matchAll(/(--blokd-[\w-]+)\s*:/g), (m) => m[1]))];
+    const tokens = [
+      ...new Set(
+        Array.from(
+          css.matchAll(
+            /(--(?:blokd-[\w-]+|background|foreground|card(?:-foreground)?|popover(?:-foreground)?|primary(?:-foreground)?|secondary(?:-foreground)?|muted(?:-foreground)?|accent(?:-foreground)?|destructive(?:-foreground)?|border|input|ring|radius|chart-\d|sidebar(?:-[\w-]+)?))\s*:/g,
+          ),
+          (m) => m[1],
+        ),
+      ),
+    ];
     block.push(
       'CSS tokens defined by the shared theme',
       tokens.map((t) => '- `' + t + '`').join('\n'),
       '[Token values by mode, preset and media query](' + repo + 'src/ui/theme.css)',
+    );
+  } else if (slug === 'tailwind') {
+    block.push(
+      'Tailwind CSS v4 usage',
+      "```css\n@import 'tailwindcss';\n@import './ui/tailwind.css';\n```",
     );
   }
   sections.push(block.join('\n\n'));

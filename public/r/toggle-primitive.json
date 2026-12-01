@@ -1,16 +1,19 @@
 {
   "name": "toggle-primitive",
-  "type": "ui:component",
-  "title": "Separator primitive",
+  "type": "ui:primitive",
+  "title": "Toggle primitive",
   "description": "Unstyled toggle with native accessibility semantics.",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "slot-primitive",
+    "controllable-primitive"
+  ],
   "files": [
     {
       "path": "src/ui/primitive/toggle.tsx",
       "target": "src/ui/primitive/toggle.tsx",
-      "sha256": "c1caf408544ec3e8015b80e63ceb0737385f6f8b8b9ba7d41504fd616b033f96",
-      "content": "import type { Ctx, View } from '@fierst/blokd';\n\nexport interface TogglePrimitiveProps {\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  disabled?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n  onClick?: (event: MouseEvent) => void;\n  class?: string;\n  children?: View;\n  [attribute: string]: unknown;\n}\n\nexport function* TogglePrimitive(props: TogglePrimitiveProps, ctx: Ctx) {\n  let local = props.defaultPressed ?? false;\n  for (props of ctx) {\n    const {\n      pressed,\n      defaultPressed: _initial,\n      onPressedChange,\n      onClick,\n      disabled,\n      children,\n      ...attributes\n    } = props;\n    const active = pressed ?? local;\n    yield (\n      <button\n        type=\"button\"\n        {...attributes}\n        disabled={disabled}\n        aria-pressed={active}\n        data-state={active ? 'on' : 'off'}\n        data-disabled={disabled ? '' : undefined}\n        onClick={(event: MouseEvent) => {\n          onClick?.(event);\n          if (disabled || event.defaultPrevented) return;\n          if (pressed === undefined) local = !active;\n          onPressedChange?.(!active);\n        }}\n      >\n        {children}\n      </button>\n    );\n  }\n}\n"
+      "sha256": "0de2439310147ddaf6f60ab4dc097437579eb55a35408b32adfe286a81660ff3",
+      "content": "import type { Ctx, View } from '@fierst/blokd';\nimport { createControllableState } from './controllable';\nimport { Slot, mergeProps } from './slot';\n\nexport interface TogglePrimitiveProps {\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  disabled?: boolean;\n  asChild?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n  onClick?: (event: MouseEvent) => void;\n  class?: string;\n  className?: string;\n  children?: View;\n  [attribute: string]: unknown;\n}\n\nexport function* TogglePrimitive(props: TogglePrimitiveProps, ctx: Ctx<TogglePrimitiveProps>) {\n  const pressedState = createControllableState<boolean>({\n    prop: () => props.pressed,\n    defaultProp: props.defaultPressed ?? false,\n    onChange: (next) => props.onPressedChange?.(next),\n    caller: 'TogglePrimitive',\n  });\n\n  for (props of ctx) {\n    const {\n      pressed: _pressed,\n      defaultPressed: _initial,\n      onPressedChange: _onPressedChange,\n      onClick,\n      disabled,\n      asChild,\n      children,\n      ...attributes\n    } = props;\n    const active = pressedState();\n    const merged = mergeProps(\n      {\n        type: asChild ? undefined : 'button',\n        disabled,\n        'aria-pressed': active,\n        'data-state': active ? 'on' : 'off',\n        'data-disabled': disabled ? '' : undefined,\n        onClick: (event: MouseEvent) => {\n          onClick?.(event);\n          if (disabled || event.defaultPrevented) return;\n          pressedState.set(!active);\n        },\n      },\n      attributes,\n    );\n\n    yield asChild ? <Slot {...merged}>{children}</Slot> : <button {...merged}>{children}</button>;\n  }\n}\n"
     }
   ]
 }

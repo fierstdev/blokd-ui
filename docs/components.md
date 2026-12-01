@@ -1,7 +1,8 @@
 # Component and API reference
 
-The 121 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
+The 135 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
 
+- [a11y-primitive](#a11y-primitive) — Direction, VisuallyHidden & Live Announcer Primitive
 - [accordion](#accordion) — Accordion
 - [alert](#alert) — Alert & Banner
 - [alert-dialog](#alert-dialog) — AlertDialog & yield* confirmDestructive()
@@ -33,6 +34,8 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [command-bar](#command-bar) — FilterBar
 - [container](#container) — Container, Stack & Cluster
 - [context-menu](#context-menu) — ContextMenu
+- [context-primitive](#context-primitive) — Scoped IDs, Context & Collection Primitive
+- [controllable-primitive](#controllable-primitive) — Controllable State Primitive
 - [copy-button](#copy-button) — CopyButton & CodeBlock
 - [currency-input](#currency-input) — CurrencyInput
 - [data-table](#data-table) — DataTable
@@ -40,6 +43,7 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [description-list](#description-list) — DescriptionList
 - [dialog](#dialog) — Dialog & yield* confirmDialog()
 - [diff-viewer](#diff-viewer) — DiffViewer
+- [dismissable-layer-primitive](#dismissable-layer-primitive) — Dismissable Layer Primitive
 - [donut-chart](#donut-chart) — DonutChart
 - [drawer](#drawer) — Drawer & yield* promptDrawer()
 - [dropdown-menu](#dropdown-menu) — Dropdown Menu
@@ -49,8 +53,11 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [example-viewer](#example-viewer) — Example Viewer
 - [field](#field) — Field
 - [file-upload](#file-upload) — FileUpload
+- [floating-primitive](#floating-primitive) — Floating Positioning Primitive
+- [focus-scope-primitive](#focus-scope-primitive) — Focus Scope Primitive
 - [footer](#footer) — Footer
 - [form](#form) — Form, FormSection & FormActions
+- [form-control-primitive](#form-control-primitive) — Hidden Form Association Primitive
 - [grid](#grid) — Grid, BentoGrid & BentoCard
 - [hover-card](#hover-card) — HoverCard
 - [icon](#icon) — Icon (Lucide)
@@ -78,6 +85,9 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [password-input](#password-input) — PasswordInput
 - [phone-input](#phone-input) — PhoneInput
 - [popover](#popover) — Popover & DropdownMenu
+- [portal-primitive](#portal-primitive) — Portal Primitive
+- [presence-primitive](#presence-primitive) — Presence Lifecycle Primitive
+- [primitives](#primitives) — Headless Primitives Barrel
 - [progress](#progress) — Progress, ProgressRing & Skeleton
 - [prompt-input](#prompt-input) — PromptInput
 - [prose](#prose) — Prose & Text
@@ -85,7 +95,9 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [rating](#rating) — Rating
 - [reasoning-block](#reasoning-block) — ReasoningBlock
 - [resizable](#resizable) — ResizableSplit
+- [roving-focus-primitive](#roving-focus-primitive) — Roving Focus Primitive
 - [scroll-area](#scroll-area) — ScrollArea
+- [scroll-lock-primitive](#scroll-lock-primitive) — Scroll Lock & Inert Isolation Primitive
 - [search-input](#search-input) — SearchInput
 - [section-header](#section-header) — SectionHeader
 - [segmented-control](#segmented-control) — SegmentedControl
@@ -97,6 +109,7 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [site-menu](#site-menu) — Site Menu
 - [skeleton](#skeleton) — Skeleton
 - [slider](#slider) — Slider
+- [slot-primitive](#slot-primitive) — Slot & Prop Composition Primitive
 - [sparkline](#sparkline) — Sparkline
 - [spinner](#spinner) — Spinner & LoadingOverlay
 - [stat-card](#stat-card) — StatCard & StatGrid
@@ -109,13 +122,14 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [table](#table) — Table
 - [tabs](#tabs) — Tabs
 - [tag-input](#tag-input) — TagInput
+- [tailwind](#tailwind) — Tailwind CSS v4 Theme & OKLCH Palette Bridge
 - [textarea](#textarea) — Textarea
 - [theme](#theme) — Theme & Design Tokens
 - [time-picker](#time-picker) — TimePicker
 - [timeline](#timeline) — Timeline
 - [toast](#toast) — Toast & Toaster
 - [toggle](#toggle) — Toggle & ToggleGroup
-- [toggle-primitive](#toggle-primitive) — Separator primitive
+- [toggle-primitive](#toggle-primitive) — Toggle primitive
 - [token-usage](#token-usage) — TokenUsageBar
 - [tool-call-card](#tool-call-card) — ToolCallCard
 - [tooltip](#tooltip) — Tooltip
@@ -123,6 +137,86 @@ The 121 registry items below are sorted by install slug. Each entry includes its
 - [tree-view](#tree-view) — TreeView
 - [visually-hidden](#visually-hidden) — VisuallyHidden & SkipLink
 - [workflow-graph](#workflow-graph) — WorkflowGraph
+
+## a11y-primitive
+
+RTL/LTR DirectionProvider, VisuallyHidden, twin aria-live announcements, and motion/forced-colors helpers (PR-12).
+
+Install with `npx blokd-ui add a11y-primitive`. Direct registry dependencies: slot-primitive. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/a11y`: `Direction`, `DirectionProviderProps`, `DirectionProvider`, `useDirection`, `VISUALLY_HIDDEN_STYLE`, `VisuallyHiddenProps`, `VisuallyHidden`, `LivePoliteness`, `announce`, `clearLiveRegions`, `prefersReducedMotion`, `prefersForcedColors`, `observeMediaQuery`.
+
+Minimal TSX usage
+
+```tsx
+import { Direction } from './ui/primitive/a11y';
+
+(
+    <DirectionProvider dir="rtl">
+      <PrimitiveVisuallyHidden>Screen reader label</PrimitiveVisuallyHidden>
+    </DirectionProvider>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/a11y.tsx) · [a11y-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/a11y-primitive.tsx#L11)
+
+API contracts
+
+```ts
+export type Direction = 'ltr' | 'rtl';
+
+export interface DirectionProviderProps {
+  dir: Direction;
+  children?: View;
+}
+
+export function DirectionProvider(props: DirectionProviderProps): View
+
+export function useDirection(explicitDir?: Direction): Direction
+
+export const VISUALLY_HIDDEN_STYLE = {
+  position: 'absolute',
+  border: '0',
+  width: '1px',
+  height: '1px',
+  padding: '0',
+  margin: '-1px',
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
+  wordWrap: 'normal',
+} as const;
+
+export interface VisuallyHiddenProps {
+  asChild?: boolean;
+  children?: View;
+  class?: string;
+  className?: string;
+  [attribute: string]: unknown;
+}
+
+export function VisuallyHidden(props: VisuallyHiddenProps): View
+
+export type LivePoliteness = 'polite' | 'assertive';
+
+export function announce(
+  message: string,
+  politeness: LivePoliteness = 'polite',
+  doc: Document | undefined = globalThis.document,
+): void
+
+export function clearLiveRegions(doc: Document | undefined = globalThis.document): void
+
+export function prefersReducedMotion(win: Window | undefined = globalThis.window): boolean
+
+export function prefersForcedColors(win: Window | undefined = globalThis.window): boolean
+
+export function observeMediaQuery(
+  query: string,
+  onChange: (matches: boolean) => void,
+  win: Window | undefined = globalThis.window,
+): () => void
+```
 
 ## accordion
 
@@ -231,7 +325,7 @@ import { AlertDialog } from './ui/component/alert-dialog';
 <AlertDialog title="Delete?" description="Confirm" onConfirm={() => {}} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/alert-dialog.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/alert-dialog.tsx) · [alert-dialog.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/alert-dialog.tsx#L14)
 
 API contracts
 
@@ -467,7 +561,7 @@ import { Avatar } from './ui/component/avatar';
 <Avatar name="Ada" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/avatar.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/avatar.tsx) · [avatar.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/avatar.tsx#L11)
 
 API contracts
 
@@ -668,7 +762,7 @@ import { Breadcrumb } from './ui/component/breadcrumb';
 <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Settings' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/breadcrumb.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/breadcrumb.tsx) · [breadcrumb.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/breadcrumb.tsx#L9)
 
 API contracts
 
@@ -706,7 +800,7 @@ import { Button } from './ui/component/button';
 <Button variant="primary">Continue</Button>
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/button.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L40) · [button.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button.tsx#L15) · [empty.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/empty.tsx#L34) · [item.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/item.tsx#L35)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/button.tsx) · [a11y-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/a11y-primitive.tsx#L24) · [alert-dialog.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/alert-dialog.tsx#L11) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L40) · [button.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button.tsx#L15) · [card.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/card.tsx#L20) · [controllable-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/controllable-primitive.tsx#L25) · [dialog.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dialog.tsx#L12) · [dismissable-layer-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dismissable-layer-primitive.tsx#L52) · [empty.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/empty.tsx#L34) · [floating-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/floating-primitive.tsx#L55) · [focus-scope-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/focus-scope-primitive.tsx#L43) · [form-control-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/form-control-primitive.tsx#L56) · [item.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/item.tsx#L35) · [popover.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/popover.tsx#L16) · [portal-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/portal-primitive.tsx#L33) · [presence-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/presence-primitive.tsx#L22) · [scroll-lock-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/scroll-lock-primitive.tsx#L26) · [sheet.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/sheet.tsx#L12) · [slot-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/slot-primitive.tsx#L20) · [toast.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/toast.tsx#L10) · [tooltip.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/tooltip.tsx#L11)
 
 API contracts
 
@@ -738,6 +832,7 @@ export interface ButtonProps {
   disabled?: boolean;
   type?: 'button' | 'submit' | 'reset';
   class?: string;
+  className?: string;
   children?: View;
   [key: string]: any;
 }
@@ -749,6 +844,7 @@ export function Button({
   disabled = false,
   type = 'button',
   class: extraClass,
+  className,
   children,
   ...rest
 }: ButtonProps)
@@ -928,7 +1024,7 @@ import { Card } from './ui/component/card';
 <Card />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/card.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/card.tsx) · [card.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/card.tsx#L14) · [tabs.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/tabs.tsx#L21)
 
 API contracts
 
@@ -1242,7 +1338,7 @@ import { Collapsible } from './ui/component/collapsible';
 <Collapsible />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/collapsible.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/collapsible.tsx) · [collapsible.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/collapsible.tsx#L13)
 
 API contracts
 
@@ -1528,6 +1624,111 @@ export function* ContextMenu(
 )
 ```
 
+## context-primitive
+
+Deterministic SSR/client ID scope, strict compound context, and DOM-ordered item collections (PR-02).
+
+Install with `npx blokd-ui add context-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/context`: `IdScopeProviderProps`, `IdScopeProvider`, `useId`, `createScopedIds`, `createStrictContext`, `CollectionEntry`, `Collection`, `createCollection`.
+
+Minimal TSX usage
+
+```tsx
+import { IdScopeProvider } from './ui/primitive/context';
+
+(
+    <IdScopeProvider prefix="ssr-scope">
+      <span>Scoped</span>
+    </IdScopeProvider>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/context.tsx) · [context-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/context-primitive.tsx#L11)
+
+API contracts
+
+```ts
+export interface IdScopeProviderProps {
+  prefix?: string;
+  children?: View;
+}
+
+export function IdScopeProvider(props: IdScopeProviderProps): View
+
+export function useId(explicitId?: string, kind = 'id'): string
+
+export function createScopedIds(rootId: string)
+
+export function createStrictContext<T>(rootName: string, defaultValue?: T)
+
+export interface CollectionEntry<M = Record<string, unknown>> {
+  readonly element: HTMLElement;
+  readonly meta: M;
+}
+
+export interface Collection<M = Record<string, unknown>> {
+  register(element: HTMLElement | null, meta: M): () => void;
+  getItems(): CollectionEntry<M>[];
+  clear(): void;
+}
+
+export function createCollection<M = Record<string, unknown>>(): Collection<M>
+```
+
+## controllable-primitive
+
+Controlled and uncontrolled state precedence without stale local mirroring (PR-03).
+
+Install with `npx blokd-ui add controllable-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/controllable`: `ControllableStateOptions`, `ControllableState`, `createControllableState`.
+
+Minimal TSX usage
+
+```tsx
+import { ControllableState } from './ui/primitive/controllable';
+
+{
+    const state = createControllableState({ prop: () => undefined, defaultProp: 'ready' });
+    return <span>{state()}</span>;
+  }
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/controllable.ts) · [controllable-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/controllable-primitive.tsx#L13) · [form-control-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/form-control-primitive.tsx#L28)
+
+API contracts
+
+```ts
+export interface ControllableStateOptions<T> {
+  /** Getter reading the latest parent prop (`() => props.open` or `() => props.value`) */
+  prop: () => T | undefined;
+  /** Initial fallback value used while uncontrolled */
+  defaultProp: T;
+  /** Change request callback invoked once whenever the state transitions to a distinct value */
+  onChange?: (next: T) => void;
+  /** Optional component name for controlled/uncontrolled mode switch diagnostics */
+  caller?: string;
+}
+
+export interface ControllableState<T> {
+  /** Reactive read (subscribes current Blokd render closure when uncontrolled; reads live prop when controlled) */
+  (): T;
+  /** Read current authoritative value without subscribing */
+  peek(): T;
+  /** Request state transition (updates internal fallback if uncontrolled and notifies `onChange`) */
+  set(next: T | ((prev: T) => T)): void;
+  /** Reset uncontrolled internal value back to `defaultProp` (used on native `<form>` reset) */
+  reset(): void;
+  /** True when parent currently supplies a defined prop */
+  readonly isControlled: boolean;
+}
+
+export function createControllableState<T>(
+  options: ControllableStateOptions<T>,
+): ControllableState<T>
+```
+
 ## copy-button
 
 Clipboard copy button with animated Check feedback and clean CodeBlock with filename header.
@@ -1667,7 +1868,7 @@ Exports from `./ui/component/date-range-picker`: `DateRange`, `DateRangePicker`.
 Minimal TSX usage
 
 ```tsx
-import { DateRangePicker } from './ui/component/date-range-picker';
+import { DateRange } from './ui/component/date-range-picker';
 
 <DateRangePicker />
 ```
@@ -1748,7 +1949,7 @@ import { Dialog } from './ui/component/dialog';
 <Dialog />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/dialog.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/dialog.tsx) · [dialog.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dialog.tsx#L15)
 
 API contracts
 
@@ -1829,6 +2030,58 @@ export function DiffViewer({
   lines: readonly DiffLine[];
   class?: string;
 })
+```
+
+## dismissable-layer-primitive
+
+Document-scoped Escape, pointer-outside, and focus-outside stack with nested portal safety (PR-06).
+
+Install with `npx blokd-ui add dismissable-layer-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/dismissable-layer`: `DismissableLayerOptions`, `dismissableLayer`, `getActiveDismissableLayerCount`.
+
+Minimal TSX usage
+
+```tsx
+import { dismissableLayer } from './ui/primitive/dismissable-layer';
+
+{
+    const dispose = dismissableLayer(() => null, { onDismiss: () => {} });
+    dispose();
+    return <div>Layer</div>;
+  }
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/dismissable-layer.ts) · [dismissable-layer-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dismissable-layer-primitive.tsx#L33)
+
+API contracts
+
+```ts
+export interface DismissableLayerOptions {
+  /** Invoked when Escape is pressed on the topmost layer; call `event.preventDefault()` to cancel dismissal */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /** Invoked on `pointerdown` outside the layer; call `event.preventDefault()` to cancel dismissal */
+  onPointerDownOutside?: (event: PointerEvent) => void;
+  /** Invoked when focus moves outside the layer; call `event.preventDefault()` to cancel dismissal */
+  onFocusOutside?: (event: FocusEvent) => void;
+  /** Invoked whenever an uncanceled Escape, outside pointerdown, or outside focus dismisses the layer */
+  onDismiss: (reason: 'escape' | 'pointer-outside' | 'focus-outside') => void;
+  /** Additional elements considered logically "inside" this layer (e.g. an external Trigger button) */
+  insideElements?: () => readonly (Element | null | undefined)[];
+  /** Optional portal owner ID; clicks inside any `[data-blokd-portal-owner="<layerId>"]` count as inside */
+  layerId?: string;
+  /** Disable outside pointer events check while keeping Escape active */
+  disableOutsidePointerEvents?: boolean;
+}
+
+export function dismissableLayer(
+  getContainer: () => HTMLElement | null,
+  options: DismissableLayerOptions,
+): () => void
+
+export function getActiveDismissableLayerCount(
+  doc: Document | undefined = globalThis.document,
+): number
 ```
 
 ## donut-chart
@@ -2223,6 +2476,166 @@ export function* FileUpload(
 )
 ```
 
+## floating-primitive
+
+Viewport- and visualViewport-aware anchor positioning with flip, shift, arrow, and observer cleanup (PR-10).
+
+Install with `npx blokd-ui add floating-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/floating`: `PhysicalSide`, `LogicalSide`, `FloatingAlign`, `VirtualAnchor`, `AnchorTarget`, `FloatingPositionOptions`, `ComputedFloatingCoords`, `computeFloatingPosition`, `applyFloatingPosition`, `autoUpdateFloating`, `getActiveFloatingCount`.
+
+Minimal TSX usage
+
+```tsx
+import { computeFloatingPosition } from './ui/primitive/floating';
+
+{
+    const coords = computeFloatingPosition(
+      {
+        top: 40,
+        left: 40,
+        right: 120,
+        bottom: 72,
+        width: 80,
+        height: 32,
+        x: 40,
+        y: 40,
+        toJSON: () => ({}),
+      },
+      { width: 160, height: 120 },
+      { left: 0, top: 0, width: 1024, height: 768 },
+    );
+    return <div data-side={coords.side}>Floating</div>;
+  }
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/floating.ts) · [floating-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/floating-primitive.tsx#L38)
+
+API contracts
+
+```ts
+export type PhysicalSide = 'top' | 'right' | 'bottom' | 'left';
+
+export type LogicalSide = PhysicalSide | 'inline-start' | 'inline-end';
+
+export type FloatingAlign = 'start' | 'center' | 'end';
+
+export interface VirtualAnchor {
+  getBoundingClientRect(): DOMRect;
+  ownerDocument?: Document | null;
+  isConnected?: boolean;
+}
+
+export type AnchorTarget = Element | VirtualAnchor;
+
+export interface FloatingPositionOptions {
+  side?: LogicalSide;
+  align?: FloatingAlign;
+  sideOffset?: number;
+  alignOffset?: number;
+  collisionPadding?: number;
+  flip?: boolean;
+  shift?: boolean;
+  matchTriggerWidth?: boolean;
+  constrainHeight?: boolean;
+  dir?: 'ltr' | 'rtl';
+  strategy?: 'fixed' | 'absolute';
+  arrowEl?: HTMLElement | null;
+  arrowPadding?: number;
+}
+
+export interface ComputedFloatingCoords {
+  x: number;
+  y: number;
+  side: PhysicalSide;
+  align: FloatingAlign;
+  availableWidth: number;
+  availableHeight: number;
+  anchorWidth: number;
+  anchorHeight: number;
+  arrowX?: number;
+  arrowY?: number;
+}
+
+export function computeFloatingPosition(
+  anchorRect: DOMRectReadOnly,
+  floatingSize: { width: number; height: number },
+  viewport: { left: number; top: number; width: number; height: number },
+  options: FloatingPositionOptions = {},
+): ComputedFloatingCoords
+
+export function applyFloatingPosition(
+  anchor: AnchorTarget | null,
+  floatingEl: HTMLElement | null,
+  options: FloatingPositionOptions = {},
+): ComputedFloatingCoords | null
+
+export function autoUpdateFloating(
+  getAnchor: () => AnchorTarget | null,
+  getFloating: () => HTMLElement | null,
+  options: FloatingPositionOptions = {},
+  onUpdate?: (coords: ComputedFloatingCoords | null) => void,
+): () => void
+
+export function getActiveFloatingCount(): number
+```
+
+## focus-scope-primitive
+
+Shadow-DOM-aware modal focus trap, pause/resume stack, and disconnected-trigger focus restoration (PR-07).
+
+Install with `npx blokd-ui add focus-scope-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/focus-scope`: `getDeepActiveElement`, `getTabbableElements`, `isFocusInside`, `FocusScopeOptions`, `focusScope`, `getActiveFocusScopeCount`.
+
+Minimal TSX usage
+
+```tsx
+import { focusScope } from './ui/primitive/focus-scope';
+
+{
+    const dispose = focusScope(() => null);
+    dispose();
+    return <div>Scope</div>;
+  }
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/focus-scope.ts) · [focus-scope-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/focus-scope-primitive.tsx#L34)
+
+API contracts
+
+```ts
+export function getDeepActiveElement(
+  root: Document | ShadowRoot = typeof document !== 'undefined' ? document : (null as never),
+): HTMLElement | null
+
+export function getTabbableElements(container: ParentNode | null): HTMLElement[]
+
+export function isFocusInside(container: HTMLElement, active: HTMLElement | null): boolean
+
+export interface FocusScopeOptions {
+  /** Trap Tab/Shift+Tab and outside focus inside `container` (default `true` for modal, `false` for non-modal) */
+  trapped?: boolean;
+  /** Wrap Tab from last -> first and Shift+Tab from first -> last (default `true`) */
+  loop?: boolean;
+  /** Automatically focus initial element on mount (default `true`) */
+  autoFocus?: boolean | (() => HTMLElement | null);
+  /** Automatically restore focus to trigger / previous active element on unmount (default `true`) */
+  restoreFocus?: boolean | (() => HTMLElement | null);
+  /** Cancelable mount autofocus hook (`event.preventDefault()` overrides default initial focus) */
+  onMountAutoFocus?: (event: CustomEvent) => void;
+  /** Cancelable unmount restore-focus hook (`event.preventDefault()` overrides default focus restoration) */
+  onUnmountAutoFocus?: (event: CustomEvent) => void;
+}
+
+export function focusScope(
+  getContainer: () => HTMLElement | null,
+  options: FocusScopeOptions = {},
+): () => void
+
+export function getActiveFocusScopeCount(doc: Document | undefined = globalThis.document): number
+```
+
 ## footer
 
 Multi-column SaaS and documentation footer with brand block, link columns, and legal bar.
@@ -2312,6 +2725,49 @@ export function FormSection({
 })
 
 export function FormActions(props: { class?: string; children?: View })
+```
+
+## form-control-primitive
+
+Native FormData, required constraint validation, disabled exclusion, and form reset synchronization (PR-11).
+
+Install with `npx blokd-ui add form-control-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/form-control`: `HiddenFormInputProps`, `HiddenFormInput`.
+
+Minimal TSX usage
+
+```tsx
+import { HiddenFormInput } from './ui/primitive/form-control';
+
+<HiddenFormInput name="consent" checked value="yes" />
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/form-control.tsx) · [form-control-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/form-control-primitive.tsx#L49)
+
+API contracts
+
+```ts
+export interface HiddenFormInputProps {
+  /** Field `name`; when omitted, no hidden input is rendered (preventing duplicate/nameless form entries) */
+  name?: string;
+  /** Submitted string value (defaults to `'on'` for checkable controls or `''` for text/select controls) */
+  value?: string;
+  /** Boolean checked state for `Checkbox`, `Switch`, or `RadioGroup`; omit for value-based controls (`Select`, `Slider`) */
+  checked?: boolean;
+  /** Native `indeterminate` state for tri-state checkboxes */
+  indeterminate?: boolean;
+  /** Excludes field from `FormData` and constraint validation when true */
+  disabled?: boolean;
+  /** Enables native HTML5 constraint validation (`form.checkValidity()` / `:invalid`) */
+  required?: boolean;
+  /** Explicit owning `<form id="...">` association when rendered outside the `<form>` subtree */
+  form?: string;
+  /** Invoked when the owning `<form>` fires a `reset` event */
+  onReset?: () => void;
+}
+
+export function* HiddenFormInput(props: HiddenFormInputProps, ctx: Ctx<HiddenFormInputProps>)
 ```
 
 ## grid
@@ -2527,7 +2983,7 @@ import { Input } from './ui/component/input';
 <Input label="Email address" type="email" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/input.tsx) · [example-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-block.tsx#L7) · [field.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/field.tsx#L18) · [input.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/input.tsx#L12) · [label-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/label-primitive.tsx#L13) · [textarea.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/textarea.tsx#L4)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/input.tsx) · [card.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/card.tsx#L27) · [dialog.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dialog.tsx#L28) · [example-block.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/example-block.tsx#L7) · [field.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/field.tsx#L18) · [focus-scope-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/focus-scope-primitive.tsx#L55) · [input.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/input.tsx#L12) · [label-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/label-primitive.tsx#L13) · [popover.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/popover.tsx#L25) · [sheet.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/sheet.tsx#L22) · [tabs.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/tabs.tsx#L22) · [textarea.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/textarea.tsx#L4)
 
 API contracts
 
@@ -2827,9 +3283,9 @@ export function Field({
 
 Unstyled label with native accessibility semantics.
 
-Install with `npx blokd-ui add label-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+Install with `npx blokd-ui add label-primitive`. Direct registry dependencies: slot-primitive. Direct npm dependencies: none.
 
-Exports from `./ui/primitive/label`: `LabelPrimitive`.
+Exports from `./ui/primitive/label`: `LabelPrimitiveProps`, `LabelPrimitive`.
 
 Minimal TSX usage
 
@@ -2844,19 +3300,25 @@ import { LabelPrimitive } from './ui/primitive/label';
 API contracts
 
 ```ts
+export interface LabelPrimitiveProps {
+  htmlFor?: string;
+  for?: string;
+  asChild?: boolean;
+  children?: View;
+  class?: string;
+  className?: string;
+  onMouseDown?: (event: MouseEvent) => void;
+  [attribute: string]: unknown;
+}
+
 export function LabelPrimitive({
   htmlFor,
   for: id,
+  asChild,
   children,
   onMouseDown,
   ...attributes
-}: {
-  htmlFor?: string;
-  for?: string;
-  children?: View;
-  class?: string;
-  onMouseDown?: (event: MouseEvent) => void;
-})
+}: LabelPrimitiveProps): View
 ```
 
 ## line-chart
@@ -3333,7 +3795,7 @@ import { Pagination } from './ui/component/pagination';
 <Pagination totalPages={5} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/pagination.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/pagination.tsx) · [pagination.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/pagination.tsx#L9)
 
 API contracts
 
@@ -3438,7 +3900,7 @@ import { Popover } from './ui/component/popover';
 <Popover id="test-popover" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/popover.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L58) · [dropdown-menu.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dropdown-menu.tsx#L20)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/popover.tsx) · [button-group.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/button-group.tsx#L58) · [dropdown-menu.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/dropdown-menu.tsx#L20) · [popover.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/popover.tsx#L19)
 
 API contracts
 
@@ -3481,6 +3943,148 @@ export function DropdownMenu({
 })
 ```
 
+## portal-primitive
+
+Owner-document-aware DOM portal with SSR purity and zero-orphan unmount cleanup (PR-05).
+
+Install with `npx blokd-ui add portal-primitive`. Direct registry dependencies: context-primitive. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/portal`: `PortalProps`, `Portal`.
+
+Minimal TSX usage
+
+```tsx
+import { Portal } from './ui/primitive/portal';
+
+(
+    <Portal>
+      <div>Portaled</div>
+    </Portal>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/portal.tsx) · [floating-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/floating-primitive.tsx#L59) · [portal-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/portal-primitive.tsx#L38)
+
+API contracts
+
+```ts
+export interface PortalProps {
+  /** Custom target container (defaults to `ownerDocument.body` on the client) */
+  container?: Element | DocumentFragment | null;
+  /** Render inline in place without portaling (useful for non-portaled modes or tests) */
+  disabled?: boolean;
+  /** Optional logical owner ID linking a portaled child overlay to its parent dismissable layer */
+  ownerId?: string;
+  children?: View;
+}
+
+export function* Portal(props: PortalProps, ctx: Ctx<PortalProps>)
+```
+
+## presence-primitive
+
+Enter/exit CSS animation and transition coordination with reduced-motion and rapid-toggle cleanup (PR-04).
+
+Install with `npx blokd-ui add presence-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/presence`: `PresencePhase`, `observeExitAnimation`, `PresenceRenderState`, `PresenceProps`, `Presence`.
+
+Minimal TSX usage
+
+```tsx
+import { Presence } from './ui/primitive/presence';
+
+(
+    <Presence present>{({ phase }) => <div data-phase={phase}>Present</div>}</Presence>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/presence.tsx) · [presence-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/presence-primitive.tsx#L25)
+
+API contracts
+
+```ts
+export type PresencePhase = 'mounted' | 'exiting' | 'unmounted';
+
+export function observeExitAnimation(
+  el: HTMLElement | null,
+  onComplete: () => void,
+  fallbackMs = 320,
+): () => void
+
+export interface PresenceRenderState {
+  readonly phase: PresencePhase;
+  readonly isPresent: boolean;
+  readonly ref: (el: HTMLElement | null) => void;
+}
+
+export interface PresenceProps {
+  present: boolean;
+  forceMount?: boolean;
+  exitTimeoutMs?: number;
+  onExitComplete?: () => void;
+  children: View | ((state: PresenceRenderState) => View);
+}
+
+export function* Presence(props: PresenceProps, ctx: Ctx<PresenceProps>)
+```
+
+## primitives
+
+Complete barrel export of all headless Blokd UI primitives (PR-01 through PR-12).
+
+Install with `npx blokd-ui add primitives`. Direct registry dependencies: slot-primitive, context-primitive, controllable-primitive, presence-primitive, portal-primitive, dismissable-layer-primitive, focus-scope-primitive, scroll-lock-primitive, roving-focus-primitive, floating-primitive, form-control-primitive, a11y-primitive, label-primitive, separator-primitive, toggle-primitive. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/index`: re-exported barrel.
+
+Minimal TSX usage
+
+```tsx
+import { IdScopeProvider } from './ui/primitive/index';
+
+(
+    <IdScopeProvider prefix="all">
+      <LabelPrimitive>All primitives</LabelPrimitive>
+    </IdScopeProvider>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/index.ts)
+
+API contracts
+
+```ts
+export * from './slot';
+
+export * from './context';
+
+export * from './controllable';
+
+export * from './presence';
+
+export * from './portal';
+
+export * from './dismissable-layer';
+
+export * from './focus-scope';
+
+export * from './scroll-lock';
+
+export * from './roving-focus';
+
+export * from './floating';
+
+export * from './form-control';
+
+export * from './a11y';
+
+export * from './label';
+
+export * from './separator';
+
+export * from './toggle';
+```
+
 ## progress
 
 Determinate/indeterminate linear Progress bar, native SVG ProgressRing, and pulse Skeleton placeholders for async function*.
@@ -3497,7 +4101,7 @@ import { Progress } from './ui/component/progress';
 <Progress value={64} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/progress.tsx) · [skeleton.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/skeleton.tsx#L14)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/progress.tsx) · [progress.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/progress.tsx#L12) · [skeleton.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/skeleton.tsx#L14)
 
 API contracts
 
@@ -3770,6 +4374,56 @@ export function* ResizableSplit(
 )
 ```
 
+## roving-focus-primitive
+
+Single-tab-stop roving tabindex with disabled skip, RTL arrow mirroring, typeahead, and mutation recovery (PR-09).
+
+Install with `npx blokd-ui add roving-focus-primitive`. Direct registry dependencies: focus-scope-primitive. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/roving-focus`: `RovingOrientation`, `RovingFocusOptions`, `rovingFocus`.
+
+Minimal TSX usage
+
+```tsx
+import { rovingFocus } from './ui/primitive/roving-focus';
+
+{
+    const dispose = rovingFocus(() => null);
+    dispose();
+    return <div>Roving</div>;
+  }
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/roving-focus.ts) · [roving-focus-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/roving-focus-primitive.tsx#L42)
+
+API contracts
+
+```ts
+export type RovingOrientation = 'horizontal' | 'vertical' | 'both';
+
+export interface RovingFocusOptions {
+  /** Selector for candidate items inside `container` (default `'[data-roving-item]'`) */
+  itemSelector?: string;
+  /** Arrow navigation axis (default `'horizontal'`) */
+  orientation?: RovingOrientation;
+  /** Explicit reading direction or reactive getter (auto-detected from `dir` attribute when omitted) */
+  dir?: 'ltr' | 'rtl' | (() => 'ltr' | 'rtl');
+  /** Wrap around from last -> first and first -> last (default `true`) */
+  loop?: boolean;
+  /** Enable character typeahead focus jumping (default `true`) */
+  typeahead?: boolean;
+  /** Optional initial active element or selector/predicate */
+  getInitialStop?: (items: HTMLElement[]) => HTMLElement | null | undefined;
+  /** Invoked whenever the active tabbable stop changes */
+  onTabStopChange?: (element: HTMLElement) => void;
+}
+
+export function rovingFocus(
+  getContainer: () => HTMLElement | null,
+  options: RovingFocusOptions = {},
+): () => void
+```
+
 ## scroll-area
 
 Styled thin-scrollbar overflow container with vertical, horizontal, or 2D scrolling.
@@ -3804,6 +4458,43 @@ export function ScrollArea({
   class?: string;
   children?: View;
 })
+```
+
+## scroll-lock-primitive
+
+Reference-counted body scroll lock and background sibling inert/aria-hidden isolation (PR-08).
+
+Install with `npx blokd-ui add scroll-lock-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/scroll-lock`: `lockBodyScroll`, `getScrollLockCount`, `isolateModalOthers`, `getInertCount`.
+
+Minimal TSX usage
+
+```tsx
+import { lockBodyScroll } from './ui/primitive/scroll-lock';
+
+{
+    const dispose = lockBodyScroll();
+    dispose();
+    return <div>Lock</div>;
+  }
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/scroll-lock.ts) · [scroll-lock-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/scroll-lock-primitive.tsx#L23)
+
+API contracts
+
+```ts
+export function lockBodyScroll(doc: Document | undefined = globalThis.document): () => void
+
+export function getScrollLockCount(doc: Document | undefined = globalThis.document): number
+
+export function isolateModalOthers(
+  keepElements: readonly (Element | null | undefined)[],
+  doc: Document | undefined = globalThis.document,
+): () => void
+
+export function getInertCount(el: Element): number
 ```
 
 ## search-input
@@ -3920,9 +4611,9 @@ export function* SegmentedControl(
 
 ## select
 
-Mobile-friendly searchable Select / combobox with viewport-clamped opaque Popover dropdown, Lucide indicators, and keyboard nav.
+Mobile-friendly searchable Select / combobox with viewport-clamped opaque Popover dropdown, native FormData association, Lucide indicators, and keyboard nav.
 
-Install with `npx blokd-ui add select`. Direct registry dependencies: theme, icon. Direct npm dependencies: @lucide/icons.
+Install with `npx blokd-ui add select`. Direct registry dependencies: theme, icon, form-control-primitive. Direct npm dependencies: @lucide/icons.
 
 Exports from `./ui/component/select`: `SelectOption`, `Select`.
 
@@ -3941,7 +4632,7 @@ import { Select } from './ui/component/select';
   )
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/select.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/select.tsx) · [select.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/select.tsx#L12)
 
 API contracts
 
@@ -3958,6 +4649,9 @@ export function* Select(
     options: readonly SelectOption[];
     value?: string;
     defaultValue?: string;
+    name?: string;
+    required?: boolean;
+    form?: string;
     onChange?: (value: string) => void;
     label?: string;
     placeholder?: string;
@@ -3967,6 +4661,7 @@ export function* Select(
     error?: string | null;
     disabled?: boolean;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 )
@@ -4010,9 +4705,9 @@ export function Separator({
 
 Unstyled separator with native accessibility semantics.
 
-Install with `npx blokd-ui add separator-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+Install with `npx blokd-ui add separator-primitive`. Direct registry dependencies: slot-primitive. Direct npm dependencies: none.
 
-Exports from `./ui/primitive/separator`: `SeparatorPrimitive`.
+Exports from `./ui/primitive/separator`: `SeparatorPrimitiveProps`, `SeparatorPrimitive`.
 
 Minimal TSX usage
 
@@ -4027,17 +4722,23 @@ import { SeparatorPrimitive } from './ui/primitive/separator';
 API contracts
 
 ```ts
+export interface SeparatorPrimitiveProps {
+  orientation?: 'horizontal' | 'vertical';
+  decorative?: boolean;
+  asChild?: boolean;
+  class?: string;
+  className?: string;
+  children?: View;
+  [attribute: string]: unknown;
+}
+
 export function SeparatorPrimitive({
   orientation = 'horizontal',
   decorative = false,
+  asChild,
   children,
   ...attributes
-}: {
-  orientation?: 'horizontal' | 'vertical';
-  decorative?: boolean;
-  class?: string;
-  children?: View;
-})
+}: SeparatorPrimitiveProps): View
 ```
 
 ## sheet
@@ -4056,7 +4757,7 @@ import { Sheet } from './ui/component/sheet';
 <Sheet />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/sheet.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/sheet.tsx) · [sheet.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/sheet.tsx#L15)
 
 API contracts
 
@@ -4211,7 +4912,7 @@ import { Slider } from './ui/component/slider';
 <Slider />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/slider.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/slider.tsx) · [slider.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/slider.tsx#L12)
 
 API contracts
 
@@ -4233,6 +4934,76 @@ export function* Slider(
   },
   ctx: Ctx,
 )
+```
+
+## slot-primitive
+
+Headless event, class, style, ref, and single-child asChild composition helpers (PR-01).
+
+Install with `npx blokd-ui add slot-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+
+Exports from `./ui/primitive/slot`: `ClassValue`, `cn`, `ComposeEventOptions`, `composeEventHandlers`, `RefCallback`, `composeRefs`, `mergeProps`, `SlotRenderFn`, `SlotProps`, `Slot`.
+
+Minimal TSX usage
+
+```tsx
+import { Slot } from './ui/primitive/slot';
+
+(
+    <Slot data-slot="trigger">{(slotProps) => <button {...slotProps}>Open</button>}</Slot>
+  )
+```
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/primitive/slot.tsx) · [slot-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/slot-primitive.tsx#L14)
+
+API contracts
+
+```ts
+export type ClassValue =
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | readonly ClassValue[]
+  | Record<string, unknown>;
+
+export function cn(...inputs: readonly ClassValue[]): string
+
+export interface ComposeEventOptions {
+  /** Skip internal handler when `event.defaultPrevented` is true (default: `true`) */
+  checkForDefaultPrevented?: boolean;
+}
+
+export function composeEventHandlers<E extends Event = Event>(
+  userHandler: ((event: E) => unknown) | undefined,
+  internalHandler: ((event: E) => unknown) | undefined,
+  options: ComposeEventOptions = {},
+): (event: E) => unknown
+
+export type RefCallback<T extends Element = Element> = ((el: T | null) => void) | undefined;
+
+export function composeRefs<T extends Element = Element>(
+  ...refs: readonly RefCallback<T>[]
+): ((el: T | null) => void) | undefined
+
+export function mergeProps(
+  slotProps: Record<string, any>,
+  childProps: Record<string, any>,
+): Record<string, any>
+
+export type SlotRenderFn = (slotProps: Record<string, any>) => View;
+
+export interface SlotProps {
+  children?: View | SlotRenderFn;
+  class?: string;
+  className?: string;
+  style?: string | Record<string, string | number | undefined>;
+  ref?: RefCallback<any>;
+  [attribute: string]: any;
+}
+
+export function Slot(props: SlotProps): View
 ```
 
 ## sparkline
@@ -4561,9 +5332,9 @@ export function SuggestionChips({
 
 ## switch
 
-Clean pill toggle switch with smooth spring thumb slide, role='switch', and controlled/uncontrolled support.
+Clean pill toggle switch with smooth spring thumb slide, role='switch', native FormData association, and controlled/uncontrolled support.
 
-Install with `npx blokd-ui add switch`. Direct registry dependencies: theme. Direct npm dependencies: none.
+Install with `npx blokd-ui add switch`. Direct registry dependencies: theme, controllable-primitive, form-control-primitive. Direct npm dependencies: none.
 
 Exports from `./ui/component/switch`: `Switch`.
 
@@ -4575,7 +5346,7 @@ import { Switch } from './ui/component/switch';
 <Switch label="Email updates" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/switch.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/switch.tsx) · [switch.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/switch.tsx#L12)
 
 API contracts
 
@@ -4584,11 +5355,16 @@ export function* Switch(
   props: {
     checked?: boolean;
     defaultChecked?: boolean;
+    name?: string;
+    value?: string;
+    required?: boolean;
+    form?: string;
     label?: string;
     description?: string;
     disabled?: boolean;
     onChange?: (checked: boolean) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 )
@@ -4658,7 +5434,7 @@ import { Tabs } from './ui/component/tabs';
 <Tabs items={[{ id: 'summary', label: 'Summary', content: 'Monthly totals' }]} />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tabs.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tabs.tsx) · [tabs.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/tabs.tsx#L14)
 
 API contracts
 
@@ -4718,6 +5494,23 @@ export function* TagInput(
   },
   ctx: Ctx,
 )
+```
+
+## tailwind
+
+Opt-in @theme inline bridge mapping Shadcn semantic tokens (--color-background, --color-primary, --radius-md) and 11-step OKLCH scales for Tailwind CSS v4.
+
+Install with `npx blokd-ui add tailwind`. Direct registry dependencies: theme. Direct npm dependencies: none.
+
+Stylesheet entry: `./ui/tailwind.css`.
+
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/tailwind.css)
+
+Tailwind CSS v4 usage
+
+```css
+@import 'tailwindcss';
+@import './ui/tailwind.css';
 ```
 
 ## textarea
@@ -4898,6 +5691,44 @@ CSS tokens defined by the shared theme
 - `--blokd-on-surface-variant`
 - `--blokd-outline`
 - `--blokd-outline-variant`
+- `--blokd-chart-1`
+- `--blokd-chart-2`
+- `--blokd-chart-3`
+- `--blokd-chart-4`
+- `--blokd-chart-5`
+- `--radius`
+- `--background`
+- `--foreground`
+- `--card`
+- `--card-foreground`
+- `--popover`
+- `--popover-foreground`
+- `--primary`
+- `--primary-foreground`
+- `--secondary`
+- `--secondary-foreground`
+- `--muted`
+- `--muted-foreground`
+- `--accent`
+- `--accent-foreground`
+- `--destructive`
+- `--destructive-foreground`
+- `--border`
+- `--input`
+- `--ring`
+- `--chart-1`
+- `--chart-2`
+- `--chart-3`
+- `--chart-4`
+- `--chart-5`
+- `--sidebar`
+- `--sidebar-foreground`
+- `--sidebar-primary`
+- `--sidebar-primary-foreground`
+- `--sidebar-accent`
+- `--sidebar-accent-foreground`
+- `--sidebar-border`
+- `--sidebar-ring`
 
 [Token values by mode, preset and media query](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/theme.css)
 
@@ -4992,7 +5823,7 @@ import { Toaster } from './ui/component/toast';
 <Toaster />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/toast.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/toast.tsx) · [toast.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/toast.tsx#L16)
 
 API contracts
 
@@ -5085,7 +5916,7 @@ export function* ToggleGroup(
 
 Unstyled toggle with native accessibility semantics.
 
-Install with `npx blokd-ui add toggle-primitive`. Direct registry dependencies: none. Direct npm dependencies: none.
+Install with `npx blokd-ui add toggle-primitive`. Direct registry dependencies: slot-primitive, controllable-primitive. Direct npm dependencies: none.
 
 Exports from `./ui/primitive/toggle`: `TogglePrimitiveProps`, `TogglePrimitive`.
 
@@ -5106,14 +5937,16 @@ export interface TogglePrimitiveProps {
   pressed?: boolean;
   defaultPressed?: boolean;
   disabled?: boolean;
+  asChild?: boolean;
   onPressedChange?: (pressed: boolean) => void;
   onClick?: (event: MouseEvent) => void;
   class?: string;
+  className?: string;
   children?: View;
   [attribute: string]: unknown;
 }
 
-export function* TogglePrimitive(props: TogglePrimitiveProps, ctx: Ctx)
+export function* TogglePrimitive(props: TogglePrimitiveProps, ctx: Ctx<TogglePrimitiveProps>)
 ```
 
 ## token-usage
@@ -5208,7 +6041,7 @@ import { Tooltip } from './ui/component/tooltip';
 <Tooltip content="Details" />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tooltip.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/tooltip.tsx) · [tooltip.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/tooltip.tsx#L10)
 
 API contracts
 
@@ -5336,7 +6169,7 @@ import { VisuallyHidden } from './ui/component/visually-hidden';
 <VisuallyHidden />
 ```
 
-[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/visually-hidden.tsx)
+[Implementation](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/ui/component/visually-hidden.tsx) · [a11y-primitive.tsx example](https://github.com/fierstdev/blokd-ui/blob/rework/component-library/src/catalog/examples/a11y-primitive.tsx#L33)
 
 API contracts
 

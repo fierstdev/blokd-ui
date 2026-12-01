@@ -143,6 +143,57 @@
     --blokd-on-surface-variant: var(--blokd-on-surface-muted);
     --blokd-outline: var(--blokd-border-strong);
     --blokd-outline-variant: var(--blokd-border);
+
+    /* Chart palette roles (Light Mode sRGB fallbacks) */
+    --blokd-chart-1: #2563eb;
+    --blokd-chart-2: #0d9488;
+    --blokd-chart-3: #1e3a5f;
+    --blokd-chart-4: #eab308;
+    --blokd-chart-5: #f97316;
+
+    /* -------------------------------------------------------------------------
+     * TIER 3: Frozen Shadcn Semantic Token Contract (UI-004)
+     * 1:1 token names bound live to the Blokd OKLCH seed & contrast engine.
+     * Works standalone in plain CSS and bridges cleanly into Tailwind CSS v4.
+     * ------------------------------------------------------------------------- */
+    --radius: var(--blokd-radius-md);
+    --background: var(--blokd-bg);
+    --foreground: var(--blokd-on-surface);
+    --card: var(--blokd-surface);
+    --card-foreground: var(--blokd-on-surface);
+    --popover: var(--blokd-menu-surface);
+    --popover-foreground: var(--blokd-on-surface);
+    --primary: var(--blokd-primary);
+    --primary-foreground: var(--blokd-on-primary);
+    --secondary: var(--blokd-surface-muted);
+    --secondary-foreground: var(--blokd-on-surface);
+    --muted: var(--blokd-surface-muted);
+    --muted-foreground: var(--blokd-on-surface-muted);
+    --accent: var(--blokd-surface-accent);
+    --accent-foreground: var(--blokd-on-surface);
+    --destructive: var(--blokd-danger);
+    --destructive-foreground: var(--blokd-on-danger);
+    --border: var(--blokd-border);
+    --input: var(--blokd-input-border);
+    --ring: var(--blokd-focus-color);
+
+    --chart-1: var(--blokd-chart-1);
+    --chart-2: var(--blokd-chart-2);
+    --chart-3: var(--blokd-chart-3);
+    --chart-4: var(--blokd-chart-4);
+    --chart-5: var(--blokd-chart-5);
+
+    --sidebar: var(--blokd-surface-muted);
+    --sidebar-foreground: var(--blokd-on-surface);
+    --sidebar-primary: var(--blokd-primary);
+    --sidebar-primary-foreground: var(--blokd-on-primary);
+    --sidebar-accent: var(--blokd-surface-accent);
+    --sidebar-accent-foreground: var(--blokd-on-surface);
+    --sidebar-border: var(--blokd-border);
+    --sidebar-ring: var(--blokd-focus-color);
+
+    --success: var(--blokd-success);
+    --warning: var(--blokd-warning);
   }
 
   /* Progressive OKLCH Seed Engine — Light Mode */
@@ -171,6 +222,11 @@
       --blokd-border: oklch(0.9 var(--blokd-edge-tint) var(--blokd-seed-hue));
       --blokd-border-strong: oklch(0.82 var(--blokd-edge-tint) var(--blokd-seed-hue));
       --blokd-input-border: oklch(0.85 var(--blokd-edge-tint) var(--blokd-seed-hue));
+      --blokd-chart-1: oklch(0.646 0.222 41.116);
+      --blokd-chart-2: oklch(0.6 0.118 184.704);
+      --blokd-chart-3: oklch(0.398 0.07 227.392);
+      --blokd-chart-4: oklch(0.828 0.189 84.429);
+      --blokd-chart-5: oklch(0.769 0.188 70.08);
     }
 
     /* Monochrome `zinc` seed (classic crisp shadcn neutral contrast) */
@@ -184,12 +240,20 @@
     }
   }
 
-  /* Dark Mode Semantic Roles */
+  /* Dark Mode Semantic Roles (supports both `[data-blokd-mode="dark"]` and Shadcn `.dark`) */
   :is(:root, [data-blokd-theme])[data-blokd-mode='light'] {
     color-scheme: light;
   }
-  :is(:root, [data-blokd-theme])[data-blokd-mode='dark'] {
+  :is(:root, [data-blokd-theme]):is(
+    [data-blokd-mode='dark'],
+    .dark:not([data-blokd-mode='light'])
+  ) {
     color-scheme: dark;
+    --blokd-chart-1: #3b82f6;
+    --blokd-chart-2: #10b981;
+    --blokd-chart-3: #f59e0b;
+    --blokd-chart-4: #a855f7;
+    --blokd-chart-5: #f43f5e;
     --blokd-primary: #3b82f6;
     --blokd-primary-hover: #60a5fa;
     --blokd-on-primary: #09090b;
@@ -240,7 +304,15 @@
   }
 
   @supports (color: oklch(0.65 0.19 255)) {
-    :is(:root, [data-blokd-theme])[data-blokd-mode='dark'] {
+    :is(:root, [data-blokd-theme]):is(
+      [data-blokd-mode='dark'],
+      .dark:not([data-blokd-mode='light'])
+    ) {
+      --blokd-chart-1: oklch(0.488 0.243 264.376);
+      --blokd-chart-2: oklch(0.696 0.17 162.48);
+      --blokd-chart-3: oklch(0.769 0.188 70.08);
+      --blokd-chart-4: oklch(0.627 0.265 303.9);
+      --blokd-chart-5: oklch(0.645 0.246 16.439);
       --blokd-primary: oklch(0.73 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue));
       --blokd-primary-hover: oklch(
         0.78 calc(var(--blokd-seed-chroma) * 0.92) var(--blokd-seed-hue)

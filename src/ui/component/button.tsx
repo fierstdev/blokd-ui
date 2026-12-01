@@ -126,6 +126,7 @@ export interface ButtonProps {
   disabled?: boolean;
   type?: 'button' | 'submit' | 'reset';
   class?: string;
+  className?: string;
   children?: View;
   [key: string]: any;
 }
@@ -137,10 +138,13 @@ export function Button({
   disabled = false,
   type = 'button',
   class: extraClass,
+  className,
   children,
   ...rest
 }: ButtonProps) {
-  const cls = [btnScope, `v-${variant}`, `sz-${size}`, extraClass].filter(Boolean).join(' ');
+  const cls = [btnScope, `v-${variant}`, `sz-${size}`, extraClass, className]
+    .filter(Boolean)
+    .join(' ');
   return (
     <button
       data-slot="button"

@@ -1,16 +1,18 @@
 {
   "name": "separator-primitive",
-  "type": "ui:component",
+  "type": "ui:primitive",
   "title": "Separator primitive",
   "description": "Unstyled separator with native accessibility semantics.",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "slot-primitive"
+  ],
   "files": [
     {
       "path": "src/ui/primitive/separator.tsx",
       "target": "src/ui/primitive/separator.tsx",
-      "sha256": "151baab082f3c85c62f04e786016911bd422a063b67402f4a2690d784c40f538",
-      "content": "import type { View } from '@fierst/blokd';\n\nexport function SeparatorPrimitive({\n  orientation = 'horizontal',\n  decorative = false,\n  children,\n  ...attributes\n}: {\n  orientation?: 'horizontal' | 'vertical';\n  decorative?: boolean;\n  class?: string;\n  children?: View;\n}) {\n  const direction = orientation === 'vertical' ? 'vertical' : 'horizontal';\n  return (\n    <div\n      {...attributes}\n      data-orientation={direction}\n      role={decorative ? 'none' : 'separator'}\n      aria-orientation={!decorative && direction === 'vertical' ? 'vertical' : undefined}\n    >\n      {children}\n    </div>\n  );\n}\n"
+      "sha256": "b20dee21ea37e3fc6af53ca481856fe2a129329e8437f5c19718ed03b896189e",
+      "content": "import type { View } from '@fierst/blokd';\nimport { Slot, mergeProps } from './slot';\n\nexport interface SeparatorPrimitiveProps {\n  orientation?: 'horizontal' | 'vertical';\n  decorative?: boolean;\n  asChild?: boolean;\n  class?: string;\n  className?: string;\n  children?: View;\n  [attribute: string]: unknown;\n}\n\nexport function SeparatorPrimitive({\n  orientation = 'horizontal',\n  decorative = false,\n  asChild,\n  children,\n  ...attributes\n}: SeparatorPrimitiveProps): View {\n  const direction = orientation === 'vertical' ? 'vertical' : 'horizontal';\n  const merged = mergeProps(\n    {\n      'data-orientation': direction,\n      role: decorative ? 'none' : 'separator',\n      'aria-orientation': !decorative && direction === 'vertical' ? 'vertical' : undefined,\n    },\n    attributes,\n  );\n\n  if (asChild) {\n    return <Slot {...merged}>{children}</Slot>;\n  }\n  return <div {...merged}>{children}</div>;\n}\n"
     }
   ]
 }

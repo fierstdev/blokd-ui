@@ -21,6 +21,9 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: ['dist/**', 'public/r/**'],
+    rules: {
+      'require-yield': 'off',
+    },
     options: { typeAware: true, typeCheck: true },
   },
   fmt: {

@@ -18,8 +18,13 @@
   "files": [
     "bin",
     "public/r",
+    "dist/primitives",
     "dist/downloads/example-block.js",
+    "dist/downloads/flow-approval-widget.js",
+    "src/ui/theme.css",
+    "src/ui/tailwind.css",
     "registry.json",
+    "parity.json",
     "docs",
     "llms.txt",
     "CHANGELOG.md",
@@ -28,26 +33,59 @@
     "LICENSE"
   ],
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./bin/blokd-ui.d.mts",
+      "import": "./bin/blokd-ui.mjs"
+    },
+    "./bin/blokd-ui.mjs": {
+      "types": "./bin/blokd-ui.d.mts",
+      "import": "./bin/blokd-ui.mjs"
+    },
+    "./primitives": {
+      "types": "./dist/primitives/index.d.ts",
+      "import": "./dist/primitives/index.js"
+    },
+    "./primitives/*": {
+      "types": "./dist/primitives/*.d.ts",
+      "import": "./dist/primitives/*.js"
+    },
+    "./theme.css": "./src/ui/theme.css",
+    "./tailwind.css": "./src/ui/tailwind.css",
+    "./parity.json": "./parity.json"
+  },
   "scripts": {
     "build:docs": "node scripts/build-docs.mjs",
     "dev": "vp dev",
-    "build": "vp build && npm run build:elements",
+    "build": "vp build && npm run build:primitives && npm run build:elements",
+    "build:primitives": "vp build --config primitives.config.ts && node scripts/emit-primitive-types.mjs",
     "build:elements": "vp build --config elements.config.ts && node scripts/bundle-elements.mjs",
     "build:registry": "node ./scripts/build-registry.mjs",
+    "build:parity": "node ./scripts/generate-parity.mjs",
     "test": "vp test",
     "check": "vp check",
     "preview": "vp preview",
     "test:browser": "playwright test"
   },
   "devDependencies": {
-    "@fierst/blokd": "^1.2.0",
+    "@fierst/blokd": "^1.3.0",
+    "@fierst/c7t": "^1.0.3",
     "@lucide/icons": "^1.77.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.10",
     "axe-core": "^4.14.1",
     "oxc-parser": "0.159.0",
     "shiki": "4.6.0",
+    "typescript": "^6.0.3",
     "vite-plus": "^1.0.0"
+  },
+  "peerDependencies": {
+    "@fierst/blokd": "^1.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@fierst/blokd": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=20.19.0"

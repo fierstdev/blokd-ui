@@ -1,6 +1,7 @@
 import '../theme.css';
 import { Check, ChevronDown } from '@lucide/icons';
 import { scope, type Ctx } from '@fierst/blokd';
+import { HiddenFormInput } from '../primitive/form-control';
 import { Icon } from './icon';
 import { positionPopover } from '../theme';
 
@@ -157,6 +158,9 @@ export function* Select(
     options: readonly SelectOption[];
     value?: string;
     defaultValue?: string;
+    name?: string;
+    required?: boolean;
+    form?: string;
     onChange?: (value: string) => void;
     label?: string;
     placeholder?: string;
@@ -166,12 +170,14 @@ export function* Select(
     error?: string | null;
     disabled?: boolean;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
   const uid = `blokd-sel-${++selectSeq}`;
   const popId = `${uid}-pop`;
-  let internalVal = props.defaultValue ?? '';
+  const initialDefault = props.defaultValue ?? '';
+  let internalVal = initialDefault;
   let query = '';
   let highlightIdx = 0;
   let isOpen = false;
@@ -242,7 +248,23 @@ export function* Select(
     };
 
     yield (
-      <div class={[selectScope, props.class].filter(Boolean).join(' ')}>
+      <div
+        data-slot="select"
+        class={[selectScope, props.class, props.className].filter(Boolean).join(' ')}
+      >
+        <HiddenFormInput
+          name={props.name}
+          value={currentVal}
+          disabled={props.disabled}
+          required={props.required}
+          form={props.form}
+          onReset={() => {
+            if (!isControlled) {
+              internalVal = initialDefault;
+              ctx.refresh();
+            }
+          }}
+        />
         {props.label ? (
           <label class="sel-label" for={uid}>
             {props.label}

@@ -23,6 +23,20 @@
       "dependencies": []
     },
     {
+      "name": "tailwind",
+      "type": "ui:style",
+      "title": "Tailwind CSS v4 Theme & OKLCH Palette Bridge",
+      "description": "Opt-in @theme inline bridge mapping Shadcn semantic tokens (--color-background, --color-primary, --radius-md) and 11-step OKLCH scales for Tailwind CSS v4.",
+      "registryDependencies": ["theme"],
+      "files": [
+        {
+          "path": "src/ui/tailwind.css",
+          "target": "src/ui/tailwind.css"
+        }
+      ],
+      "dependencies": []
+    },
+    {
       "name": "icon",
       "type": "ui:component",
       "title": "Icon (Lucide)",
@@ -110,8 +124,8 @@
       "name": "switch",
       "type": "ui:component",
       "title": "Switch",
-      "description": "Clean pill toggle switch with smooth spring thumb slide, role='switch', and controlled/uncontrolled support.",
-      "registryDependencies": ["theme"],
+      "description": "Clean pill toggle switch with smooth spring thumb slide, role='switch', native FormData association, and controlled/uncontrolled support.",
+      "registryDependencies": ["theme", "controllable-primitive", "form-control-primitive"],
       "files": [
         {
           "path": "src/ui/component/switch.tsx",
@@ -222,8 +236,8 @@
       "name": "select",
       "type": "ui:component",
       "title": "Select (Searchable Combobox)",
-      "description": "Mobile-friendly searchable Select / combobox with viewport-clamped opaque Popover dropdown, Lucide indicators, and keyboard nav.",
-      "registryDependencies": ["theme", "icon"],
+      "description": "Mobile-friendly searchable Select / combobox with viewport-clamped opaque Popover dropdown, native FormData association, Lucide indicators, and keyboard nav.",
+      "registryDependencies": ["theme", "icon", "form-control-primitive"],
       "files": [
         {
           "path": "src/ui/component/select.tsx",
@@ -1574,11 +1588,179 @@
       ]
     },
     {
+      "name": "slot-primitive",
+      "type": "ui:primitive",
+      "title": "Slot & Prop Composition Primitive",
+      "description": "Headless event, class, style, ref, and single-child asChild composition helpers (PR-01).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/slot.tsx",
+          "target": "src/ui/primitive/slot.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "context-primitive",
+      "type": "ui:primitive",
+      "title": "Scoped IDs, Context & Collection Primitive",
+      "description": "Deterministic SSR/client ID scope, strict compound context, and DOM-ordered item collections (PR-02).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/context.tsx",
+          "target": "src/ui/primitive/context.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "controllable-primitive",
+      "type": "ui:primitive",
+      "title": "Controllable State Primitive",
+      "description": "Controlled and uncontrolled state precedence without stale local mirroring (PR-03).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/controllable.ts",
+          "target": "src/ui/primitive/controllable.ts"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "presence-primitive",
+      "type": "ui:primitive",
+      "title": "Presence Lifecycle Primitive",
+      "description": "Enter/exit CSS animation and transition coordination with reduced-motion and rapid-toggle cleanup (PR-04).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/presence.tsx",
+          "target": "src/ui/primitive/presence.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "portal-primitive",
+      "type": "ui:primitive",
+      "title": "Portal Primitive",
+      "description": "Owner-document-aware DOM portal with SSR purity and zero-orphan unmount cleanup (PR-05).",
+      "registryDependencies": ["context-primitive"],
+      "files": [
+        {
+          "path": "src/ui/primitive/portal.tsx",
+          "target": "src/ui/primitive/portal.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "dismissable-layer-primitive",
+      "type": "ui:primitive",
+      "title": "Dismissable Layer Primitive",
+      "description": "Document-scoped Escape, pointer-outside, and focus-outside stack with nested portal safety (PR-06).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/dismissable-layer.ts",
+          "target": "src/ui/primitive/dismissable-layer.ts"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "focus-scope-primitive",
+      "type": "ui:primitive",
+      "title": "Focus Scope Primitive",
+      "description": "Shadow-DOM-aware modal focus trap, pause/resume stack, and disconnected-trigger focus restoration (PR-07).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/focus-scope.ts",
+          "target": "src/ui/primitive/focus-scope.ts"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "scroll-lock-primitive",
+      "type": "ui:primitive",
+      "title": "Scroll Lock & Inert Isolation Primitive",
+      "description": "Reference-counted body scroll lock and background sibling inert/aria-hidden isolation (PR-08).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/scroll-lock.ts",
+          "target": "src/ui/primitive/scroll-lock.ts"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "roving-focus-primitive",
+      "type": "ui:primitive",
+      "title": "Roving Focus Primitive",
+      "description": "Single-tab-stop roving tabindex with disabled skip, RTL arrow mirroring, typeahead, and mutation recovery (PR-09).",
+      "registryDependencies": ["focus-scope-primitive"],
+      "files": [
+        {
+          "path": "src/ui/primitive/roving-focus.ts",
+          "target": "src/ui/primitive/roving-focus.ts"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "floating-primitive",
+      "type": "ui:primitive",
+      "title": "Floating Positioning Primitive",
+      "description": "Viewport- and visualViewport-aware anchor positioning with flip, shift, arrow, and observer cleanup (PR-10).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/floating.ts",
+          "target": "src/ui/primitive/floating.ts"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "form-control-primitive",
+      "type": "ui:primitive",
+      "title": "Hidden Form Association Primitive",
+      "description": "Native FormData, required constraint validation, disabled exclusion, and form reset synchronization (PR-11).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/ui/primitive/form-control.tsx",
+          "target": "src/ui/primitive/form-control.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "a11y-primitive",
+      "type": "ui:primitive",
+      "title": "Direction, VisuallyHidden & Live Announcer Primitive",
+      "description": "RTL/LTR DirectionProvider, VisuallyHidden, twin aria-live announcements, and motion/forced-colors helpers (PR-12).",
+      "registryDependencies": ["slot-primitive"],
+      "files": [
+        {
+          "path": "src/ui/primitive/a11y.tsx",
+          "target": "src/ui/primitive/a11y.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
       "name": "label-primitive",
-      "type": "ui:component",
+      "type": "ui:primitive",
       "title": "Label primitive",
       "description": "Unstyled label with native accessibility semantics.",
-      "registryDependencies": [],
+      "registryDependencies": ["slot-primitive"],
       "files": [
         {
           "path": "src/ui/primitive/label.tsx",
@@ -1589,10 +1771,10 @@
     },
     {
       "name": "separator-primitive",
-      "type": "ui:component",
+      "type": "ui:primitive",
       "title": "Separator primitive",
       "description": "Unstyled separator with native accessibility semantics.",
-      "registryDependencies": [],
+      "registryDependencies": ["slot-primitive"],
       "files": [
         {
           "path": "src/ui/primitive/separator.tsx",
@@ -1603,14 +1785,44 @@
     },
     {
       "name": "toggle-primitive",
-      "type": "ui:component",
-      "title": "Separator primitive",
+      "type": "ui:primitive",
+      "title": "Toggle primitive",
       "description": "Unstyled toggle with native accessibility semantics.",
-      "registryDependencies": [],
+      "registryDependencies": ["slot-primitive", "controllable-primitive"],
       "files": [
         {
           "path": "src/ui/primitive/toggle.tsx",
           "target": "src/ui/primitive/toggle.tsx"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "primitives",
+      "type": "ui:primitive",
+      "title": "Headless Primitives Barrel",
+      "description": "Complete barrel export of all headless Blokd UI primitives (PR-01 through PR-12).",
+      "registryDependencies": [
+        "slot-primitive",
+        "context-primitive",
+        "controllable-primitive",
+        "presence-primitive",
+        "portal-primitive",
+        "dismissable-layer-primitive",
+        "focus-scope-primitive",
+        "scroll-lock-primitive",
+        "roving-focus-primitive",
+        "floating-primitive",
+        "form-control-primitive",
+        "a11y-primitive",
+        "label-primitive",
+        "separator-primitive",
+        "toggle-primitive"
+      ],
+      "files": [
+        {
+          "path": "src/ui/primitive/index.ts",
+          "target": "src/ui/primitive/index.ts"
         }
       ],
       "dependencies": []

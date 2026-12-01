@@ -1,0 +1,32 @@
+{
+  "name": "primitives",
+  "type": "ui:primitive",
+  "title": "Headless Primitives Barrel",
+  "description": "Complete barrel export of all headless Blokd UI primitives (PR-01 through PR-12).",
+  "dependencies": [],
+  "registryDependencies": [
+    "slot-primitive",
+    "context-primitive",
+    "controllable-primitive",
+    "presence-primitive",
+    "portal-primitive",
+    "dismissable-layer-primitive",
+    "focus-scope-primitive",
+    "scroll-lock-primitive",
+    "roving-focus-primitive",
+    "floating-primitive",
+    "form-control-primitive",
+    "a11y-primitive",
+    "label-primitive",
+    "separator-primitive",
+    "toggle-primitive"
+  ],
+  "files": [
+    {
+      "path": "src/ui/primitive/index.ts",
+      "target": "src/ui/primitive/index.ts",
+      "sha256": "52068dc139cbb581302215838c8068ff6d46ea1698a79a7568d3ff8610cac0b9",
+      "content": "// @fierst/blokd-ui/primitives — Headless Accessible Generator & DOM Primitives (PR-01 through PR-12)\nexport * from './slot';\nexport * from './context';\nexport * from './controllable';\nexport * from './presence';\nexport * from './portal';\nexport * from './dismissable-layer';\nexport * from './focus-scope';\nexport * from './scroll-lock';\nexport * from './roving-focus';\nexport * from './floating';\nexport * from './form-control';\nexport * from './a11y';\nexport * from './label';\nexport * from './separator';\nexport * from './toggle';\n"
+    }
+  ]
+}

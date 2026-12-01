@@ -1,5 +1,7 @@
 import '../theme.css';
 import { scope, type Ctx } from '@fierst/blokd';
+import { createControllableState } from '../primitive/controllable';
+import { HiddenFormInput } from '../primitive/form-control';
 
 const switchScope = scope`
   :scope {
@@ -50,30 +52,39 @@ export function* Switch(
   props: {
     checked?: boolean;
     defaultChecked?: boolean;
+    name?: string;
+    value?: string;
+    required?: boolean;
+    form?: string;
     label?: string;
     description?: string;
     disabled?: boolean;
     onChange?: (checked: boolean) => void;
     class?: string;
+    className?: string;
   },
   ctx: Ctx,
 ) {
-  let internal = props.defaultChecked ?? false;
+  const state = createControllableState<boolean>({
+    prop: () => props.checked,
+    defaultProp: props.defaultChecked ?? false,
+    onChange: (next) => props.onChange?.(next),
+    caller: 'Switch',
+  });
 
   for (props of ctx) {
-    const isControlled = props.checked !== undefined;
-    const isOn = isControlled ? Boolean(props.checked) : internal;
+    const isOn = state();
 
     const toggle = () => {
       if (props.disabled) return;
-      const next = !isOn;
-      if (!isControlled) internal = next;
-      props.onChange?.(next);
+      state.set(!isOn);
     };
 
     yield (
       <div
-        class={[switchScope, props.class].filter(Boolean).join(' ')}
+        data-slot="switch"
+        data-state={isOn ? 'checked' : 'unchecked'}
+        class={[switchScope, props.class, props.className].filter(Boolean).join(' ')}
         class:is-disabled={Boolean(props.disabled)}
         onClick={toggle}
       >
@@ -98,6 +109,18 @@ export function* Switch(
         >
           <span class="thumb" aria-hidden="true" />
         </button>
+        <HiddenFormInput
+          name={props.name}
+          value={props.value ?? 'on'}
+          checked={isOn}
+          disabled={props.disabled}
+          required={props.required}
+          form={props.form}
+          onReset={() => {
+            state.reset();
+            ctx.refresh();
+          }}
+        />
       </div>
     );
   }

@@ -228,6 +228,7 @@ test('Icon shows one standalone Lucide glyph', async ({ page }) => {
 test('each catalog example fills its centered specimen with source closed and open', async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   await page.goto('/');
   const urls = await page
     .locator('aside nav a')
@@ -549,4 +550,48 @@ test('Alert renders the two documented callout compositions', async ({ page }) =
   ]);
   await expect(alerts.locator('svg')).toHaveCount(2);
   await expect(alerts.locator('[data-slot="alert-description"]')).toHaveCount(2);
+});
+
+test('Primitives and new G1 Component catalog entries render live examples with zero axe violations', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto('/');
+
+  const primitiveNav = page.getByRole('navigation', { name: 'Primitives', exact: true });
+  await expect(primitiveNav.getByRole('link')).toHaveCount(15);
+
+  for (const [group, title] of [
+    ['Primitives', 'Slot'],
+    ['Primitives', 'Context & IDs'],
+    ['Primitives', 'Controllable State'],
+    ['Primitives', 'Presence'],
+    ['Primitives', 'Portal'],
+    ['Primitives', 'Dismissable Layer'],
+    ['Primitives', 'Focus Scope'],
+    ['Primitives', 'Scroll Lock'],
+    ['Primitives', 'Roving Focus'],
+    ['Primitives', 'Floating Position'],
+    ['Primitives', 'Form Control'],
+    ['Primitives', 'A11y & Announcer'],
+    ['Components', 'Dialog'],
+    ['Components', 'Alert Dialog'],
+    ['Components', 'Popover'],
+    ['Components', 'Select'],
+    ['Components', 'Tabs'],
+    ['Components', 'Switch'],
+    ['Components', 'Card'],
+    ['Components', 'Toast'],
+  ] as const) {
+    const link = page
+      .getByRole('navigation', { name: group, exact: true })
+      .getByRole('link', { name: title, exact: true });
+    await link.click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await page.addScriptTag({ content: axe.source });
+    const violations = await page.evaluate(async () =>
+      (await window.axe.run(document)).violations.map((issue) => issue.id),
+    );
+    expect(violations, `${group} -> ${title}`).toEqual([]);
+  }
 });

@@ -124,7 +124,92 @@ import { WorkflowGraph } from '../src/ui/component/workflow-graph.tsx';
 
 import { LabelPrimitive } from '../src/ui/primitive/label';
 import { SeparatorPrimitive } from '../src/ui/primitive/separator';
+import {
+  DirectionProvider,
+  HiddenFormInput,
+  IdScopeProvider,
+  Portal,
+  Presence,
+  Slot,
+  VisuallyHidden as PrimitiveVisuallyHidden,
+  computeFloatingPosition,
+  createControllableState,
+  dismissableLayer,
+  focusScope,
+  lockBodyScroll,
+  rovingFocus,
+} from '../src/ui/primitive';
+
 const fixtures = {
+  'slot-primitive': () => (
+    <Slot data-slot="trigger">{(slotProps) => <button {...slotProps}>Open</button>}</Slot>
+  ),
+  'context-primitive': () => (
+    <IdScopeProvider prefix="ssr-scope">
+      <span>Scoped</span>
+    </IdScopeProvider>
+  ),
+  'controllable-primitive': () => {
+    const state = createControllableState({ prop: () => undefined, defaultProp: 'ready' });
+    return <span>{state()}</span>;
+  },
+  'presence-primitive': () => (
+    <Presence present>{({ phase }) => <div data-phase={phase}>Present</div>}</Presence>
+  ),
+  'portal-primitive': () => (
+    <Portal>
+      <div>Portaled</div>
+    </Portal>
+  ),
+  'dismissable-layer-primitive': () => {
+    const dispose = dismissableLayer(() => null, { onDismiss: () => {} });
+    dispose();
+    return <div>Layer</div>;
+  },
+  'focus-scope-primitive': () => {
+    const dispose = focusScope(() => null);
+    dispose();
+    return <div>Scope</div>;
+  },
+  'scroll-lock-primitive': () => {
+    const dispose = lockBodyScroll();
+    dispose();
+    return <div>Lock</div>;
+  },
+  'roving-focus-primitive': () => {
+    const dispose = rovingFocus(() => null);
+    dispose();
+    return <div>Roving</div>;
+  },
+  'floating-primitive': () => {
+    const coords = computeFloatingPosition(
+      {
+        top: 40,
+        left: 40,
+        right: 120,
+        bottom: 72,
+        width: 80,
+        height: 32,
+        x: 40,
+        y: 40,
+        toJSON: () => ({}),
+      },
+      { width: 160, height: 120 },
+      { left: 0, top: 0, width: 1024, height: 768 },
+    );
+    return <div data-side={coords.side}>Floating</div>;
+  },
+  'form-control-primitive': () => <HiddenFormInput name="consent" checked value="yes" />,
+  'a11y-primitive': () => (
+    <DirectionProvider dir="rtl">
+      <PrimitiveVisuallyHidden>Screen reader label</PrimitiveVisuallyHidden>
+    </DirectionProvider>
+  ),
+  primitives: () => (
+    <IdScopeProvider prefix="all">
+      <LabelPrimitive>All primitives</LabelPrimitive>
+    </IdScopeProvider>
+  ),
   'label-primitive': () => <LabelPrimitive>Title</LabelPrimitive>,
   'separator-primitive': () => <SeparatorPrimitive />,
   'article-preview': () => (
@@ -369,7 +454,7 @@ const fixtures = {
 
 describe('registry components on the server', () => {
   it('covers the published inventory', () => {
-    expect([...Object.keys(fixtures), 'theme'].sort()).toEqual(
+    expect([...Object.keys(fixtures), 'theme', 'tailwind'].sort()).toEqual(
       registry.items.map((i) => i.name).sort(),
     );
     expect(initTheme().mode).toBe('system');
