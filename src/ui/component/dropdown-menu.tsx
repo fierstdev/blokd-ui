@@ -140,16 +140,25 @@ export function DropdownMenuContent({
       const rtl = getComputedStyle(el).direction === 'rtl';
       const right = rect.right + 4,
         left = rect.left - el.offsetWidth - 4;
-      el.style.left =
-        Math.max(
-          4,
-          Math.min(
-            innerWidth - el.offsetWidth - 4,
-            (rtl ? left >= 4 : right + el.offsetWidth > innerWidth - 4) ? left : right,
-          ),
-        ) + 'px';
+      const fitsRight = right + el.offsetWidth <= innerWidth - 4;
+      const fitsLeft = left >= 4;
       el.style.maxHeight = 'calc(100dvh - 8px)';
-      el.style.top = Math.max(4, Math.min(rect.top - 4, innerHeight - el.offsetHeight - 4)) + 'px';
+      if (!fitsRight && !fitsLeft) {
+        el.style.left =
+          Math.max(4, Math.min(innerWidth - el.offsetWidth - 4, rect.left + 12)) + 'px';
+        const below = rect.bottom + 2;
+        const above = rect.top - el.offsetHeight - 2;
+        el.style.top =
+          (below + el.offsetHeight <= innerHeight - 4 ? below : Math.max(4, above)) + 'px';
+      } else {
+        el.style.left =
+          Math.max(
+            4,
+            Math.min(innerWidth - el.offsetWidth - 4, (rtl ? fitsLeft : !fitsRight) ? left : right),
+          ) + 'px';
+        el.style.top =
+          Math.max(4, Math.min(rect.top - 4, innerHeight - el.offsetHeight - 4)) + 'px';
+      }
     }
     if (!el.contains(document.activeElement)) items(el)[0]?.focus();
   }
