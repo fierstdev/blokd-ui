@@ -49,7 +49,7 @@ jobs:
           npm run build
           vp test
           git diff --exit-code -- public/r
-          npm exec -- playwright install --with-deps chromium
+          ./node_modules/.bin/playwright install --with-deps chromium
           npm run test:browser
           npm pack --dry-run
 
