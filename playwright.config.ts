@@ -7,6 +7,9 @@ const crossBrowser = process.env.BLOKD_CROSS_BROWSER === '1';
 
 export default defineConfig({
   testDir: './tests/browser',
+  timeout: 60_000,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: { baseURL, reducedMotion: 'reduce' },
   projects: [
     { name: 'desktop', use: { browserName: 'chromium', viewport: { width: 1280, height: 900 } } },

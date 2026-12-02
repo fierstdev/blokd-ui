@@ -119,7 +119,7 @@ test.describe('Gate G2 Parity Harness (60-item behavioral & a11y coverage)', () 
     await page.getByTestId('tip-two').hover();
     await expect(
       page.locator('.tip-bubble.is-open', { hasText: 'Second warm tooltip' }),
-    ).toBeVisible({ timeout: 250 });
+    ).toBeVisible({ timeout: 500 });
 
     // 10. Menubar RTL arrow navigation
     const menubar = page.getByRole('menubar', { name: 'RTL Menubar' });

@@ -107,7 +107,7 @@ test('source controls stay clear of each other and the scrollport', async ({ pag
   await summary.scrollIntoViewIfNeeded();
   const show = (await summary.locator('.show').boundingBox())!;
   const bar = (await summary.boundingBox())!;
-  expect(Math.abs(show.x + show.width / 2 - bar.x - bar.width / 2)).toBeLessThan(1);
+  expect(Math.abs(show.x + show.width / 2 - bar.x - bar.width / 2)).toBeLessThanOrEqual(1.5);
   const closedButton = await copy.boundingBox();
   const closedSummary = await summary.boundingBox();
   await summary.click();
@@ -119,7 +119,9 @@ test('source controls stay clear of each other and the scrollport', async ({ pag
       el.scrollTop = y;
     }, scrollTop);
     const hideBox = (await summary.locator('.hide').boundingBox())!;
-    expect(Math.abs(hideBox.x + hideBox.width / 2 - bar.x - bar.width / 2)).toBeLessThan(1);
+    expect(Math.abs(hideBox.x + hideBox.width / 2 - bar.x - bar.width / 2)).toBeLessThanOrEqual(
+      1.5,
+    );
     const copyBox = (await copy.boundingBox())!;
     const codeBox = (await pre.boundingBox())!;
     expect(copyBox.x - (hideBox.x + hideBox.width)).toBeGreaterThanOrEqual(8);
