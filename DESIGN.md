@@ -1,6 +1,6 @@
 # Blokd UI — Design Philosophy
 
-**Blokd UI** is a **104-item** code-owned UI component library built by **Fierst LLC** for Blokd. Rather than chasing novelty for novelty’s sake, Blokd UI models its visual discipline and ergonomics on proven modern UI conventions—crisp opaque surfaces, `1px` hairline borders, restrained shadows, predictable keyboard navigation, and tabular numerals—enhanced by a single-seed OKLCH color engine, sensible micro-animations, zero-dependency SVG charts, and 8 Blokd-native `yield*` interactive flows.
+**Blokd UI** is a code-owned UI registry with **144 entries** (126 components, 16 primitives, and two styles) built by **Fierst LLC** for Blokd. Rather than chasing novelty for novelty’s sake, Blokd UI models its visual discipline and ergonomics on proven modern UI conventions—crisp opaque surfaces, `1px` hairline borders, restrained shadows, predictable keyboard navigation, and tabular numerals—enhanced by a single-seed OKLCH color engine, sensible micro-animations, zero-dependency SVG charts, and 8 Blokd-native `yield*` interactive flows.
 
 ---
 

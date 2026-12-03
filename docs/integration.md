@@ -89,7 +89,7 @@ export function ContactForm({ save }: { save: (email: string) => void }) {
 
 ## Dialogs, decisions and notifications
 
-Render a controlled overlay when the parent owns its open state. For a multi-step interaction, delegate from an Blokd generator with `yield*`. The helper yields views until a decision arrives, then execution resumes with the result. Set the trigger back to idle before rendering the next frame.
+Render a controlled overlay when the parent owns its open state. For a multi-step interaction, delegate from a Blokd generator with `yield*`. The helper yields views until a decision arrives, then execution resumes with the result. Set the trigger back to idle before rendering the next frame.
 
 ```tsx
 import { signal } from '@fierst/blokd';

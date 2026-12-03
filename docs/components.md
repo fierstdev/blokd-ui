@@ -3,7 +3,7 @@
 The 144 registry items below are sorted by install slug. Each entry includes its local imports, direct dependencies and public declarations. In function signatures, the first parameter describes the props; Blokd supplies the context parameter. Open the implementation for internal defaults or the linked showcase for an example with application state.
 
 ## Platform, Forms, SSR & Keyboard Guarantees (`G1`/`G2`)
-- **Compatibility:** Built natively on `@fierst/blokd@1.3.0` (`function*` generators, live `props` Proxy, native `finally` cleanup) and `@fierst/c7t@1.0.3`. No React runtime is shipped or required.
+- **Compatibility:** The documentation sites use `@fierst/blokd@1.4.0` and `@fierst/c7t@1.1.0`. The UI package declares a Blokd peer range of `^1.3.0`. Standalone Blokd apps can install components without c7t.
 - **Installation:** Install components directly into source via `npx blokd-ui add <slug...>` (or install headless primitives via `npx blokd-ui add primitives` / `@fierst/blokd-ui/primitives`).
 - **Controlled vs. Uncontrolled State:** Interactive controls use `createControllableState` so controlled `value`/`open`/`checked` props remain authoritative without stale mirroring while uncontrolled defaults preserve `<form>` `reset()`.
 - **Forms & Accessibility:** Native `<form>` controls synchronize via `HiddenFormInput` (`FormData`, constraint `required`, `disabled`, and `reset`), full WAI-ARIA APG keyboard traversal (`Arrow*`, `Home`/`End`, `Escape`, typeahead), `DirectionProvider` RTL mirroring, and `0` `axe-core` violations.
